@@ -495,6 +495,30 @@ export const eventData: EventData[] = [
       url: 'https://www.eventbrite.de/e/neue-technologien-fur-das-prozessmanagement-tickets-2000009607575',
       type: 'register'
     }
+  },
+  {
+    id: '23',
+    title: 'wvib-Seminar: Liquiditätsmanagement und Restrukturierung mit KI',
+    description: {
+      de: 'Ganztägiges Seminar am [wvib-Campus Freiburg](https://wvib.de/anfahrt) zu Liquiditätsmanagement und Restrukturierung mit KI. Noreja ist mit dem Vortrag „Klassisches Process Mining zeigt Korrelationen (Was?), Generative Process Intelligence zeigt Kausalität (Warum?)“ dabei. 9:00–17:00 Uhr, Merzhauser Straße 118, 79100 Freiburg im Breisgau (Navigationsadresse: Oltmannsstr. 26). Anmeldung über die [Seminarseite des wvib](https://wvib.de/events/26-1785?hsLang=de).',
+      en: 'Full-day seminar at the [wvib Campus Freiburg](https://wvib.de/anfahrt) on liquidity management and restructuring with AI. Noreja contributes the talk "Classic process mining shows correlations (what?), generative process intelligence shows causality (why?)". 9:00 am–5:00 pm, Merzhauser Straße 118, 79100 Freiburg im Breisgau (for navigation: Oltmannsstr. 26). The seminar is held in German. Register on the [wvib seminar page](https://wvib.de/events/26-1785?hsLang=de).'
+    },
+    date: new Date('2026-11-30'),
+    location: {
+      type: 'onsite',
+      address: 'wvib-Campus, Merzhauser Straße 118, 79100 Freiburg im Breisgau, Germany',
+    },
+    registration: {
+      required: true,
+      url: 'https://wvib.de/events/26-1785?hsLang=de'
+    },
+    type: 'workshop',
+    featured: true,
+    cta: {
+      text: 'Register',
+      url: 'https://wvib.de/events/26-1785?hsLang=de',
+      type: 'register'
+    }
   }
 ];
 
