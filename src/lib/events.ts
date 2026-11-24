@@ -1,3 +1,5 @@
+import monikaLeitnerImage from '@/assets/team/Monika-Leitner.webp';
+
 export interface EventData {
   id: string;
   title: string;
@@ -23,6 +25,15 @@ export interface EventData {
   featured?: boolean;
   logo?: string;
   image?: string;
+  /** Speaker shown as a small portrait on the event card. */
+  speaker?: {
+    name: string;
+    image: string;
+    role: {
+      de: string;
+      en: string;
+    };
+  };
   cta?: {
     text: string;
     url: string;
@@ -518,6 +529,37 @@ export const eventData: EventData[] = [
       text: 'Register',
       url: 'https://wvib.de/events/26-1785?hsLang=de',
       type: 'register'
+    }
+  },
+  {
+    id: '24',
+    title: 'WIPM Austria Christmas Event',
+    description: {
+      de: 'Am 14. Dezember ab 16 Uhr findet das letzte Event von [Women in Process Mining](https://de.linkedin.com/company/women-in-process-mining) Austria für dieses Jahr statt. Nach einem spannenden Impulsvortrag von Monika Leitner (Noreja) lassen wir das Jahr gemütlich auf einem der Wiener Christkindlmärkte ausklingen.',
+      en: 'On 14 December from 4 pm, [Women in Process Mining](https://de.linkedin.com/company/women-in-process-mining) Austria hosts its last event of the year. After an inspiring keynote by Monika Leitner (Noreja), we wrap up the year together at one of Vienna\'s Christmas markets.'
+    },
+    date: new Date('2026-12-14T16:00:00+01:00'),
+    location: {
+      type: 'onsite',
+      address: 'Vienna, Austria',
+    },
+    registration: {
+      required: false,
+    },
+    type: 'conference',
+    featured: true,
+    speaker: {
+      name: 'Monika Leitner',
+      image: monikaLeitnerImage,
+      role: {
+        de: 'Impulsvortrag',
+        en: 'Keynote'
+      }
+    },
+    cta: {
+      text: 'Learn more',
+      url: 'https://de.linkedin.com/company/women-in-process-mining',
+      type: 'learn-more'
     }
   }
 ];

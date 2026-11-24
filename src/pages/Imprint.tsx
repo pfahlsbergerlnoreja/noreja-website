@@ -3,20 +3,20 @@ import { MarkdownBlock } from "@/components/MarkdownBlock";
 import { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
-import { FileText, ExternalLink } from "lucide-react";
+import { ShieldCheck, ExternalLink, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { getRoutePath } from "@/lib/routes";
 
-const impressumContentDE = `
-**Letztes Update:** 22.11.2023
+const TRUST_CENTER_URL = "https://trust.noreja.com/";
+
+const impressumHeadDE = `
+**Letztes Update:** 24.11.2026
 
 **Noreja Intelligence GmbH**
 Bruck 12
-6914 Hohenweiler
+6914 Hohenweiler`;
 
-## Geschäftsführer:
-
-Philipp Waibel und Lukas Pfahlsberger
-
-## Kontakt:
+const impressumContentDE = `## Kontakt:
 
 **Telefon:** +43 69010149533  
 **E-Mail:** info@noreja.com
@@ -65,19 +65,15 @@ Der ausschließliche Zweck besteht also darin, unser Angebot Ihren Kundenwünsch
 
 Mit Anwendung der DSGVO 2018 sind Webmaster dazu verpflichtet, der unter https://eu-datenschutz.org/ veröffentlichten Grundverordnung Folge zu leisten und seine Nutzer entsprechend über die Erfassung und Auswertung von Daten in Kenntnis zu setzen. Die Rechtmäßigkeit der Verarbeitung ist in Kapitel 2, Artikel 6 der DSGVO begründet.`;
 
-const impressumContentEN = `
-**Last Updated:** November 22, 2023
+const impressumHeadEN = `
+**Last Updated:** November 24, 2026
 
 **Noreja Intelligence GmbH**
 Bruck 12
 6914 Hohenweiler
-Austria
+Austria`;
 
-## Managing Directors:
-
-Philipp Waibel and Lukas Pfahlsberger
-
-## Contact:
+const impressumContentEN = `## Contact:
 
 **Phone:** +43 69010149533  
 **Email:** info@noreja.com
@@ -135,6 +131,7 @@ export default function Imprint() {
     window.scrollTo(0, 0);
   }, []);
 
+  const impressumHead = language === 'de' ? impressumHeadDE : impressumHeadEN;
   const impressumContent = language === 'de' ? impressumContentDE : impressumContentEN;
   const title = t.footer.legal.imprint;
   const subtitle = language === 'de' 
@@ -182,7 +179,29 @@ export default function Imprint() {
             viewport={{ once: true }}
             className="bg-card/50 border border-border/40 rounded-lg p-8"
           >
-            <MarkdownBlock 
+            <MarkdownBlock
+              content={impressumHead}
+              className="text-foreground"
+            />
+            <div className="prose prose-lg max-w-none text-foreground">
+              <h2 className="text-2xl font-semibold mb-4 text-foreground">
+                {language === 'de' ? 'Geschäftsführer:' : 'Managing Directors:'}
+              </h2>
+              <p className="mb-4 text-muted-foreground leading-relaxed">
+                {language === 'de'
+                  ? 'Dr. Philipp Waibel und Dr. Lukas Pfahlsberger'
+                  : 'Dr. Philipp Waibel and Dr. Lukas Pfahlsberger'}
+                <br />
+                <Link
+                  to={getRoutePath('team', language)}
+                  className="inline-flex items-center gap-1 text-sm text-primary underline underline-offset-4 hover:opacity-90 transition-opacity"
+                >
+                  {language === 'de' ? 'Zum Team' : 'Meet the team'}
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </p>
+            </div>
+            <MarkdownBlock
               content={impressumContent}
               className="text-foreground"
             />
@@ -205,18 +224,20 @@ export default function Imprint() {
                 {language === 'de' ? 'Allgemeine Geschäftsbedingungen' : 'Terms and Conditions'}
               </h3>
               <p className="text-muted-foreground mb-6">
-                {language === 'de' 
-                  ? 'Für detaillierte Informationen zu unseren Geschäftsbedingungen laden Sie bitte das vollständige Dokument herunter.'
-                  : 'For detailed information about our terms and conditions, please download the complete document.'
+                {language === 'de'
+                  ? 'Unsere AGB können Sie im Trust Center herunterladen.'
+                  : 'You can download our terms and conditions in our Trust Center.'
                 }
               </p>
               <Button
-                onClick={() => window.open('https://144242473.fs1.hubspotusercontent-eu1.net/hubfs/144242473/Noreja%20AGB%20V3.pdf', '_blank')}
-                className="inline-flex items-center gap-2 bg-noreja-main hover:bg-noreja-main/90 text-white"
+                asChild
+                className="inline-flex items-center gap-2"
               >
-                <FileText className="w-4 h-4" />
-                {language === 'de' ? 'AGB herunterladen' : 'Download Terms & Conditions'}
-                <ExternalLink className="w-4 h-4" />
+                <a href={TRUST_CENTER_URL} target="_blank" rel="noopener noreferrer">
+                  <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                  {language === 'de' ? 'Zum Trust Center' : 'Visit the Trust Center'}
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
               </Button>
             </div>
           </motion.div>

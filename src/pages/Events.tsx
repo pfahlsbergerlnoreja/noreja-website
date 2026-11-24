@@ -154,6 +154,24 @@ const Events = () => {
             {renderDescription(getEventDescription(event, language))}
           </p>
 
+          {event.speaker && (
+            <div className="flex items-center gap-3 mb-6">
+              <img
+                src={event.speaker.image}
+                alt={event.speaker.name}
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
+                className="h-12 w-12 rounded-full object-cover border border-border/50 shrink-0"
+              />
+              <div className="text-sm leading-tight">
+                <div className="font-medium">{event.speaker.name}</div>
+                <div className="text-muted-foreground">{event.speaker.role[language]}</div>
+              </div>
+            </div>
+          )}
+
           <div className="space-y-3 mb-6">
             {/* Date */}
             <div className="flex items-center gap-3 text-sm">

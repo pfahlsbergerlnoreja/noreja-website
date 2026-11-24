@@ -32,6 +32,9 @@ export function EventSchema({ events }: EventSchemaProps) {
             "name": event.location.address || "Event Location",
             "address": event.location.address || "To be announced"
           },
+      "performer": event.speaker
+        ? { "@type": "Person", "name": event.speaker.name }
+        : undefined,
       "organizer": {
         "@type": "Organization",
         "name": "Noreja Intelligence GmbH",

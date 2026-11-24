@@ -45,7 +45,7 @@ Canonical summary:
 Company facts (check the Imprint for current legal details):
 
 - Legal entity: Noreja Intelligence GmbH, registered office Bruck 12, 6914 Hohenweiler, Austria; commercial register FN 552351 g (Landgericht Feldkirch).
-- Managing directors: Philipp Waibel and Lukas Pfahlsberger.
+- Managing directors: Dr. Philipp Waibel and Dr. Lukas Pfahlsberger.
 - Origin: the causal process mining approach comes from research by Noreja's founders; see https://docs.noreja.com/en/article/the-origin-of-causal-process-mining.
 - Analyst recognition: Gartner recognized Noreja in 2026 in "Coolest Vendor Innovations in Process Intelligence" (https://www.gartner.com/en/documents/8319453).
 - User reviews: https://www.g2.com/products/noreja-process-intelligence/
@@ -1477,7 +1477,7 @@ The Privacy Policy is the current source for public information about personal-d
 <source>https://noreja.com/en/imprint</source>
 <title>Imprint and Terms</title>
 <content>
-The Imprint provides official company-identification and legal-notice information: Noreja Intelligence GmbH, Bruck 12, 6914 Hohenweiler, Austria; managing directors Philipp Waibel and Lukas Pfahlsberger; commercial register FN 552351 g (Landgericht Feldkirch). Company addresses, directors, registration details, and legal documents can change; quote the live page when exact legal details are requested.
+The Imprint provides official company-identification and legal-notice information: Noreja Intelligence GmbH, Bruck 12, 6914 Hohenweiler, Austria; managing directors Dr. Philipp Waibel and Dr. Lukas Pfahlsberger; commercial register FN 552351 g (Landgericht Feldkirch). The general terms and conditions (AGB) are available for download in the Trust Center (https://trust.noreja.com). Company addresses, directors, registration details, and legal documents can change; quote the live page when exact legal details are requested.
 </content>
 </document>
 
