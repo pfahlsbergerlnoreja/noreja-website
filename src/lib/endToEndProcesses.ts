@@ -71,6 +71,25 @@ import a2dBacklogCause from '@/assets/processes/admission-to-discharge/backlog-c
 import a2dFourTriggers from '@/assets/processes/admission-to-discharge/minerva-four-triggers.webp';
 import a2dBedReleaseChain from '@/assets/processes/admission-to-discharge/minerva-bed-release-chain.webp';
 import a2dImpactBoard from '@/assets/processes/admission-to-discharge/impact-board-matrix.webp';
+import c2pEntityGraph from '@/assets/processes/claims-to-payment/entity-graph.webp';
+import c2pEndToEnd from '@/assets/processes/claims-to-payment/claims-process-perspective.webp';
+import c2pQuarterlyDashboard from '@/assets/processes/claims-to-payment/quarterly-dashboard.webp';
+import c2pDowntimeCost from '@/assets/processes/claims-to-payment/downtime-cost-dashboard.webp';
+import c2pChannelIntake from '@/assets/processes/claims-to-payment/reporting-channel-intake.webp';
+import c2pChannelCaseMix from '@/assets/processes/claims-to-payment/reporting-channel-case-mix.webp';
+import c2pChannelCause from '@/assets/processes/claims-to-payment/reporting-channel-cause.webp';
+import c2pAssignmentTimeSeries from '@/assets/processes/claims-to-payment/assignment-time-series.webp';
+import c2pWorkshopSegments from '@/assets/processes/claims-to-payment/workshop-path-segments.webp';
+import c2pHailCausePicture from '@/assets/processes/claims-to-payment/hail-cause-picture.webp';
+import c2pSlaContext from '@/assets/processes/claims-to-payment/sla-catalog-context.webp';
+import c2pHailTimePattern from '@/assets/processes/claims-to-payment/hail-time-pattern.webp';
+import c2pDentTriage from '@/assets/processes/claims-to-payment/dent-triage.webp';
+import c2pInspectionBranch from '@/assets/processes/claims-to-payment/inspection-branch.webp';
+import c2pRecalculationShare from '@/assets/processes/claims-to-payment/recalculation-share.webp';
+import c2pRecalculationTime from '@/assets/processes/claims-to-payment/recalculation-time.webp';
+import c2pSingleCase from '@/assets/processes/claims-to-payment/single-case-recalculation.webp';
+import c2pReworkOverview from '@/assets/processes/claims-to-payment/rework-overview.webp';
+import c2pImpactBoard from '@/assets/processes/claims-to-payment/claims-impact-board.webp';
 
 /**
  * End-to-end process pages (/de/prozesse/:processSlug, /en/processes/:processSlug).
@@ -122,6 +141,8 @@ export interface ProcessContent {
   definitionImage?: ProcessImage;
 
   keyFacts: Array<{ value: string; label: string; detail: string }>;
+  /** Optional management dashboard shown under the key facts. */
+  keyFactsImage?: ProcessImage;
 
   phasesHeading: string;
   phasesLead: string;
@@ -170,7 +191,10 @@ export interface ProcessContent {
     note?: { title: string; text?: string };
   }>;
 
-  /** Why AI needs a causal analysis basis: titled blocks that each end in a quote. */
+  /**
+   * A context section after the findings: titled blocks that each end in a quote – e.g. why AI
+   * needs a causal analysis basis, or causes that lie outside the single case.
+   */
   aiContext?: {
     heading: string;
     lead: string;
@@ -326,6 +350,25 @@ const IMG = {
   a2dFourTriggers: { src: a2dFourTriggers, width: 855, height: 657 },
   a2dBedReleaseChain: { src: a2dBedReleaseChain, width: 707, height: 657 },
   a2dImpactBoard: { src: a2dImpactBoard, width: 1261, height: 1001 },
+  c2pEntityGraph: { src: c2pEntityGraph, width: 1093, height: 1244 },
+  c2pEndToEnd: { src: c2pEndToEnd, width: 2000, height: 600 },
+  c2pQuarterlyDashboard: { src: c2pQuarterlyDashboard, width: 1432, height: 979 },
+  c2pDowntimeCost: { src: c2pDowntimeCost, width: 1435, height: 802 },
+  c2pChannelIntake: { src: c2pChannelIntake, width: 2000, height: 468 },
+  c2pChannelCaseMix: { src: c2pChannelCaseMix, width: 820, height: 646 },
+  c2pChannelCause: { src: c2pChannelCause, width: 1154, height: 562 },
+  c2pAssignmentTimeSeries: { src: c2pAssignmentTimeSeries, width: 969, height: 381 },
+  c2pWorkshopSegments: { src: c2pWorkshopSegments, width: 2000, height: 514 },
+  c2pHailCausePicture: { src: c2pHailCausePicture, width: 953, height: 656 },
+  c2pSlaContext: { src: c2pSlaContext, width: 1466, height: 948 },
+  c2pHailTimePattern: { src: c2pHailTimePattern, width: 2000, height: 1048 },
+  c2pDentTriage: { src: c2pDentTriage, width: 1621, height: 549 },
+  c2pInspectionBranch: { src: c2pInspectionBranch, width: 1248, height: 1210 },
+  c2pRecalculationShare: { src: c2pRecalculationShare, width: 1708, height: 304 },
+  c2pRecalculationTime: { src: c2pRecalculationTime, width: 721, height: 199 },
+  c2pSingleCase: { src: c2pSingleCase, width: 1906, height: 1063 },
+  c2pReworkOverview: { src: c2pReworkOverview, width: 2000, height: 460 },
+  c2pImpactBoard: { src: c2pImpactBoard, width: 1960, height: 1520 },
 };
 
 export const endToEndProcesses: EndToEndProcess[] = [
@@ -5699,6 +5742,1195 @@ export const endToEndProcesses: EndToEndProcess[] = [
         caseHeading: 'The full case description',
         caseText:
           'Event knowledge graph, the causal perspectives for preparation, surgery and PACU, all five findings with their analysis steps, the root cause analysis of the cancellations with Minerva and the way into the Business Impact Board – step by step in the Noreja Help Center (in German).',
+        caseCta: 'Read the case in the Help Center',
+      },
+    },
+  },
+  {
+    id: 'claims-to-payment',
+    name: 'Claims-to-Payment',
+    caseUrl: 'https://docs.noreja.com/de/article/claims-to-payment-kfz-kaskoschadenregulierung-nach-unwetter',
+    dateModified: '2026-12-06',
+    content: {
+      de: {
+        scenario: 'End-to-End-Prozess · Kfz-Kaskoschadenregulierung nach Unwetter',
+        metaTitle: 'Claims-to-Payment: Process Mining in der Kfz-Schadenregulierung | Noreja',
+        metaDescription:
+          'Claims-to-Payment in der Kfz-Kaskoschadenregulierung nach Hagel: wie Process Mining zeigt, dass der Engpass nicht in der Werkstatt liegt, sondern bei Besichtigung und Werkstattzuweisung – plus Meldekanal, Triage und Nachkalkulation.',
+        keywords: [
+          'Claims-to-Payment',
+          'Schadenregulierung',
+          'Kfz-Schadenregulierung',
+          'Kaskoschaden',
+          'Kfz-Kasko',
+          'Hagelschaden',
+          'Unwetterschaden',
+          'Kumulereignis',
+          'Schadenmanagement',
+          'Process Mining Versicherung',
+          'Werkstattsteuerung',
+          'Fahrzeugbesichtigung',
+          'Schadentriage',
+          'Nachkalkulation',
+          'Durchlaufzeit Schadenregulierung',
+          'Guidewire ClaimCenter',
+          'Event Knowledge Graph',
+          'Causal Process Mining',
+        ],
+        tagline:
+          'Von der Schadenmeldung bis zur Zahlung: wie Process Intelligence Wartezeiten, Kapazitätsengpässe und Nacharbeit in der Kfz-Kaskoschadenregulierung sichtbar macht – und in priorisierte Maßnahmen übersetzt.',
+        definition:
+          'Claims-to-Payment ist der End-to-End-Prozess von der Schadenmeldung bis zur Regulierung und Zahlung. Im Kfz-Kaskogeschäft umfasst er Schadenaufnahme und Deckungsprüfung, Besichtigung und Gutachten, Werkstattzuweisung und Reparatur sowie Abrechnung und Zahlung. Aus Kundensicht klingt das einfach: Schaden melden, prüfen lassen, reparieren, bezahlen. In der Realität greifen mehrere Geschäftsobjekte, Partner und Entscheidungen ineinander – ein Schaden kann aus mehreren Teilschäden bestehen, unterschiedliche Regulierungswege nehmen, mehrere Kalkulationen erzeugen und auf gemeinsam genutzte Gutachter- oder Werkstattkapazitäten treffen. Gerade nach einem Unwetter zeigt sich deshalb, ob nur der Eingang des Prozesses schnell ist – oder ob die gesamte Schadenregulierung mit dem zusätzlichen Volumen umgehen kann.',
+        demoNote:
+          'Hinweis: Die gezeigten Kennzahlen stammen aus einem synthetischen Demonstrationsdatensatz. Das Datenmodell orientiert sich an Guidewire ClaimCenter. Die Werte veranschaulichen Analysewege und methodische Zusammenhänge und sind keine Produktivkennzahlen eines Kunden.',
+        definitionImage: {
+          ...IMG.c2pEntityGraph,
+          alt: 'Event Knowledge Graph der Kfz-Schadenregulierung: Aktivitäten aus den ClaimCenter-Tabellen cc_claim (Schaden eintreten, melden per Telefon, App oder Internet, Sturm-, Hagel-, Unfall- und Wildschaden), cc_activity (aufnehmen, Deckung prüfen, triagieren), cc_incident, cc_exposure (Teilschaden anlegen), cc_servicerequest für Besichtigung, Werkstattauftrag, Drückreparatur und Mietwagen sowie cc_servicerequestinvoice, cc_transaction_reserve, cc_transaction_payment und cc_check',
+          caption:
+            'Event Knowledge Graph des Claims-to-Payment-Prozesses: Schaden, Fahrzeugschaden, Teilschaden, Besichtigung, Werkstattauftrag, Abrechnung und Zahlung bleiben als eigene Objekte verbunden. Das Datenmodell orientiert sich an Guidewire ClaimCenter.',
+        },
+
+        keyFacts: [
+          {
+            value: '6.000',
+            label: 'Schadensfälle',
+            detail: 'in vier Regionen im Jahr 2025',
+          },
+          {
+            value: '1.202',
+            label: 'Hagelschäden',
+            detail: 'Kumulereignis vom 5. bis 8. Juni 2025',
+          },
+          {
+            value: '42,8 statt 22,2 Tage',
+            label: 'Schadeneintritt bis Reparaturabschluss',
+            detail: 'Juni-Hagel gegenüber Fällen ohne Hagel im Werkstattpfad',
+          },
+          {
+            value: '8,5 Tage',
+            label: 'Reparaturdauer – mit und ohne Hagel',
+            detail: 'Werkstattzuweisung bis Reparaturabschluss bleibt stabil',
+          },
+          {
+            value: '251 von 1.604',
+            label: 'Dellen im langen Werkstattpfad',
+            detail: 'Potenzial für frühere Triage, nicht automatisch Fehlsteuerung',
+          },
+          {
+            value: '1.289',
+            label: 'Fälle mit Nachkalkulation',
+            detail: '27,7 % der 4.647 Werkstattfälle',
+          },
+        ],
+        keyFactsImage: {
+          ...IMG.c2pQuarterlyDashboard,
+          alt: 'Management-Dashboard „Schadenabwicklung im Quartalsvergleich“ für 2025: 6.000 Schadenfälle, 37,1 Tage Ø Gesamtlaufzeit, 4.647 Werkstattfälle und 1.353 Drückreparaturen oder Auszahlungen; Tabellen zu Gesamtentwicklung, Laufzeiten entlang des Prozesses, Meldekanälen und Abwicklungsarten, Werkstätten sowie Zahlung je Quartal, mit markierten Spitzen in Q2',
+          caption:
+            'Management-Dashboard im Quartalsvergleich: Schadenvolumen, Laufzeiten, Meldekanäle, Werkstattsteuerung und Zahlung – die Werte des Hagelquartals Q2 sind markiert.',
+        },
+
+        phasesHeading: 'Der Prozess in drei Phasen',
+        phasesLead:
+          'Schon bei der Schadenaufnahme liegen Informationen in unterschiedlichen Objekten und Systemen. Danach verzweigt der Ablauf je nach Schadenbild in unterschiedliche Regulierungswege. Besichtigung, Gutachten, Werkstatt, Kalkulation und Zahlung müssen fachlich zusammengeführt werden, bevor der Schaden abgeschlossen werden kann.',
+        phasesImage: {
+          ...IMG.c2pEndToEnd,
+          alt: 'Prozessperspektive Claims-to-Payment: Schaden eintreten als Sturm-, Hagel-, Unfall- oder Wildschaden, Schaden melden per Telefon, App oder Internet (KI-unterstützt), Schaden aufnehmen, Deckung prüfen, Schaden triagieren, Fahrzeugschaden erfassen und Teilschaden anlegen; danach Fahrzeugbesichtigung vor Ort oder nicht vor Ort, Werkstattauftrag, Fahrzeugannahme, Reparaturkalkulation und Reparaturabschluss oder Drückreparatur / Auszahlung; parallel Reserve bilden; zum Schluss Abrechnung, Zahlungsfreigabe und Zahllauf',
+          caption:
+            'Prozessperspektive von der Schadenmeldung bis zum Zahllauf: Nach dem Teilschaden verzweigt der Ablauf in den Werkstattpfad oder den kurzen Weg über Drückreparatur bzw. Auszahlung.',
+        },
+        phases: [
+          {
+            title: 'Schadenaufnahme: Meldung, Aufnahme & Deckungsprüfung',
+            summary:
+              'Ein Schaden kann über App, Internet oder Telefon gemeldet werden. Die digitale Aufnahme wird durch KI unterstützt. Anschließend werden Deckung, Schadenbild und Vollständigkeit geprüft und der Regulierungsweg bestimmt.',
+            steps: [
+              'Schaden gemeldet',
+              'Schaden aufgenommen',
+              'Deckung geprüft',
+              'Schadenbild eingeordnet',
+              'Regulierungsweg bestimmt',
+            ],
+            objects: ['Schaden', 'Fahrzeugschaden', 'Teilschaden', 'Aufnahme', 'Deckungsprüfung'],
+            question:
+              'Wie viel Zeit spart die KI bei der Aufnahme – und welchen Anteil hat dieser Vorteil an der gesamten Regulierung?',
+          },
+          {
+            title: 'Besichtigung & Werkstatt: vom Gutachten zur Reparatur',
+            summary:
+              'Je nach Schadenbild folgen unterschiedliche Wege. Eindeutige Dellen können über Drückreparatur oder fiktive Auszahlung kurz reguliert werden; andere Schäden laufen über Besichtigung, Gutachten, Werkstattzuweisung und Reparatur. Nach dem Hagel werden Besichtigungen teilweise im Hagelzentrum gebündelt. Werden bei der Zerlegung verdeckte Schäden erkannt, kann eine zusätzliche Kalkulation notwendig werden.',
+            steps: [
+              'Besichtigung freigegeben',
+              'Gutachten erstellt',
+              'Werkstatt zugewiesen',
+              'Fahrzeug angenommen',
+              'Reparatur durchgeführt',
+              'Gegebenenfalls Nachkalkulation',
+            ],
+            objects: ['Teilschaden', 'Besichtigung', 'Gutachten', 'Werkstattauftrag', 'Reparaturkalkulation', 'Nachtrag'],
+            question:
+              'Dauert die Reparatur länger – oder wartet der Schaden auf Besichtigung, Zuweisung oder eine gemeinsam genutzte Ressource?',
+          },
+          {
+            title: 'Abrechnung & Zahlung: Freigabe und Zahllauf',
+            summary:
+              'Nach Reparatur oder Regulierungsentscheidung folgen Abrechnung, Zahlungsfreigabe und Zahlung. Freigaben sind am Montag, Mittwoch und Freitag vorgesehen, dazu ein freitäglicher Zahllauf. Dadurch können fachlich notwendige Bündelungen zusätzliche Wartezeit erzeugen.',
+            steps: ['Abrechnung erstellt', 'Zahlung freigegeben', 'Zahllauf ausgeführt', 'Schaden abgeschlossen'],
+            objects: ['Abrechnung', 'Zahlungsfreigabe', 'Zahlung'],
+            question:
+              'Welche Wartezeiten entstehen durch Freigabe- und Zahlungsorganisation – und welche sind fachlich notwendig?',
+          },
+        ],
+        objectsNote:
+          'Ein Geschäftsfall ist nicht dasselbe wie ein einzelnes Geschäftsobjekt. Entscheidend ist, Schaden, Teilschäden, Gutachten, Werkstattaufträge, Kalkulationen und Zahlungen mit ihren Beziehungen zu erhalten, statt sie früh in einen flachen Eventlog zu aggregieren – nur so lässt sich jedes Finding bis zum betroffenen Teilschaden, Werkstattauftrag oder zur einzelnen Kalkulation zurückverfolgen.',
+
+        findingsHeading: 'Fünf Findings entlang des Prozesses',
+        findingsLead:
+          'Die folgenden Auffälligkeiten wurden mit Noreja analysiert. Jede beantwortet eine konkrete Fachfrage – und verschiebt sie von „Was ist passiert?“ zu „Warum ist es passiert und was folgt daraus?“.',
+        findings: [
+          {
+            area: 'Schadenaufnahme',
+            title: 'Digitale Meldungen sind schneller – aber der Fallmix verändert den Vergleich',
+            metric: '≈ 2 Tage',
+            metricLabel: 'Zeitvorteil der digitalen Aufnahme gegenüber der telefonischen Meldung',
+            text: [
+              'App-Meldungen werden in rund 2 Stunden, Internetmeldungen in rund 8 Stunden und telefonische Meldungen in rund 2,2 Tagen aufgenommen. Der reine Zeitvergleich legt eine einfache Maßnahme nahe: möglichst viele Kunden in digitale Kanäle lenken.',
+              'Doch die Vergleichsgruppen unterscheiden sich. 96 % der Telefonfälle laufen über den längeren Werkstattpfad, gegenüber 52 % der digitalen Meldungen. Digital gemeldete Schäden werden fast zur Hälfte über Drückreparatur oder Auszahlung abgewickelt, telefonisch gemeldete kaum.',
+              'Die digitale Aufnahme schafft einen realen Vorteil. Eine weitere Beschleunigung der Meldung beseitigt jedoch keinen Engpass bei Besichtigung oder Werkstattzuweisung.',
+            ],
+            table: {
+              caption: 'Telefon gegenüber App und Internet',
+              head: ['Beobachtung', 'Telefon', 'App / Internet'],
+              rows: [
+                ['Ø Gesamtlaufzeit', '40,5 Tage', '32,3 Tage'],
+                ['Meldung → Schadenaufnahme', '2 Tage 4 Std. 39 Min.', '4 Std. 6 Min.'],
+                ['Fälle mit Besichtigung und Werkstattzuweisung', '3.334 von 3.461 · 96,3 %', '1.313 von 2.539 · 51,7 %'],
+                ['Fälle mit Drückreparatur oder Auszahlung', '127 von 3.461 · 3,7 %', '1.226 von 2.539 · 48,3 %'],
+              ],
+            },
+            shift: {
+              from: 'Welcher Meldekanal ist am schnellsten?',
+              to: 'Wie viel der längeren Gesamtlaufzeit erklärt der Kanal – und wie viel der unterschiedliche Fallmix?',
+            },
+            image: {
+              ...IMG.c2pChannelIntake,
+              alt: 'Prozessgraph der Schadenmeldung: 6.000 Schäden, davon 3.461 telefonisch, 1.619 per App und 920 über das Internet gemeldet; markierte Kante „Schaden telefonisch melden → Schaden aufnehmen“ mit Ø 2 Tagen 4 Stunden; daneben die Minerva-Tabelle: App 1 Std. 56 Min. (0,3 % der Gesamtlaufzeit), Internet 7 Std. 54 Min. (1,0 %), Telefon 2 Tage 4 Std. 39 Min. (5,4 %)',
+              caption:
+                'Meldekanal und Schadenaufnahme: Telefonische Meldungen brauchen gut zwei Tage bis zur Aufnahme, App- und Internetmeldungen nur Stunden – gemessen an der Gesamtlaufzeit ein kleiner Anteil.',
+            },
+            deepDive: {
+              title: 'Was den Unterschied zwischen Telefon und digitaler Meldung erklärt',
+              text: [
+                'Telefonfälle dauern insgesamt im Mittel 40,5 Tage, digital gemeldete Fälle 32,3 Tage – 8,2 Tage Unterschied. Der unmittelbar messbare Vorteil am Prozesseingang beträgt rund 2,1 Tage bei App und 1,9 Tage bei Internet. Er erklärt rechnerisch ungefähr ein Viertel des gesamten Laufzeitunterschieds.',
+                'Der übrige Unterschied liegt in der Zusammensetzung der Fälle: Telefonfälle nehmen viel häufiger den aufwendigeren Werkstattweg, die vergleichbaren Werkstattübergänge dauern dagegen nahezu gleich lang. Telefonfälle werden also nicht durchgehend langsamer bearbeitet. Fachlich bestimmt das Schadenbild den Bearbeitungsweg; offen bleibt der Einfluss von Schweregrad, Region und Kumulbetrieb.',
+                'Die Aussage „KI spart allein 8,2 Tage“ wäre deshalb zu weitgehend. Belegt sind die langsamere Erstaufnahme und die andere Fallzusammensetzung.',
+              ],
+              images: [
+                {
+                  ...IMG.c2pChannelCaseMix,
+                  alt: 'Minerva-Antwort „Was den Unterschied erklärt“: Telefon 40,5 Tage gegenüber 32,3 Tagen bei App und Internet, Meldung bis Schadenaufnahme 2 Tage 4 Stunden 39 Minuten gegenüber 4 Stunden 6 Minuten, 96,3 % der Telefonfälle mit Besichtigung und Werkstattzuweisung gegenüber 51,7 %, 3,7 % gegenüber 48,3 % mit Drückreparatur oder Auszahlung',
+                  caption: 'Minerva trennt Kanaleffekt und Fallmix: Telefonfälle nehmen viel häufiger den aufwendigeren Werkstattweg.',
+                },
+                {
+                  ...IMG.c2pChannelCause,
+                  alt: 'Minerva-Ursachenbild: Die Fachregel „Schadenbild bestimmt den Bearbeitungsweg“, gemessen rund 2 Tage mehr bis zur Schadenaufnahme und gemessen 96,3 % mit Werkstattweg statt 51,7 % digital führen zu durchschnittlich 8,2 Tagen längerer Laufzeit der Telefonfälle; offen ist der Einfluss von Schweregrad, Region und Kumulbetrieb',
+                  caption: 'Ursachenbild: Gemessene Effekte und offene Einflüsse werden getrennt ausgewiesen – „KI spart 8,2 Tage“ wäre zu weitgehend.',
+                },
+              ],
+            },
+          },
+          {
+            area: 'Lastspitze',
+            title: 'Die Verzögerung ist ein Kumulereignis – keine dauerhafte Verschlechterung',
+            metric: '1.202',
+            metricLabel: 'Hagelschäden in wenigen Tagen – Kumulereignis vom 5. bis 8. Juni 2025',
+            text: [
+              'Normalerweise liegen zwischen Besichtigungsfreigabe und Werkstattzuweisung rund fünf bis sechs Tage. Im Juni und Juli steigt die Dauer auf fast zwei Wochen und kehrt anschließend zum vorherigen Niveau zurück.',
+              'In Q2 liegt die Dauer bis zur Werkstattzuweisung bei 9,3 statt 5,6 Tagen. Gleichzeitig steigt die durchschnittliche Gesamtlaufzeit auf 43,3 Tage gegenüber rund 30 Tagen in Q1 und Q4; Q3 liegt mit 38,8 Tagen noch im Nachlauf des Ereignisses. Die Reparatur selbst – von der Fahrzeugannahme bis zum Abschluss – bleibt in allen Quartalen bei rund sechs Tagen.',
+              'Die zeitliche Konzentration spricht gegen die pauschale Erklärung einer ganzjährig schlechteren Prozessperformance.',
+            ],
+            table: {
+              caption: 'Schadenabwicklung im Quartalsvergleich 2025 · Ø Kalendertage, Teilstrecken nur Werkstattfälle',
+              head: ['Kennzahl / Messstrecke', 'Q1', 'Q2', 'Q3', 'Q4'],
+              rows: [
+                ['Schadenfälle', '1.193', '2.382', '1.165', '1.260'],
+                ['Werkstattfälle', '989', '1.669', '961', '1.028'],
+                ['Ø Gesamtlaufzeit', '30,18', '43,34', '38,79', '30,09'],
+                ['Teilschaden → Besichtigungsfreigabe', '2,55', '7,47', '2,55', '2,54'],
+                ['Besichtigung → Werkstattauftrag', '5,59', '9,34', '5,68', '5,67'],
+                ['Annahme → Reparaturabschluss', '6,00', '5,99', '6,08', '6,06'],
+              ],
+            },
+            shift: {
+              from: 'Warum wird unser Schadenprozess immer langsamer?',
+              to: 'Welche Prozessabschnitte geraten während der Lastspitze unter Druck – und normalisieren sich danach wieder?',
+            },
+            image: {
+              ...IMG.c2pAssignmentTimeSeries,
+              alt: 'Zeitreihe der Dauer von „Fahrzeug besichtigen (Freigabe)“ bis „Werkstattauftrag zuweisen“ von Februar 2025 bis Januar 2026: konstant knapp sechs Tage, Spitze von fast zwei Wochen im Juni und Juli 2025, danach zurück auf das vorherige Niveau',
+              caption:
+                'Zeitreihe Besichtigungsfreigabe → Werkstattzuweisung: Die Spitze im Juni und Juli fällt mit dem Hagelereignis zusammen und verschwindet danach wieder.',
+            },
+          },
+          {
+            area: 'Besichtigung & Werkstatt',
+            title: 'Die Werkstatt wirkt langsam. Der Engpass liegt davor.',
+            metric: '+20,6 Tage',
+            metricLabel: 'zusätzliche End-to-End-Laufzeit im Juni-Hagel – im Werkstattpfad 42,8 statt 22,2 Tage',
+            text: [
+              'Im Werkstattpfad steigt die Zeit vom Schadeneintritt bis zum Reparaturabschluss während des Juni-Hagels von 22,2 auf 42,8 Tage. Die zusätzliche Laufzeit entsteht jedoch nicht bei der eigentlichen Reparatur.',
+              'Als Lackschäden gelten hier die Schäden auf dem Werkstattpfad – im Unterschied zum kurzen Weg über Drückreparatur oder Auszahlung. Verglichen werden deshalb ausschließlich Werkstattpfade; Gesamtprozesszeiten einschließlich Drückreparaturen wären dafür kein geeigneter Vergleich.',
+              'Die Reparaturdauer bleibt stabil. Der Engpass liegt überwiegend bei Besichtigung und Werkstattzuweisung: Rund 11,7 der zusätzlichen Tage entstehen bis zur Besichtigungsfreigabe, rund 9 Tage bis zur Werkstattzuweisung.',
+            ],
+            prompt: 'Wann dauert ein Lackschaden länger als gewöhnlich?',
+            table: {
+              caption: 'Teilstrecken im Werkstattpfad: ohne Hagel und im Juni-Hagel',
+              head: ['Messstrecke', 'Ohne Hagel', 'Juni-Hagel', 'Unterschied'],
+              rows: [
+                ['Schadeneintritt → Reparaturabschluss', '22,2 Tage', '42,8 Tage', '20,6 Tage länger'],
+                ['Teilschaden → Besichtigungsfreigabe', '2,5 Tage', '14,3 Tage', 'rund 11,7 Tage länger'],
+                ['Besichtigungsfreigabe → Werkstattzuweisung', '5,6 Tage', '14,6 Tage', 'rund 9 Tage länger'],
+                ['Werkstattzuweisung → Reparaturabschluss', '8,5 Tage', '8,5 Tage', 'praktisch gleich'],
+              ],
+            },
+            shift: {
+              from: 'Welche Werkstatt repariert zu langsam?',
+              to: 'Wo entsteht die zusätzliche Wartezeit tatsächlich – vor oder nach der Werkstattzuweisung?',
+            },
+            image: {
+              ...IMG.c2pWorkshopSegments,
+              alt: 'Prozessgraph des Werkstattpfads mit markierter Strecke Werkstattauftrag zuweisen (4.647), Fahrzeug annehmen (4.647), Fahrzeug zerlegen (5.936) und Reparatur abschließen (4.647); daneben die Minerva-Antwort mit der Tabelle der Teilstrecken ohne Hagel und im Juni-Hagel',
+              caption:
+                'Werkstattpfad im Vergleich: Ab der Werkstattzuweisung dauert die Reparatur mit und ohne Hagel rund 8,5 Tage – die zusätzliche Zeit entsteht davor.',
+            },
+            deepDive: {
+              title: 'Ursachenbild: gebündelte Besichtigung und regionale Werkstattzuweisung',
+              text: [
+                'Bei Hagel dauert der Übergang vom Teilschaden zur Besichtigungsfreigabe im Mittel 14 Tage und 6 Stunden, bei Sturm, Wildschaden und Unfall rund 2,5 Tage – etwa 5,7-mal so lange. Die langen Zeiten konzentrieren sich auf die Hagelserie in der Katastrophenregion Franken; Schadenart und Region lassen sich im Datensatz nicht als unabhängige Ursachen trennen.',
+                'Nach dem Hagel werden Besichtigungen im Hagelzentrum gebündelt, und die Werkstattzuweisung bevorzugt Werkstätten in der Garagenregion des Fahrzeugs. Beides verlängert die Wartezeit – erst auf die Besichtigung, dann auf die Werkstattzuweisung. Nachträge und Korrekturen erzeugen möglichen Zusatzaufwand, ihre Zeitwirkung ist jedoch nicht beziffert.',
+                'Die Steuerungsregeln sind im SLA-Katalog Kfz-Kasko 3.2 dokumentiert, den Minerva als Kontextdokument nutzt: Er unterscheidet Normal- und Kumulbetrieb und legt Service-Levels je Prozessabschnitt sowie Kapazitätsregeln fest. Der wichtigste Ansatzpunkt ist damit die Kapazität vor der Werkstattzuweisung – frühere Besichtigungstermine und gegebenenfalls die vorgesehene überregionale Umsteuerung prüfen, statt aus der längeren Gesamtdauer eine schlechtere Reparaturleistung abzuleiten.',
+              ],
+              images: [
+                {
+                  ...IMG.c2pHailCausePicture,
+                  alt: 'Minerva-Ursachenbild: Die Hagelserie in Franken im Juni 2025 führt über gebündelte Besichtigungen im Hagelzentrum zu längerer Wartezeit auf die Besichtigung und über die bevorzugte Werkstattzuweisung in der Garagenregion zu längerer Wartezeit auf die Werkstattzuweisung – Reparaturabschluss im Mittel 20,6 Tage später; Nachträge und Korrekturen als möglicher Zusatzaufwand ohne bezifferte Zeitwirkung',
+                  caption: 'Ursachenbild von Minerva: Die zusätzliche Zeit entsteht durch Kapazitäts- und Steuerungsregeln vor der Werkstatt – nicht durch die Reparatur.',
+                },
+                {
+                  ...IMG.c2pSlaContext,
+                  alt: 'Noreja AI-Hub, Perspektivenkontext der Claims-to-Payment-Perspektive: Kontextdokument „SLA Catalog Motor Insurance Claims“ mit Zusammenfassung, Keywords wie Kumulbetrieb, Gutachterdienst, Partnerwerkstatt und Werkstattauftrag sowie Kapiteln zu Service-Levels je Prozessabschnitt, Qualitätszielen und Kapazitätsregeln',
+                  caption: 'Fachlicher Kontext im AI-Hub: Der SLA-Katalog Kfz-Kasko liefert Minerva Service-Levels, Kumul- und Kapazitätsregeln für die Interpretation.',
+                },
+              ],
+            },
+          },
+          {
+            area: 'Triage',
+            title: '251 Dellen laufen den langen Weg – aber nicht jede Besichtigung ist vermeidbar',
+            metric: '15,6 %',
+            metricLabel: 'der als Delle klassifizierten Schäden laufen über den langen Werkstattpfad (251 von 1.604)',
+            text: [
+              'Von 1.604 als Delle klassifizierten Schäden laufen 251 über Besichtigung, Werkstattauftrag, Fahrzeugannahme, Zerlegung und Reparaturabschluss. Davon werden 173 vor Ort und 78 im Hagelzentrum besichtigt. Die übrigen 1.353 Dellenfälle nehmen den kurzen Weg über Drückreparatur oder Auszahlung.',
+              'Diese Fälle sind nicht automatisch falsch zugewiesen. Bei einem Teil wird das tatsächliche Schadenbild erst durch Besichtigung oder Gutachten sicher erkennbar. Die 251 Fälle sind klar identifizierte Prüfkandidaten, die sich einzeln öffnen lassen – die Einstufung „Delle“ allein beweist noch nicht, dass der aufwendigere Ablauf fachlich unnötig war.',
+              'Der Hebel liegt in einer besseren frühen Triage – nicht in pauschal weniger Prüfung.',
+            ],
+            table: {
+              caption: 'Dellen im Werkstattpfad nach Schadenart',
+              head: ['Schadenart', 'Anzahl'],
+              rows: [
+                ['Sturmschäden', '103'],
+                ['Hagelschäden', '78'],
+                ['Unfallschäden', '54'],
+                ['Wildschäden', '16'],
+                ['Gesamt', '251'],
+              ],
+            },
+            shift: {
+              from: 'Wie viele Besichtigungen können wir abschaffen?',
+              to: 'Welche Schäden lassen sich bereits früh sicher dem kurzen Regulierungsweg zuordnen?',
+            },
+            image: {
+              ...IMG.c2pDentTriage,
+              alt: 'Prozessgraph mit markierter Aktivität „Fahrzeug besichtigen (Freigabe)“ für 251 als Delle erfasste Schäden, davon 173 (69 %) mit Vor-Ort-Besichtigung; daneben die Minerva-Antwort mit der Verteilung nach Schadenart – 103 Sturm, 78 Hagel, 54 Unfall, 16 Wildschaden – und Beispielfällen zum Öffnen',
+              caption:
+                'Dellen im langen Weg: 251 Prüfkandidaten mit direkt öffenbaren Beispielfällen – aber keine 251 sicher vermeidbaren Besichtigungen.',
+            },
+            extraImages: [
+              {
+                ...IMG.c2pInspectionBranch,
+                alt: 'Detailansicht der Verzweigung nach „Teilschaden angelegt“: 4.468 Fälle (74 %) gehen im Mittel nach 4 Tagen 6 Stunden zur Besichtigungsfreigabe, 1.301 Fälle (22 %) nach 3 Tagen 12 Stunden zu „Drückreparatur / Auszahlung erledigt“; die Kanten sind nach Dauer eingefärbt, die markierte Kante reicht von 1 Tag bis 2 Wochen 5 Tage',
+                caption: 'Hier fällt die Triage-Entscheidung: Nach dem Teilschaden verzweigt der Prozess in die Besichtigung oder den kurzen Regulierungsweg.',
+              },
+            ],
+          },
+          {
+            area: 'Nachkalkulation',
+            title: 'Nacharbeit ist nicht automatisch Verschwendung',
+            metric: '27,7 %',
+            metricLabel: 'der Werkstattfälle mit mindestens einer Nachkalkulation (1.289 von 4.647)',
+            text: [
+              'Bei 4.647 Werkstattfällen entstehen insgesamt 5.936 Reparaturkalkulationen. 1.289 Fahrzeuge werden mindestens zweimal zerlegt und kalkuliert; mehr als zwei Zerlegungen je Fahrzeugannahme kommen im Datenbestand nicht vor. Bezogen auf alle 6.000 Schadenfälle sind es 21,5 %.',
+              'Verdeckte Schäden können erst während der Zerlegung sichtbar werden, etwa an Haltern, Sensoren oder Leitungen. Ein Nachtrag kann deshalb fachlich notwendig sein.',
+              'Er kostet trotzdem Zeit: Bei einmaliger Zerlegung vergehen von der Fahrzeugannahme bis zur Zerlegung im Mittel knapp 14 Stunden, bei Fahrzeugen mit zwei Zerlegungen gut 2 Tage. Nicht die Wiederholung selbst ist das Problem. Entscheidend ist, ob der Nachtrag früher erkannt oder schneller fachlich abgesichert werden kann.',
+            ],
+            table: {
+              caption: 'Zeit von der Fahrzeugannahme bis zur Zerlegung',
+              head: ['Gruppe', 'Fahrzeuge', 'Ø Annahme → Zerlegung'],
+              rows: [
+                ['Einmalige Zerlegung', '3.358', '13 Std. 52 Min.'],
+                ['Mindestens zwei Zerlegungen', '1.289', '2 Tage 8 Std. 15 Min.'],
+              ],
+            },
+            shift: {
+              from: 'Wie verhindern wir Nachkalkulationen?',
+              to: 'Welche Nachträge sind fachlich notwendig – und wo entsteht vermeidbare Wartezeit bei Erkennung und Freigabe?',
+            },
+            image: {
+              ...IMG.c2pRecalculationShare,
+              alt: 'Ausschnitt des Werkstattpfads: Fahrzeug annehmen (4.647), Fahrzeug zerlegen (5.936) und Reparatur abschließen (4.647); daneben die Minerva-Antwort: Der Anteil verdeckter Schäden beträgt 27,74 % der Reparaturfälle – 1.289 von 4.647 Fällen mit Fahrzeugannahme, definiert als einmal Fahrzeug annehmen und mindestens zweimal Fahrzeug zerlegen; bezogen auf alle 6.000 Schadenfälle 21,48 %',
+              caption:
+                'Nachkalkulation im Werkstattpfad: 5.936 Zerlegungen bei 4.647 Fahrzeugannahmen – 1.289 Fahrzeuge werden ein zweites Mal zerlegt und kalkuliert.',
+            },
+            extraImages: [
+              {
+                ...IMG.c2pRecalculationTime,
+                alt: 'Minerva-Tabelle: Einmalige Zerlegung 3.358 Fahrzeuge, Ø 13 Stunden 52 Minuten von der Fahrzeugannahme bis zur Zerlegung; mindestens zwei Zerlegungen 1.289 Fahrzeuge, Ø 2 Tage 8 Stunden 15 Minuten',
+                caption: 'Fahrzeuge mit Nachtrag brauchen von der Annahme bis zur Zerlegung im Mittel gut zwei Tage statt knapp 14 Stunden.',
+              },
+            ],
+            deepDive: {
+              title: 'Strukturelle Auffälligkeiten im Gesamtprozess',
+              text: [
+                'Die Zerlegung ist nicht die einzige Wiederholung im Prozess. Minerva grenzt drei strukturelle Muster ab, die für alle Schäden gelten – nicht nur für den Werkstattpfad. Sie erklären möglichen Zusatzaufwand, aber keinen nachgewiesenen Anteil der 20,6 zusätzlichen Tage im Juni-Hagel.',
+                'Wie ein Nachtrag im einzelnen Fall aussieht, zeigt Schaden 1008: Die Reparaturkalkulation wird am Tag nach der Fahrzeugannahme erstellt und knapp vier Tage später ergänzt; der Reparaturabschluss folgt gut drei Tage danach.',
+              ],
+              points: [
+                {
+                  title: 'Mehrfachzerlegung / möglicher Nachtrag',
+                  text: '1.289 zusätzliche Zerlegungsinstanzen. Zusätzliche Durchläufe sind belegt; nicht jeder Nachtrag ist vermeidbar.',
+                },
+                {
+                  title: 'Korrektur der Schadenaufnahme',
+                  text: '705 Wiederholungen. Nachgelagerte Ergänzungen verursachen Zusatzarbeit; eine Zahl unterschiedlicher Fälle ist nicht nachgewiesen.',
+                },
+                {
+                  title: 'Teilschaden vor Fahrzeugschaden',
+                  text: '231 Fälle mit unzulässiger Erfassungsreihenfolge gemäß Qualitätskatalog. Ein zusätzlicher Laufzeiteffekt ist nicht beziffert.',
+                },
+              ],
+              images: [
+                {
+                  ...IMG.c2pSingleCase,
+                  alt: 'Case-Ansicht des Schadens 1008 im Noreja Analyzer mit aktiviertem Fehlermuster „Nachbearbeitung“: Werkstattauftrag zuweisen am 25.06.2025, Fahrzeug angenommen am 28.06.2025, Reparaturkalkulation erstellen / ergänzen am 29.06.2025 und erneut am 02.07.2025, Reparatur abschließen am 06.07.2025',
+                  caption: 'Einzelfall mit Nachtrag: Die Reparaturkalkulation wird nach der Fahrzeugannahme erstellt und knapp vier Tage später ergänzt.',
+                },
+                {
+                  ...IMG.c2pReworkOverview,
+                  alt: 'Gesamter Claims-to-Payment-Prozessgraph mit rot markierten Nachbearbeitungen: Rückläufer zur Schadenaufnahme (Nachbearbeitungsanzahl 705), Teilschaden vor Fahrzeugschaden (231 Fälle, 4 %) und 5.936 Zerlegungen bei 4.647 Fahrzeugannahmen',
+                  caption: 'Gesamtprozess mit Nachbearbeitungen: Wiederholungen bei Aufnahme, Erfassungsreihenfolge und Zerlegung erscheinen als Fehlermuster – nicht als neue Prozessvarianten.',
+                },
+              ],
+            },
+          },
+        ],
+
+        levers: {
+          heading: 'Wo die größten Zeithebel liegen',
+          lead:
+            'Der Blick auf die einzelnen Teilstrecken verändert die Priorisierung: Die längste sichtbare End-to-End-Dauer ist nicht automatisch dort zu optimieren, wo der Prozess am Ende langsam erscheint. Das Management-Dashboard übersetzt die Standzeit in eine Kostenbasis – 702 Hagel-Werkstattfälle mit rund 8,9 zusätzlichen Standtagen ergeben bei 45,34 € je Tag rund 284.000 € geschätzte Mehrkosten für Mietwagen oder Nutzungsausfall. Das ist eine Modellrechnung, keine Ist-Kosten.',
+          rows: [
+            {
+              area: 'Schadenaufnahme',
+              statement: 'Digitale Kanäle deutlich schneller',
+              lever: 'Telefonische Aufnahme',
+              value: 'ca. 2,2 Tage',
+            },
+            {
+              area: 'Besichtigung',
+              statement: 'Stärkster Anstieg nach Hagel',
+              lever: 'Teilschaden bis Besichtigungsfreigabe',
+              value: '14,3 statt 2,5 Tage',
+            },
+            {
+              area: 'Werkstattzuweisung',
+              statement: 'Rückstau nach der Lastspitze',
+              lever: 'Freigabe bis Zuweisung',
+              value: '14,6 statt 5,6 Tage',
+            },
+            {
+              area: 'Reparatur',
+              statement: 'Trotz Hagel stabil',
+              lever: 'Zuweisung bis Reparaturabschluss',
+              value: '8,5 Tage',
+            },
+            {
+              area: 'Nachkalkulation',
+              statement: 'Fachlich teilweise notwendig',
+              lever: 'Erkennung und Freigabe',
+              value: 'fallabhängig',
+            },
+          ],
+          image: {
+            ...IMG.c2pDowntimeCost,
+            alt: 'Management-Dashboard „Standzeiten und Kostenbasis im Überblick“: 6.000 Schadenfälle, Ø Gesamtlaufzeit 37,1 Tage, Ø Standzeit 15,5 Tage von der Freigabe bis zum Reparaturabschluss, Ø Tagessatz 45,34 €; Kernaussage ≈ 284.000 € geschätzte Mehrkosten bei Hagel; nach Schadenstyp 51,3 Tage Gesamtlaufzeit und 23,1 Tage Standzeit bei Hagel gegenüber rund 14 Tagen Standzeit bei Sturm, Unfall und Wildschaden',
+            caption:
+              'Standzeit und Kostenbasis: Hagel-Werkstattfälle stehen im Mittel 23,1 statt rund 14 Tage – eine Modellrechnung für Mietwagen oder Nutzungsausfall, keine Ist-Kosten.',
+          },
+        },
+
+        aiContext: {
+          heading: 'Ursachen außerhalb des einzelnen Falls',
+          lead:
+            'Ein einzelner Schaden kann fachlich korrekt bearbeitet sein und trotzdem warten. Nach einem Kumulereignis konkurrieren viele Schadenfälle gleichzeitig um dieselben Gutachter-, Besichtigungs- oder Werkstattkapazitäten.',
+          blocks: [
+            {
+              title: 'In der Fallhistorie nur Liegezeit',
+              text: [
+                'In der isolierten Fallhistorie wäre diese Wartezeit nur als Liegezeit sichtbar: Zwischen Teilschaden und Besichtigungsfreigabe passiert scheinbar nichts, und kein Bearbeitungsschritt ist fehlerhaft.',
+                'Erst die Beziehung zu anderen Fällen und gemeinsam genutzten Ressourcen erklärt, warum sie entsteht – 1.202 Hagelschäden innerhalb weniger Tage treffen auf dieselben Besichtigungstermine im Hagelzentrum und dieselben Werkstätten in der Region.',
+              ],
+              quote: 'Die Wartezeit eines Schadens lässt sich nicht aus seiner eigenen Historie allein erklären.',
+            },
+            {
+              title: 'Der Cross-Case-Effekt',
+              text: [
+                'Nicht nur der einzelne Schaden bestimmt seine Durchlaufzeit – auch das Volumen und die Kapazitätsbelegung anderer Schäden wirken auf ihn.',
+                'Ein Event Knowledge Graph hält diese Beziehungen fest: Schaden, Teilschaden, Besichtigung und Werkstattauftrag bleiben mit Besichtigungsort und Werkstatt verbunden, statt in getrennten Fallhistorien zu verschwinden.',
+              ],
+              quote: 'Nicht jede Ursache eines Prozessproblems liegt innerhalb derselben Prozessinstanz.',
+            },
+          ],
+          image: {
+            ...IMG.c2pHailTimePattern,
+            alt: 'Musteransicht aller Hagelschäden in der Katastrophenregion, relativ zum Schadeneintritt und nach Dauer sortiert: Die Besichtigungsfreigaben (rote Quadrate) liegen zwischen rund eineinhalb und knapp vier Wochen, die Reparaturabschlüsse (blaue Punkte) zwischen einem und zwei Monaten',
+            caption:
+              'Alle Hagelschäden der Katastrophenregion in einer Sicht: Viele Fälle aus demselben Ereignis warten gleichzeitig auf die Besichtigungsfreigabe – ein Muster, das die einzelne Fallhistorie nicht zeigt.',
+          },
+        },
+
+        measures: {
+          heading: 'Vom Finding zur priorisierten Maßnahme',
+          lead:
+            'Ein Finding verbessert noch keinen Prozess. Im Impact Board werden Findings nach Wirkung, Umsetzungsaufwand und Unsicherheit bewertet. Process Excellence und Fachbereich entscheiden gemeinsam, welche Maßnahme wirtschaftlich und organisatorisch sinnvoll ist.',
+          quadrants: [
+            { name: 'Quick Wins', text: 'Hohe Wirkung, geringer Aufwand' },
+            { name: 'Strategisch', text: 'Hohe Wirkung, höherer Aufwand' },
+            { name: 'Low Priority', text: 'Geringe Wirkung, geringer Aufwand' },
+            { name: 'Verschieben', text: 'Geringe Wirkung, hoher Aufwand' },
+          ],
+          costCategories: [
+            'Wartezeit',
+            'Bearbeitungsaufwand',
+            'Partnerkapazität',
+            'Kundenmobilität',
+            'Servicequalität',
+            'Nacharbeit',
+            'Qualitätsrisiko',
+          ],
+          items: [
+            {
+              measure: 'Besichtigungs- und Gutachterkapazität für Kumulereignisse frühzeitig hochfahren',
+              benefit: 'Weniger Rückstau vor der Werkstattzuweisung',
+            },
+            {
+              measure: 'Freie Werkstattkapazitäten regional gezielter nutzen',
+              benefit: 'Kürzere Zuweisungszeit bei Lastspitzen',
+            },
+            {
+              measure: 'KI-gestützte Triage früher im Prozess einsetzen',
+              benefit: 'Eindeutige Dellen früher in den kurzen Regulierungsweg führen',
+            },
+            {
+              measure: 'Erkennung verdeckter Schäden verbessern',
+              benefit: 'Weniger späte Überraschungen im Reparaturprozess',
+            },
+            {
+              measure: 'Nachtragsfreigaben beschleunigen',
+              benefit: 'Weniger vermeidbare Wartezeit bei fachlich notwendigen Nachträgen',
+            },
+          ],
+          image: {
+            ...IMG.c2pImpactBoard,
+            alt: 'Noreja Impact Board mit Impact-/Aufwand-Matrix der fünf Claims-Findings: F-002 Besichtigung, F-003 Werkstattzuweisung und F-004 Triage / Direktreparatur im Quadranten Quick Wins, F-001 Meldekanal und F-005 Nachtrag im Quadranten Strategisch; die Kreisgröße zeigt die Sicherheit der Einschätzung',
+            caption:
+              'Impact-/Aufwand-Matrix: Besichtigung, Werkstattzuweisung und Triage landen bei den Quick Wins, Meldekanal und Nachtrag sind strategische Themen.',
+          },
+        },
+
+        loop: {
+          heading: 'Der Kreislauf: Insight → Action → Impact → Feedback',
+          lead:
+            'Der Verbesserungsprozess endet nicht bei der Umsetzung. Die Frage lautet nicht „Haben wir jetzt KI eingesetzt?“, sondern „Ist die Schadenregulierung dadurch schneller, stabiler oder qualitativ besser geworden?“',
+          steps: [
+            { step: 'Insight', text: 'Fehlermuster, Lastspitze oder fehlende Voraussetzung erkennen' },
+            { step: 'Action', text: 'Maßnahme ableiten, bewerten und priorisieren' },
+            { step: 'Impact', text: 'Erwartete Wirkung definieren und Maßnahme umsetzen' },
+            { step: 'Feedback', text: 'Wirkung erneut gegen die Prozessdaten messen' },
+          ],
+          questions: [
+            'Verkürzt sich die Zeit bis zur Besichtigung?',
+            'Sinkt die Wartezeit bis zur Werkstattzuweisung?',
+            'Werden geeignete Dellen früher dem kurzen Regulierungsweg zugeordnet?',
+            'Bleibt die Qualität der Schadenklassifikation erhalten?',
+            'Werden Nachträge schneller freigegeben?',
+            'Verbessert sich die Zeit bis zur Wiederherstellung der Mobilität?',
+            'Wird der Engpass beseitigt – oder nur in eine andere Region oder Prozessphase verschoben?',
+          ],
+        },
+
+        principlesHeading: 'Vier Prinzipien für die Analyse',
+        principles: [
+          {
+            title: 'Granularität erhalten',
+            text: 'Schaden, Fahrzeugschaden, Teilschaden, Besichtigung, Werkstattauftrag, Kalkulation und Zahlung bleiben mit ihren Beziehungen erhalten und werden nicht früh in einen flachen Eventlog aggregiert.',
+          },
+          {
+            title: 'Komplexität fachlich reduzieren',
+            text: 'Analysen beantworten konkrete Fachfragen, ohne die zugrunde liegenden Informationen und Beziehungen zu verlieren.',
+          },
+          {
+            title: 'Ursachen statt nur Auffälligkeiten',
+            text: 'Lange Laufzeiten, Wiederholungen oder auffällige Partner sind zunächst Beobachtungen. Erst Vergleichsgruppen, Prozessbeziehungen und fachlicher Kontext zeigen, welche Ursache tatsächlich plausibel ist.',
+          },
+          {
+            title: 'Erkenntnisse operationalisieren',
+            text: 'Findings werden zu Maßnahmen, nach Wirkung und Aufwand priorisiert und anschließend wieder gegen dieselben Prozessdaten gemessen.',
+          },
+        ],
+
+        faq: [
+          {
+            question: 'Was ist ein Claims-to-Payment-Prozess?',
+            answer:
+              'Claims-to-Payment ist der End-to-End-Prozess von der Schadenmeldung bis zur Regulierung und Zahlung. Im Kfz-Kaskoszenario reicht er von Schadenaufnahme und Deckungsprüfung über Besichtigung, Gutachten, Werkstattzuweisung und Reparatur bis zu Abrechnung und Zahlung.',
+          },
+          {
+            question: 'Warum ist ein Unwetterschaden für Process Mining besonders interessant?',
+            answer:
+              'Weil viele Schäden in kurzer Zeit dieselben Ressourcen und Partner beanspruchen. Dadurch entstehen Cross-Case-Abhängigkeiten: Ein einzelner Schaden kann warten, obwohl in seiner eigenen Prozesshistorie kein Fehler sichtbar ist.',
+          },
+          {
+            question: 'Was bedeutet ein Kumulereignis für die Schadenregulierung?',
+            answer:
+              'Ein Kumulereignis wie eine Hagelserie löst in kurzer Zeit sehr viele gleichartige Schäden aus – im Use-Case 1.202 Hagelschäden zwischen dem 5. und 8. Juni 2025. Sie treffen gleichzeitig auf dieselben Besichtigungs- und Werkstattkapazitäten. Der SLA-Katalog im Use-Case unterscheidet deshalb zwischen Normal- und Kumulbetrieb.',
+          },
+          {
+            question: 'Welche Engpässe zeigt die Analyse im Claims-to-Payment-Prozess?',
+            answer:
+              'Im Use-Case steigt die Zeit vom Schadeneintritt bis zum Reparaturabschluss während des Juni-Hagels von 22,2 auf 42,8 Tage. Die zusätzliche Laufzeit konzentriert sich auf Besichtigung und Werkstattzuweisung; die eigentliche Reparaturdauer bleibt mit 8,5 Tagen praktisch unverändert.',
+          },
+          {
+            question: 'Sind lange Werkstattlaufzeiten ein Beweis schlechter Partnerleistung?',
+            answer:
+              'Nein. Im Use-Case bleibt die Zeit von der Werkstattzuweisung bis zum Reparaturabschluss mit und ohne Hagel bei 8,5 Tagen. Der sichtbare End-to-End-Effekt entsteht überwiegend davor.',
+          },
+          {
+            question: 'Sind 251 Dellen im Werkstattpfad automatisch Fehlsteuerungen?',
+            answer:
+              'Nein. Bei einem Teil der Fälle wird das tatsächliche Schadenbild erst durch Besichtigung oder Gutachten sicher erkannt. Die Zahl zeigt ein Potenzial für bessere Triage, nicht 251 sicher vermeidbare Besichtigungen.',
+          },
+          {
+            question: 'Warum ist eine Nachkalkulation nicht automatisch ein Prozessfehler?',
+            answer:
+              'Verdeckte Schäden können erst bei der Zerlegung sichtbar werden. Ein Nachtrag kann deshalb fachlich notwendig sein. Analysiert werden sollte, ob Erkennung und Freigabe unnötige Wartezeit erzeugen.',
+          },
+          {
+            question: 'Stammen die Kennzahlen von einem echten Versicherer?',
+            answer:
+              'Nein. Die Kennzahlen stammen aus einem synthetischen Demonstrationsdatensatz, dessen Datenmodell sich an Guidewire ClaimCenter orientiert. Sie veranschaulichen Analysewege und methodische Zusammenhänge und sind keine Produktivkennzahlen eines Kunden.',
+          },
+        ],
+
+        caseHeading: 'Die vollständige Case-Beschreibung',
+        caseText:
+          'Event Knowledge Graph, Prozessperspektiven, Minerva-Fragen, Vergleichsgruppen, Cross-Case-Abhängigkeiten und der Weg vom Finding zur Verbesserungsinitiative – Schritt für Schritt im Noreja Help Center.',
+        caseCta: 'Case im Help Center lesen',
+      },
+
+      en: {
+        scenario: 'End-to-end process · Motor own-damage claims after a severe storm',
+        metaTitle: 'Claims-to-Payment: Process Mining for Motor Insurance Claims | Noreja',
+        metaDescription:
+          'Claims-to-payment in motor own-damage claims after a hailstorm: how process mining shows that the bottleneck is not the repair shop but inspection and repair shop assignment – plus reporting channel, triage and supplementary estimates.',
+        keywords: [
+          'claims-to-payment',
+          'claims handling',
+          'motor insurance claims',
+          'motor claims settlement',
+          'comprehensive car insurance',
+          'hail damage',
+          'catastrophe event',
+          'cat event claims surge',
+          'claims management',
+          'process mining insurance',
+          'repair shop steering',
+          'vehicle inspection',
+          'claims triage',
+          'supplementary estimate',
+          'claims cycle time',
+          'Guidewire ClaimCenter',
+          'event knowledge graph',
+          'causal process mining',
+        ],
+        tagline:
+          'From first notice of loss to payment: how process intelligence exposes waiting times, capacity bottlenecks and rework in motor own-damage claims handling – and turns them into prioritised measures.',
+        definition:
+          'Claims-to-payment is the end-to-end process from the first notice of loss to settlement and payment. In motor own-damage (comprehensive) insurance it covers claim intake and coverage check, inspection and appraisal, repair shop assignment and repair, and finally invoicing and payment. From the customer’s side it sounds simple: report the damage, have it assessed, get it repaired, get paid. In reality several business objects, partners and decisions interlock – a claim can consist of several exposures, take different settlement routes, produce several repair estimates and compete for shared appraiser or repair shop capacity. After a severe storm this shows whether only the entry of the process is fast – or whether the entire claims handling can cope with the additional volume.',
+        demoNote:
+          'Note: the figures shown come from a synthetic demonstration dataset whose data model is based on Guidewire ClaimCenter. They illustrate analysis paths and methodological relationships and are not production figures of any customer.',
+        definitionImage: {
+          ...IMG.c2pEntityGraph,
+          alt: 'Event knowledge graph of motor claims handling: activities from the ClaimCenter tables cc_claim (claim occurred, reported by phone, app or web, storm, hail, accident and animal collision damage), cc_activity (intake, coverage check, triage), cc_incident, cc_exposure (create exposure), cc_servicerequest for inspection, repair order, paintless dent repair and rental car, plus cc_servicerequestinvoice, cc_transaction_reserve, cc_transaction_payment and cc_check (German labels)',
+          caption:
+            'Event knowledge graph of the claims-to-payment process: claim, vehicle incident, exposure, inspection, repair order, invoice and payment stay connected as objects of their own. The data model is based on Guidewire ClaimCenter.',
+        },
+
+        keyFacts: [
+          {
+            value: '6,000',
+            label: 'Claims',
+            detail: 'in four regions in 2025',
+          },
+          {
+            value: '1,202',
+            label: 'Hail claims',
+            detail: 'catastrophe event from 5 to 8 June 2025',
+          },
+          {
+            value: '42.8 vs 22.2 days',
+            label: 'Loss date to repair completion',
+            detail: 'June hail versus claims without hail on the repair shop path',
+          },
+          {
+            value: '8.5 days',
+            label: 'Repair time – with and without hail',
+            detail: 'repair shop assignment to repair completion stays stable',
+          },
+          {
+            value: '251 of 1,604',
+            label: 'Dents on the long repair shop path',
+            detail: 'potential for earlier triage, not automatically mis-routing',
+          },
+          {
+            value: '1,289',
+            label: 'Cases with a supplementary estimate',
+            detail: '27.7% of the 4,647 repair shop cases',
+          },
+        ],
+        keyFactsImage: {
+          ...IMG.c2pQuarterlyDashboard,
+          alt: 'Management dashboard “claims handling by quarter” for 2025: 6,000 claims, 37.1 days average cycle time, 4,647 repair shop cases and 1,353 paintless dent repairs or cash settlements; tables on overall development, durations along the process, reporting channels and settlement types, repair shops and payment per quarter, with peaks in Q2 highlighted (German labels)',
+          caption:
+            'Management dashboard by quarter: claim volume, durations, reporting channels, repair shop steering and payment – the values of the hail quarter Q2 are highlighted.',
+        },
+
+        phasesHeading: 'The process in three phases',
+        phasesLead:
+          'Already at claim intake, information sits in different objects and systems. After that, the flow branches into different settlement routes depending on the damage pattern. Inspection, appraisal, repair shop, estimate and payment have to be brought together before the claim can be closed.',
+        phasesImage: {
+          ...IMG.c2pEndToEnd,
+          alt: 'Claims-to-payment process perspective: claim occurs as storm, hail, accident or animal collision damage, reported by phone, app or web (AI-assisted), claim intake, coverage check, triage, vehicle incident and exposure created; then inspection on site or off site, repair order, vehicle drop-off, repair estimate and repair completion, or paintless dent repair / cash settlement; reserve set in parallel; finally invoice, payment approval and payment run (German labels)',
+          caption:
+            'Process perspective from first notice of loss to payment run: after the exposure, the flow branches into the repair shop path or the short route via paintless dent repair or cash settlement.',
+        },
+        phases: [
+          {
+            title: 'Claim intake: notice of loss, intake & coverage check',
+            summary:
+              'A claim can be reported via app, web or phone. Digital intake is AI-assisted. Coverage, damage pattern and completeness are then checked and the settlement route is decided.',
+            steps: ['Claim reported', 'Claim taken in', 'Coverage checked', 'Damage pattern classified', 'Settlement route decided'],
+            objects: ['Claim', 'Vehicle incident', 'Exposure', 'Intake', 'Coverage check'],
+            question:
+              'How much time does AI save at intake – and what share of the entire settlement does this advantage account for?',
+          },
+          {
+            title: 'Inspection & repair shop: from appraisal to repair',
+            summary:
+              'Depending on the damage pattern, different routes follow. Clear-cut dents can be settled quickly via paintless dent repair or a cash settlement; other damage goes through inspection, appraisal, repair shop assignment and repair. After the hailstorm, inspections are partly bundled in a hail centre. If hidden damage is found when the vehicle is dismantled, an additional estimate may be needed.',
+            steps: [
+              'Inspection released',
+              'Appraisal prepared',
+              'Repair shop assigned',
+              'Vehicle dropped off',
+              'Repair carried out',
+              'Supplementary estimate if needed',
+            ],
+            objects: ['Exposure', 'Inspection', 'Appraisal', 'Repair order', 'Repair estimate', 'Supplement'],
+            question:
+              'Does the repair take longer – or is the claim waiting for inspection, assignment or a shared resource?',
+          },
+          {
+            title: 'Invoicing & payment: approval and payment run',
+            summary:
+              'After the repair or the settlement decision come invoicing, payment approval and payment. Approvals are scheduled for Monday, Wednesday and Friday, plus a payment run on Fridays. Batching that is necessary for business reasons can therefore add waiting time.',
+            steps: ['Invoice created', 'Payment approved', 'Payment run executed', 'Claim closed'],
+            objects: ['Invoice', 'Payment approval', 'Payment'],
+            question:
+              'Which waiting times come from approval and payment organisation – and which of them are necessary?',
+          },
+        ],
+        objectsNote:
+          'A business case is not the same as a single business object. What matters is keeping claim, exposures, appraisals, repair orders, estimates and payments together with their relationships instead of flattening them early into a single event log – only then can every finding be traced back to the affected exposure, repair order or individual estimate.',
+
+        findingsHeading: 'Five findings along the process',
+        findingsLead:
+          'The following anomalies were analysed with Noreja. Each answers a concrete business question – and shifts it from “What happened?” to “Why did it happen and what follows from it?”.',
+        findings: [
+          {
+            area: 'Claim intake',
+            title: 'Digital reports are faster – but the case mix changes the comparison',
+            metric: '≈ 2 days',
+            metricLabel: 'time advantage of digital intake over reporting by phone',
+            text: [
+              'Claims reported via the app are taken in within about 2 hours, web reports within about 8 hours and phone reports within about 2.2 days. The plain time comparison suggests a simple measure: steer as many customers as possible into digital channels.',
+              'But the comparison groups differ. 96% of phone cases run through the longer repair shop path, compared with 52% of digital reports. Almost half of the digitally reported claims are settled via paintless dent repair or cash settlement, hardly any of the phone claims.',
+              'Digital intake creates a real advantage. Speeding up reporting further, however, does not remove a bottleneck at inspection or repair shop assignment.',
+            ],
+            table: {
+              caption: 'Phone compared with app and web',
+              head: ['Observation', 'Phone', 'App / web'],
+              rows: [
+                ['Average cycle time', '40.5 days', '32.3 days'],
+                ['Report → claim intake', '2 d 4 h 39 min', '4 h 6 min'],
+                ['Cases with inspection and repair shop assignment', '3,334 of 3,461 · 96.3%', '1,313 of 2,539 · 51.7%'],
+                ['Cases with paintless dent repair or cash settlement', '127 of 3,461 · 3.7%', '1,226 of 2,539 · 48.3%'],
+              ],
+            },
+            shift: {
+              from: 'Which reporting channel is fastest?',
+              to: 'How much of the longer cycle time does the channel explain – and how much the different case mix?',
+            },
+            image: {
+              ...IMG.c2pChannelIntake,
+              alt: 'Process graph of claim reporting: 6,000 claims, of which 3,461 reported by phone, 1,619 via the app and 920 via the web; highlighted edge “report claim by phone → take in claim” with an average of 2 days 4 hours; next to it the Minerva table: app 1 h 56 min (0.3% of the cycle time), web 7 h 54 min (1.0%), phone 2 d 4 h 39 min (5.4%) (German labels)',
+              caption:
+                'Reporting channel and claim intake: phone reports take just over two days until intake, app and web reports only hours – a small share of the total cycle time.',
+            },
+            deepDive: {
+              title: 'What explains the difference between phone and digital reports',
+              text: [
+                'Phone cases take 40.5 days on average, digitally reported cases 32.3 days – a difference of 8.2 days. The directly measurable advantage at the process entry is about 2.1 days for the app and 1.9 days for the web. Arithmetically, it explains roughly a quarter of the total difference in cycle time.',
+                'The rest of the difference lies in the composition of cases: phone cases take the more elaborate repair shop route far more often, while comparable repair shop transitions take almost the same time. Phone cases are therefore not handled more slowly across the board. The damage pattern determines the handling route; the influence of severity, region and catastrophe mode remains open.',
+                'The statement “AI alone saves 8.2 days” would therefore go too far. What is proven is the slower first intake and the different case mix.',
+              ],
+              images: [
+                {
+                  ...IMG.c2pChannelCaseMix,
+                  alt: 'Minerva answer “what explains the difference”: phone 40.5 days versus 32.3 days for app and web, report to intake 2 days 4 hours 39 minutes versus 4 hours 6 minutes, 96.3% of phone cases with inspection and repair shop assignment versus 51.7%, 3.7% versus 48.3% with paintless dent repair or cash settlement (German labels)',
+                  caption: 'Minerva separates channel effect and case mix: phone cases take the more elaborate repair shop route far more often.',
+                },
+                {
+                  ...IMG.c2pChannelCause,
+                  alt: 'Minerva cause picture: the business rule “the damage pattern determines the handling route”, a measured 2 extra days until intake and a measured 96.3% on the repair shop route versus 51.7% for digital reports lead to phone cases taking 8.2 days longer on average; the influence of severity, region and catastrophe mode is open (German labels)',
+                  caption: 'Cause picture: measured effects and open influences are reported separately – “AI saves 8.2 days” would go too far.',
+                },
+              ],
+            },
+          },
+          {
+            area: 'Peak load',
+            title: 'The delay is a catastrophe event – not a permanent deterioration',
+            metric: '1,202',
+            metricLabel: 'hail claims within a few days – catastrophe event from 5 to 8 June 2025',
+            text: [
+              'Normally there are about five to six days between inspection release and repair shop assignment. In June and July the duration rises to almost two weeks and then returns to its previous level.',
+              'In Q2, the time to repair shop assignment is 9.3 instead of 5.6 days. At the same time, the average cycle time rises to 43.3 days compared with about 30 days in Q1 and Q4; Q3, at 38.8 days, is still in the aftermath of the event. The repair itself – from vehicle drop-off to completion – stays at about six days in every quarter.',
+              'The concentration in time argues against the blanket explanation of a process that performs worse all year round.',
+            ],
+            table: {
+              caption: 'Claims handling by quarter 2025 · average calendar days, segments repair shop cases only',
+              head: ['KPI / segment', 'Q1', 'Q2', 'Q3', 'Q4'],
+              rows: [
+                ['Claims', '1,193', '2,382', '1,165', '1,260'],
+                ['Repair shop cases', '989', '1,669', '961', '1,028'],
+                ['Average cycle time', '30.18', '43.34', '38.79', '30.09'],
+                ['Exposure → inspection release', '2.55', '7.47', '2.55', '2.54'],
+                ['Inspection → repair order', '5.59', '9.34', '5.68', '5.67'],
+                ['Drop-off → repair completion', '6.00', '5.99', '6.08', '6.06'],
+              ],
+            },
+            shift: {
+              from: 'Why is our claims process getting slower and slower?',
+              to: 'Which process segments come under pressure during the peak load – and normalise again afterwards?',
+            },
+            image: {
+              ...IMG.c2pAssignmentTimeSeries,
+              alt: 'Time series of the duration from “inspect vehicle (release)” to “assign repair order” from February 2025 to January 2026: steady at just under six days, a peak of almost two weeks in June and July 2025, then back to the previous level (German labels)',
+              caption:
+                'Time series inspection release → repair shop assignment: the peak in June and July coincides with the hail event and disappears afterwards.',
+            },
+          },
+          {
+            area: 'Inspection & repair shop',
+            title: 'The repair shop looks slow. The bottleneck is in front of it.',
+            metric: '+20.6 days',
+            metricLabel: 'additional end-to-end time during the June hail – 42.8 instead of 22.2 days on the repair shop path',
+            text: [
+              'On the repair shop path, the time from loss date to repair completion rises from 22.2 to 42.8 days during the June hail. The additional time, however, does not arise in the repair itself.',
+              'Paint damage here means claims on the repair shop path – as opposed to the short route via paintless dent repair or cash settlement. Only repair shop paths are therefore compared; total process times including dent repairs would not be a suitable comparison.',
+              'The repair time stays stable. The bottleneck lies mainly in inspection and repair shop assignment: about 11.7 of the additional days arise before the inspection release, about 9 days before the repair shop assignment.',
+            ],
+            prompt: 'When does paint damage take longer than usual?',
+            table: {
+              caption: 'Segments of the repair shop path: without hail and during the June hail',
+              head: ['Segment', 'Without hail', 'June hail', 'Difference'],
+              rows: [
+                ['Loss date → repair completion', '22.2 days', '42.8 days', '20.6 days longer'],
+                ['Exposure → inspection release', '2.5 days', '14.3 days', 'about 11.7 days longer'],
+                ['Inspection release → repair shop assignment', '5.6 days', '14.6 days', 'about 9 days longer'],
+                ['Repair shop assignment → repair completion', '8.5 days', '8.5 days', 'practically the same'],
+              ],
+            },
+            shift: {
+              from: 'Which repair shop repairs too slowly?',
+              to: 'Where does the additional waiting time actually arise – before or after the repair shop assignment?',
+            },
+            image: {
+              ...IMG.c2pWorkshopSegments,
+              alt: 'Process graph of the repair shop path with the highlighted segment assign repair order (4,647), vehicle drop-off (4,647), dismantle vehicle (5,936) and complete repair (4,647); next to it the Minerva answer with the table of segments without hail and during the June hail (German labels)',
+              caption:
+                'Repair shop path compared: from the repair shop assignment onwards, the repair takes about 8.5 days with and without hail – the additional time arises before it.',
+            },
+            deepDive: {
+              title: 'Cause picture: bundled inspections and regional repair shop assignment',
+              text: [
+                'For hail, the transition from exposure to inspection release takes 14 days and 6 hours on average, for storm, animal collision and accident damage about 2.5 days – roughly 5.7 times as long. The long times are concentrated on the hail series in the catastrophe region of Franconia; in this dataset, damage type and region cannot be separated as independent causes.',
+                'After the hailstorm, inspections are bundled in the hail centre, and repair shop assignment prefers shops in the vehicle’s home region. Both lengthen the waiting time – first for the inspection, then for the repair shop assignment. Supplements and corrections create possible extra effort, but their effect on time is not quantified.',
+                'The steering rules are documented in the motor own-damage SLA catalogue 3.2, which Minerva uses as a context document: it distinguishes normal and catastrophe mode and sets service levels per process segment as well as capacity rules. The most important starting point is therefore the capacity in front of the repair shop assignment – earlier inspection appointments and, where appropriate, the planned redirection across regions – rather than inferring poorer repair performance from the longer total duration.',
+              ],
+              images: [
+                {
+                  ...IMG.c2pHailCausePicture,
+                  alt: 'Minerva cause picture: the hail series in Franconia in June 2025 leads via bundled inspections in the hail centre to a longer wait for inspection, and via repair shop assignment preferring the home region to a longer wait for assignment – repair completed 20.6 days later on average; supplements and corrections as possible extra effort without quantified time effect (German labels)',
+                  caption: 'Minerva’s cause picture: the additional time comes from capacity and steering rules in front of the repair shop – not from the repair.',
+                },
+                {
+                  ...IMG.c2pSlaContext,
+                  alt: 'Noreja AI Hub, perspective context of the claims-to-payment perspective: context document “SLA Catalog Motor Insurance Claims” with summary, keywords such as catastrophe mode, appraisal service, partner repair shop and repair order, and chapters on service levels per process segment, quality targets and capacity rules',
+                  caption: 'Business context in the AI Hub: the motor own-damage SLA catalogue gives Minerva service levels, catastrophe and capacity rules for the interpretation.',
+                },
+              ],
+            },
+          },
+          {
+            area: 'Triage',
+            title: '251 dents take the long route – but not every inspection is avoidable',
+            metric: '15.6%',
+            metricLabel: 'of the claims classified as dents run through the long repair shop path (251 of 1,604)',
+            text: [
+              'Of 1,604 claims classified as dents, 251 run through inspection, repair order, vehicle drop-off, dismantling and repair completion. Of these, 173 are inspected on site and 78 in the hail centre. The remaining 1,353 dent cases take the short route via paintless dent repair or cash settlement.',
+              'These cases are not automatically mis-routed. For some of them, the actual damage pattern only becomes certain through inspection or appraisal. The 251 cases are clearly identified review candidates that can be opened one by one – the “dent” classification alone does not prove that the more elaborate route was unnecessary.',
+              'The lever lies in better early triage – not in less checking across the board.',
+            ],
+            table: {
+              caption: 'Dents on the repair shop path by damage type',
+              head: ['Damage type', 'Count'],
+              rows: [
+                ['Storm damage', '103'],
+                ['Hail damage', '78'],
+                ['Accident damage', '54'],
+                ['Animal collision damage', '16'],
+                ['Total', '251'],
+              ],
+            },
+            shift: {
+              from: 'How many inspections can we abolish?',
+              to: 'Which claims can already be assigned safely to the short settlement route at an early stage?',
+            },
+            image: {
+              ...IMG.c2pDentTriage,
+              alt: 'Process graph with the highlighted activity “inspect vehicle (release)” for 251 claims recorded as dents, of which 173 (69%) with on-site inspection; next to it the Minerva answer with the breakdown by damage type – 103 storm, 78 hail, 54 accident, 16 animal collision – and example cases to open (German labels)',
+              caption:
+                'Dents on the long route: 251 review candidates with example cases that open directly – but not 251 inspections that could safely have been avoided.',
+            },
+            extraImages: [
+              {
+                ...IMG.c2pInspectionBranch,
+                alt: 'Detail view of the branch after “exposure created”: 4,468 cases (74%) go to inspection release after 4 days 6 hours on average, 1,301 cases (22%) after 3 days 12 hours to “paintless dent repair / cash settlement completed”; edges coloured by duration, the highlighted edge ranges from 1 day to 2 weeks 5 days (German labels)',
+                caption: 'This is where the triage decision is made: after the exposure, the process branches into inspection or the short settlement route.',
+              },
+            ],
+          },
+          {
+            area: 'Supplementary estimate',
+            title: 'Rework is not automatically waste',
+            metric: '27.7%',
+            metricLabel: 'of repair shop cases with at least one supplementary estimate (1,289 of 4,647)',
+            text: [
+              'For 4,647 repair shop cases, a total of 5,936 repair estimates are produced. 1,289 vehicles are dismantled and estimated at least twice; more than two dismantlings per vehicle drop-off do not occur in the data. Measured against all 6,000 claims, that is 21.5%.',
+              'Hidden damage – to brackets, sensors or lines, for example – may only become visible when the vehicle is dismantled. A supplement can therefore be necessary for business reasons.',
+              'It still costs time: with a single dismantling, just under 14 hours pass on average between vehicle drop-off and dismantling, for vehicles dismantled twice just over 2 days. The repetition itself is not the problem. What matters is whether the supplement can be detected earlier or validated faster.',
+            ],
+            table: {
+              caption: 'Time from vehicle drop-off to dismantling',
+              head: ['Group', 'Vehicles', 'Avg. drop-off → dismantling'],
+              rows: [
+                ['Dismantled once', '3,358', '13 h 52 min'],
+                ['Dismantled at least twice', '1,289', '2 d 8 h 15 min'],
+              ],
+            },
+            shift: {
+              from: 'How do we prevent supplementary estimates?',
+              to: 'Which supplements are necessary – and where does avoidable waiting time arise in detection and approval?',
+            },
+            image: {
+              ...IMG.c2pRecalculationShare,
+              alt: 'Section of the repair shop path: vehicle drop-off (4,647), dismantle vehicle (5,936) and complete repair (4,647); next to it the Minerva answer: hidden damage accounts for 27.74% of repair cases – 1,289 of 4,647 cases with vehicle drop-off, defined as one drop-off and at least two dismantlings; 21.48% measured against all 6,000 claims (German labels)',
+              caption:
+                'Supplementary estimates on the repair shop path: 5,936 dismantlings for 4,647 vehicle drop-offs – 1,289 vehicles are dismantled and estimated a second time.',
+            },
+            extraImages: [
+              {
+                ...IMG.c2pRecalculationTime,
+                alt: 'Minerva table: dismantled once 3,358 vehicles, 13 hours 52 minutes on average from drop-off to dismantling; dismantled at least twice 1,289 vehicles, 2 days 8 hours 15 minutes on average (German labels)',
+                caption: 'Vehicles with a supplement take just over two days from drop-off to dismantling instead of just under 14 hours.',
+              },
+            ],
+            deepDive: {
+              title: 'Structural anomalies across the whole process',
+              text: [
+                'Dismantling is not the only repetition in the process. Minerva separates three structural patterns that apply to all claims – not only to the repair shop path. They explain possible extra effort, but no proven share of the 20.6 additional days during the June hail.',
+                'Claim 1008 shows what a supplement looks like in a single case: the repair estimate is created the day after vehicle drop-off and supplemented almost four days later; repair completion follows just over three days after that.',
+              ],
+              points: [
+                {
+                  title: 'Repeated dismantling / possible supplement',
+                  text: '1,289 additional dismantling instances. Additional passes are proven; not every supplement is avoidable.',
+                },
+                {
+                  title: 'Correction of claim intake',
+                  text: '705 repetitions. Later additions cause extra work; a number of distinct cases is not proven.',
+                },
+                {
+                  title: 'Exposure before vehicle incident',
+                  text: '231 cases with an inadmissible recording sequence according to the quality catalogue. An additional effect on cycle time is not quantified.',
+                },
+              ],
+              images: [
+                {
+                  ...IMG.c2pSingleCase,
+                  alt: 'Case view of claim 1008 in the Noreja Analyzer with the error pattern “rework” enabled: repair order assigned on 25 June 2025, vehicle dropped off on 28 June 2025, repair estimate created / supplemented on 29 June 2025 and again on 2 July 2025, repair completed on 6 July 2025 (German labels)',
+                  caption: 'Single case with a supplement: the repair estimate is created after vehicle drop-off and supplemented almost four days later.',
+                },
+                {
+                  ...IMG.c2pReworkOverview,
+                  alt: 'Complete claims-to-payment process graph with rework highlighted in red: loops back to claim intake (rework count 705), exposure before vehicle incident (231 cases, 4%) and 5,936 dismantlings for 4,647 vehicle drop-offs (German labels)',
+                  caption: 'The whole process with rework: repetitions at intake, recording sequence and dismantling appear as error patterns – not as new process variants.',
+                },
+              ],
+            },
+          },
+        ],
+
+        levers: {
+          heading: 'Where the biggest time levers are',
+          lead:
+            'Looking at the individual segments changes the prioritisation: the longest visible end-to-end duration is not automatically to be optimised where the process appears slow at the end. The management dashboard translates vehicle downtime into a cost basis – 702 hail repair shop cases with about 8.9 additional downtime days at €45.34 per day add up to roughly €284,000 in estimated extra costs for rental cars or loss-of-use compensation. This is a model calculation, not actual costs.',
+          rows: [
+            {
+              area: 'Claim intake',
+              statement: 'Digital channels much faster',
+              lever: 'Intake by phone',
+              value: 'approx. 2.2 days',
+            },
+            {
+              area: 'Inspection',
+              statement: 'Steepest rise after the hailstorm',
+              lever: 'Exposure to inspection release',
+              value: '14.3 vs 2.5 days',
+            },
+            {
+              area: 'Repair shop assignment',
+              statement: 'Backlog after the peak load',
+              lever: 'Release to assignment',
+              value: '14.6 vs 5.6 days',
+            },
+            {
+              area: 'Repair',
+              statement: 'Stable despite the hail',
+              lever: 'Assignment to repair completion',
+              value: '8.5 days',
+            },
+            {
+              area: 'Supplementary estimate',
+              statement: 'Partly necessary for business reasons',
+              lever: 'Detection and approval',
+              value: 'case-dependent',
+            },
+          ],
+          image: {
+            ...IMG.c2pDowntimeCost,
+            alt: 'Management dashboard “downtime and cost basis at a glance”: 6,000 claims, 37.1 days average cycle time, 15.5 days average downtime from release to repair completion, €45.34 average daily rate; key message ≈ €284,000 estimated extra costs for hail; by damage type 51.3 days cycle time and 23.1 days downtime for hail versus about 14 days downtime for storm, accident and animal collision (German labels)',
+            caption:
+              'Downtime and cost basis: hail repair shop cases stand still for 23.1 instead of about 14 days on average – a model calculation for rental cars or loss of use, not actual costs.',
+          },
+        },
+
+        aiContext: {
+          heading: 'Causes outside the individual case',
+          lead:
+            'A single claim can be handled correctly and still wait. After a catastrophe event, many claims compete at the same time for the same appraiser, inspection or repair shop capacity.',
+          blocks: [
+            {
+              title: 'Only idle time in the case history',
+              text: [
+                'In the isolated case history, this waiting time would only show up as idle time: nothing seems to happen between exposure and inspection release, and no handling step is faulty.',
+                'Only the relationship to other cases and shared resources explains why it arises – 1,202 hail claims within a few days meet the same inspection appointments in the hail centre and the same repair shops in the region.',
+              ],
+              quote: 'The waiting time of a claim cannot be explained from its own history alone.',
+            },
+            {
+              title: 'The cross-case effect',
+              text: [
+                'A claim’s cycle time is not determined by the claim alone – the volume and capacity utilisation of other claims act on it as well.',
+                'An event knowledge graph keeps these relationships: claim, exposure, inspection and repair order stay connected to the inspection location and the repair shop instead of disappearing into separate case histories.',
+              ],
+              quote: 'Not every cause of a process problem lies within the same process instance.',
+            },
+          ],
+          image: {
+            ...IMG.c2pHailTimePattern,
+            alt: 'Pattern view of all hail claims in the catastrophe region, relative to the loss date and sorted by duration: inspection releases (red squares) lie between about one and a half and almost four weeks, repair completions (blue dots) between one and two months (German labels)',
+            caption:
+              'All hail claims of the catastrophe region in one view: many cases from the same event wait for the inspection release at the same time – a pattern the individual case history does not show.',
+          },
+        },
+
+        measures: {
+          heading: 'From finding to prioritised measure',
+          lead:
+            'A finding alone does not improve a process. In the Impact Board, findings are rated by impact, implementation effort and uncertainty. Process excellence and the business department decide together which measure makes economic and organisational sense.',
+          quadrants: [
+            { name: 'Quick wins', text: 'High impact, low effort' },
+            { name: 'Strategic', text: 'High impact, higher effort' },
+            { name: 'Low priority', text: 'Low impact, low effort' },
+            { name: 'Postpone', text: 'Low impact, high effort' },
+          ],
+          costCategories: [
+            'Waiting time',
+            'Handling effort',
+            'Partner capacity',
+            'Customer mobility',
+            'Service quality',
+            'Rework',
+            'Quality risk',
+          ],
+          items: [
+            {
+              measure: 'Ramp up inspection and appraiser capacity for catastrophe events early',
+              benefit: 'Less backlog in front of repair shop assignment',
+            },
+            {
+              measure: 'Use free repair shop capacity across regions more deliberately',
+              benefit: 'Shorter assignment time during peak loads',
+            },
+            {
+              measure: 'Use AI-assisted triage earlier in the process',
+              benefit: 'Route clear-cut dents to the short settlement route sooner',
+            },
+            {
+              measure: 'Improve detection of hidden damage',
+              benefit: 'Fewer late surprises in the repair process',
+            },
+            {
+              measure: 'Speed up approval of supplements',
+              benefit: 'Less avoidable waiting time for necessary supplements',
+            },
+          ],
+          image: {
+            ...IMG.c2pImpactBoard,
+            alt: 'Noreja Impact Board with the impact/effort matrix of the five claims findings: F-002 inspection, F-003 repair shop assignment and F-004 triage / direct repair in the quick wins quadrant, F-001 reporting channel and F-005 supplement in the strategic quadrant; circle size shows how certain the estimate is (German labels)',
+            caption:
+              'Impact/effort matrix: inspection, repair shop assignment and triage end up as quick wins, reporting channel and supplements are strategic topics.',
+          },
+        },
+
+        loop: {
+          heading: 'The loop: insight → action → impact → feedback',
+          lead:
+            'The improvement process does not end with implementation. The question is not “Have we used AI now?” but “Has claims handling become faster, more stable or better in quality as a result?”',
+          steps: [
+            { step: 'Insight', text: 'Recognise an error pattern, a peak load or a missing prerequisite' },
+            { step: 'Action', text: 'Derive, assess and prioritise a measure' },
+            { step: 'Impact', text: 'Define the expected effect and implement the measure' },
+            { step: 'Feedback', text: 'Measure the effect against the process data again' },
+          ],
+          questions: [
+            'Is the time to inspection getting shorter?',
+            'Is the waiting time until repair shop assignment going down?',
+            'Are suitable dents assigned to the short settlement route earlier?',
+            'Does the quality of damage classification hold up?',
+            'Are supplements approved faster?',
+            'Does the time until the customer is mobile again improve?',
+            'Is the bottleneck removed – or only shifted to another region or process phase?',
+          ],
+        },
+
+        principlesHeading: 'Four principles for the analysis',
+        principles: [
+          {
+            title: 'Preserve granularity',
+            text: 'Claim, vehicle incident, exposure, inspection, repair order, estimate and payment are kept with their relationships and are not flattened early into a single event log.',
+          },
+          {
+            title: 'Reduce complexity along business questions',
+            text: 'Analyses answer concrete business questions without losing the underlying information and relationships.',
+          },
+          {
+            title: 'Causes, not just anomalies',
+            text: 'Long cycle times, repetitions or conspicuous partners are observations at first. Only comparison groups, process relationships and business context show which cause is actually plausible.',
+          },
+          {
+            title: 'Operationalise insights',
+            text: 'Findings become measures, are prioritised by impact and effort and are then measured again against the same process data.',
+          },
+        ],
+
+        faq: [
+          {
+            question: 'What is a claims-to-payment process?',
+            answer:
+              'Claims-to-payment is the end-to-end process from the first notice of loss to settlement and payment. In the motor own-damage scenario it runs from claim intake and coverage check through inspection, appraisal, repair shop assignment and repair to invoicing and payment.',
+          },
+          {
+            question: 'Why is storm damage particularly interesting for process mining?',
+            answer:
+              'Because many claims draw on the same resources and partners within a short time. This creates cross-case dependencies: a single claim can wait even though no error is visible in its own process history.',
+          },
+          {
+            question: 'What does a catastrophe event mean for claims handling?',
+            answer:
+              'A catastrophe event such as a hail series triggers a large number of similar claims within a short time – in this use case 1,202 hail claims between 5 and 8 June 2025. They hit the same inspection and repair shop capacity at the same time. The SLA catalogue in the use case therefore distinguishes between normal and catastrophe mode.',
+          },
+          {
+            question: 'Which bottlenecks does the analysis reveal in the claims-to-payment process?',
+            answer:
+              'In the use case, the time from loss date to repair completion rises from 22.2 to 42.8 days during the June hail. The additional time is concentrated on inspection and repair shop assignment; the actual repair time stays practically unchanged at 8.5 days.',
+          },
+          {
+            question: 'Are long repair shop cycle times proof of poor partner performance?',
+            answer:
+              'No. In the use case, the time from repair shop assignment to repair completion stays at 8.5 days with and without hail. The visible end-to-end effect arises mostly before that.',
+          },
+          {
+            question: 'Are 251 dents on the repair shop path automatically mis-routed?',
+            answer:
+              'No. For some of the cases, the actual damage pattern only becomes certain through inspection or appraisal. The number shows potential for better triage, not 251 inspections that could safely have been avoided.',
+          },
+          {
+            question: 'Why is a supplementary estimate not automatically a process error?',
+            answer:
+              'Hidden damage may only become visible when the vehicle is dismantled, so a supplement can be necessary. What should be analysed is whether detection and approval create unnecessary waiting time.',
+          },
+          {
+            question: 'Are the figures from a real insurer?',
+            answer:
+              'No. The figures come from a synthetic demonstration dataset whose data model is based on Guidewire ClaimCenter. They illustrate analysis paths and methodological relationships and are not production figures of any customer.',
+          },
+        ],
+
+        caseHeading: 'The full case description',
+        caseText:
+          'Event knowledge graph, process perspectives, Minerva questions, comparison groups, cross-case dependencies and the way from finding to improvement initiative – step by step in the Noreja Help Center (in German).',
         caseCta: 'Read the case in the Help Center',
       },
     },

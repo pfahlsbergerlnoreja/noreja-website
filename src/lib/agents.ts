@@ -82,7 +82,8 @@ type ProcessSlug =
   | 'plan-to-produce'
   | 'lead-to-activation'
   | 'premium-to-tax'
-  | 'admission-to-discharge';
+  | 'admission-to-discharge'
+  | 'claims-to-payment';
 
 export interface AgentContent {
   /** H1. Always contains "Agent". */
@@ -257,7 +258,7 @@ export const agents: Agent[] = [
     id: 'rework',
     category: 'flow',
     icon: Repeat,
-    processes: ['purchase-to-pay', 'admission-to-discharge'],
+    processes: ['purchase-to-pay', 'admission-to-discharge', 'claims-to-payment'],
     related: ['structural-deviation', 'root-cause', 'cycle-time'],
     content: {
       de: {
@@ -541,7 +542,7 @@ export const agents: Agent[] = [
     id: 'cycle-time',
     category: 'time',
     icon: Timer,
-    processes: ['order-to-cash', 'purchase-to-pay'],
+    processes: ['order-to-cash', 'purchase-to-pay', 'claims-to-payment'],
     related: ['waiting-time', 'on-time', 'work-in-progress'],
     content: {
       de: {
@@ -678,7 +679,7 @@ export const agents: Agent[] = [
     id: 'waiting-time',
     category: 'time',
     icon: Hourglass,
-    processes: ['plan-to-produce', 'admission-to-discharge', 'purchase-to-pay', 'lead-to-activation'],
+    processes: ['claims-to-payment', 'plan-to-produce', 'admission-to-discharge', 'purchase-to-pay', 'lead-to-activation'],
     related: ['cycle-time', 'work-in-progress', 'root-cause'],
     content: {
       de: {
@@ -1228,7 +1229,7 @@ export const agents: Agent[] = [
     id: 'root-cause',
     category: 'potential',
     icon: Microscope,
-    processes: ['order-to-cash', 'purchase-to-pay', 'admission-to-discharge'],
+    processes: ['order-to-cash', 'purchase-to-pay', 'admission-to-discharge', 'claims-to-payment'],
     related: ['structural-deviation', 'rework', 'on-time'],
     content: {
       de: {

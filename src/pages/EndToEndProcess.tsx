@@ -266,6 +266,7 @@ const EndToEndProcess = () => {
     keywords: text.keywords?.join(", "),
     image: [
       text.definitionImage,
+      text.keyFactsImage,
       text.phasesImage,
       ...text.findings.map((finding) => finding.image),
       text.aiContext?.image,
@@ -417,6 +418,12 @@ const EndToEndProcess = () => {
                 </motion.div>
               ))}
             </div>
+
+            {text.keyFactsImage && (
+              <div className="mx-auto mt-8 max-w-5xl">
+                <ProcessFigure image={text.keyFactsImage} enlargeLabel={l.enlarge} />
+              </div>
+            )}
           </div>
         </section>
 
