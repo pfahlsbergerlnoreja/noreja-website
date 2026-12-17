@@ -277,8 +277,8 @@ export const successStories: SuccessStory[] = [
       de: "1000+ Mitarbeiter"
     },
     metaDescription: {
-      en: "Hector identified critical blind spots in their insurance claims processing, including high rates of reopened claims and bottlenecks from delayed repair invoices.",
-      de: "Hector identifizierte kritische Blind-Spots in der Schadensabwicklung, darunter hohe Raten an wiedereröffneten Schadenfällen und Engpässe durch verzögerte Reparaturrechnungen."
+      en: "Hector identified critical blind spots in its insurance claims processing: high rates of reopened claims and bottlenecks from delayed repair invoices.",
+      de: "Hector identifizierte Blind-Spots in der Schadensabwicklung: hohe Raten wiedereröffneter Schadenfälle und Engpässe durch verzögerte Reparaturrechnungen."
     }
   },
   {
@@ -417,8 +417,8 @@ export const successStories: SuccessStory[] = [
       de: "5000+ Mitarbeiter"
     },
     metaDescription: {
-      en: "IDM gained complete visibility into their Order-to-Cash process within three weeks, identifying critical bottlenecks in manual data entry and invoice processing. The analysis achieved 99.9% accuracy in process detection while significantly reducing manual workload.",
-      de: "IDM gewann innerhalb von drei Wochen vollständige Transparenz über ihren Order-to-Cash-Prozess und identifizierte kritische Engpässe bei der manuellen Dateneingabe und Rechnungsstellung. Die Analyse erreichte 99,9% Genauigkeit bei der Prozesserfassung und reduzierte den manuellen Arbeitsaufwand erheblich."
+      en: "IDM gained full visibility into its Order-to-Cash process in three weeks, found bottlenecks in manual data entry and invoicing and reached 99.9% accuracy.",
+      de: "IDM gewann in drei Wochen volle Transparenz über den Order-to-Cash-Prozess, fand Engpässe bei Dateneingabe und Rechnungen und erreichte 99,9% Genauigkeit."
     }
   },
   {
@@ -602,8 +602,8 @@ Keine **Nachverfolgung der Prozess-Conformance** für die Bewerber-Experience.
       de: "100-500 Mitarbeiter"
     },
     metaDescription: {
-      en: "CIB mapped their entire hiring process in just one month, identifying delays in initial applicant contact and bottlenecks in decision-making. The analysis revealed opportunities to reduce hiring time by up to one week and improve candidate experience, achieving 40% faster diagnosis of process issues.",
-      de: "CIB bildete ihren gesamten Einstellungsprozess in nur einem Monat ab und identifizierte Verzögerungen beim ersten Kontakt mit Bewerbern und Engpässe bei Entscheidungen. Die Analyse ergab Möglichkeiten, die Einstellungszeit um bis zu einer Woche zu verkürzen und die Kandidatenerfahrung zu verbessern, was zu 40% schnellerer Diagnose von Prozessproblemen führte."
+      en: "CIB mapped its hiring process in one month, found delays in first applicant contact and a way to cut hiring time by up to one week.",
+      de: "CIB bildete den Einstellungsprozess in einem Monat ab und fand Verzögerungen beim Bewerberkontakt – die Einstellungszeit kann um bis zu eine Woche sinken."
     }
   }
 ];

@@ -7,8 +7,8 @@ export const muenchen: CompetenceCityContent = {
     en: 'Process Mining Consulting Munich',
   },
   metaDescription: {
-    de: 'Process Mining Beratung in München: Process Intelligence mit kausaler Analyse und KI-Agenten für Versicherer, Industrie und Mittelstand – gemeinsam mit Partner KBC Consultants.',
-    en: 'Process mining consulting in Munich: process intelligence with causal analysis and AI agents for insurers, industry and mid-sized companies – together with partner KBC Consultants.',
+    de: 'Process Mining Beratung in München: kausale Process Intelligence und KI-Agenten für Versicherer, Industrie und Mittelstand – mit Partner KBC Consultants.',
+    en: 'Process mining consulting in Munich: causal process intelligence and AI agents for insurers, industry and mid-sized firms – with partner KBC Consultants.',
   },
   h1: {
     de: 'Process Mining Beratung in München und Oberbayern',

@@ -469,7 +469,9 @@ function serviceSchema(content: CompetencePageContent, language: Language, t: Co
     url,
     provider: { '@type': 'Organization', name: 'Noreja Intelligence GmbH', url: SITE_URL },
     areaServed,
-    availableLanguage: ['de', 'en'],
+    // Service has no `availableLanguage`; the languages are declared on the
+    // service channel instead, which is where schema.org puts them.
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: url, availableLanguage: ['de', 'en'] },
   };
 }
 

@@ -380,9 +380,9 @@ export const endToEndProcesses: EndToEndProcess[] = [
     content: {
       de: {
         scenario: 'End-to-End-Prozess · Fernwärmeanschluss',
-        metaTitle: 'Lead-to-Activation Prozess: Process Mining im Fernwärmeanschluss | Noreja',
+        metaTitle: 'Lead-to-Activation: Process Mining im Fernwärmeanschluss | Noreja',
         metaDescription:
-          'Lead-to-Activation vom Lead bis zum Lieferbeginn: Prozessphasen, Geschäftsobjekte und vier Findings aus einer Process-Mining-Analyse im Fernwärmeanschluss – Angebots-Nacharbeit, saisonale Bauzeiten, Compliance und Gewerkekoordination.',
+          'Lead-to-Activation vom Lead bis Lieferbeginn: vier Findings aus Process Mining im Fernwärmeanschluss – von Angebots-Nacharbeit bis Gewerkekoordination.',
         tagline:
           'Vom ersten Kundeninteresse bis zum Lieferbeginn: wie Process Intelligence Nacharbeit, saisonale Bauzeiten und Compliance-Risiken im Fernwärmeanschluss sichtbar macht – und in priorisierte Maßnahmen übersetzt.',
         definition:
@@ -688,9 +688,9 @@ export const endToEndProcesses: EndToEndProcess[] = [
 
       en: {
         scenario: 'End-to-end process · District heating connection',
-        metaTitle: 'Lead-to-Activation Process: Process Mining for District Heating Connections | Noreja',
+        metaTitle: 'Lead-to-Activation: Process Mining for District Heating | Noreja',
         metaDescription:
-          'Lead-to-Activation from lead to start of supply: process phases, business objects and four findings from a process mining analysis of district heating connections – offer rework, seasonal construction times, compliance and trade coordination.',
+          'Lead-to-Activation from lead to start of supply: four process mining findings in district heating connections, from offer rework to trade coordination.',
         tagline:
           'From first customer interest to start of supply: how process intelligence exposes rework, seasonal construction times and compliance risks in district heating connections – and turns them into prioritised measures.',
         definition:
@@ -1003,9 +1003,9 @@ export const endToEndProcesses: EndToEndProcess[] = [
     content: {
       de: {
         scenario: 'End-to-End-Prozess · Versicherungsteuer (IPT)',
-        metaTitle: 'Premium-to-Tax Prozess: Process Mining für Versicherungsteuer-Compliance | Noreja',
+        metaTitle: 'Premium-to-Tax: Process Mining in der Versicherungsteuer | Noreja',
         metaDescription:
-          'Premium-to-Tax von der Prämientransaktion bis zur Steuerzahlung: elf Prozessschritte, Geschäftsobjekte und sechs Abweichungen aus einer Process-Mining-Analyse der Versicherungsteuer – übersprungene Kontrollen, falsche Reihenfolgen, Nacharbeit und Abbrüche.',
+          'Premium-to-Tax von der Prämie bis zur Steuerzahlung: sechs Abweichungen aus dem Process Mining der Versicherungsteuer, etwa übersprungene Kontrollen.',
         tagline:
           'Von der Versicherungsprämie bis zur bezahlten Steuererklärung: wie Process Intelligence übersprungene Kontrollen, falsche Reihenfolgen, Nacharbeit und offene Steuerpflichten in der Versicherungsteuer sichtbar macht.',
         definition:
@@ -1271,9 +1271,9 @@ export const endToEndProcesses: EndToEndProcess[] = [
 
       en: {
         scenario: 'End-to-end process · Insurance premium tax (IPT)',
-        metaTitle: 'Premium-to-Tax Process: Process Mining for Insurance Premium Tax Compliance | Noreja',
+        metaTitle: 'Premium-to-Tax: Process Mining for Insurance Premium Tax | Noreja',
         metaDescription:
-          'Premium-to-Tax from premium transaction to tax payment: eleven process steps, business objects and six deviations from a process mining analysis of insurance premium tax – skipped controls, wrong order, rework and incomplete cases.',
+          'Premium-to-Tax from premium transaction to tax payment: six deviations from a process mining analysis of insurance premium tax, such as skipped controls.',
         tagline:
           'From the insurance premium to the paid tax return: how process intelligence exposes skipped controls, wrong sequences, rework and open tax obligations in insurance premium tax.',
         definition:
@@ -1548,7 +1548,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
         scenario: 'End-to-End-Prozess · Einkauf im Sondermaschinenbau',
         metaTitle: 'Purchase-to-Pay Prozess: Causal Process Mining im Einkauf | Noreja',
         metaDescription:
-          'Purchase-to-Pay vom Bedarf bis zur Zahlung: Prozessphasen, Geschäftsobjekte und fünf Findings aus einer Causal-Process-Mining-Analyse im Sondermaschinenbau – Maverick Buying, Rechnungsnacharbeit, geteilte Prüfkapazität, Skontoverlust und Lieferantenperformance.',
+          'Purchase-to-Pay vom Bedarf bis zur Zahlung: fünf Findings aus Causal Process Mining im Sondermaschinenbau, von Maverick Buying bis Skontoverlust.',
         tagline:
           'Vom internen Bedarf bis zur Zahlung: wie Causal Process Mining Freigabeumgehungen, Nacharbeit, Kapazitätsabhängigkeiten und Lieferantenperformance im Purchase-to-Pay-Prozess sichtbar und erklärbar macht.',
         definition:
@@ -2002,7 +2002,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
         scenario: 'End-to-end process · Procurement in special machine building',
         metaTitle: 'Purchase-to-Pay Process: Causal Process Mining in Procurement | Noreja',
         metaDescription:
-          'Purchase-to-Pay from requirement to payment: process phases, business objects and five findings from a causal process mining analysis in special machine building – maverick buying, invoice rework, shared inspection capacity, lost cash discounts and supplier performance.',
+          'Purchase-to-Pay from requirement to payment: five causal process mining findings in special machine building, from maverick buying to lost cash discounts.',
         tagline:
           'From internal requirement to payment: how causal process mining makes approval bypasses, rework, capacity dependencies and supplier performance in purchase-to-pay visible and explainable.',
         definition:
@@ -2463,7 +2463,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
         scenario: 'End-to-End-Prozess · Touchless-Auftragsabwicklung',
         metaTitle: 'Order-to-Cash Prozess: Touchless & Causal Process Mining | Noreja',
         metaDescription:
-          'Order-to-Cash vom Auftragseingang bis zur Zahlung: Prozessphasen, Geschäftsobjekte und fünf Findings aus einer Causal-Process-Mining-Analyse – Touchless-Rate, OTIF, Reklamationen, übersprungene Auftragsprüfung und risikobasierte Prüfregeln.',
+          'Order-to-Cash vom Auftrag bis zur Zahlung: fünf Findings aus Causal Process Mining zu Touchless-Rate, OTIF, Reklamationen und risikobasierter Prüfung.',
         keywords: [
           'Order-to-Cash',
           'O2C',
@@ -2996,7 +2996,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
         scenario: 'End-to-end process · Touchless order processing',
         metaTitle: 'Order-to-Cash Process: Touchless & Causal Process Mining | Noreja',
         metaDescription:
-          'Order-to-cash from order entry to payment: process phases, business objects and five findings from a causal process mining analysis – touchless rate, OTIF, complaints, skipped order reviews and risk-based review rules.',
+          'Order-to-cash from order entry to payment: five findings from causal process mining on touchless rate, OTIF, complaints and risk-based review rules.',
         keywords: [
           'order-to-cash',
           'O2C',
@@ -3533,9 +3533,9 @@ export const endToEndProcesses: EndToEndProcess[] = [
     content: {
       de: {
         scenario: 'End-to-End-Prozess · Fertigung im Sondermaschinenbau',
-        metaTitle: 'Plan-to-Produce: Process Mining in der Fertigung im Sondermaschinenbau | Noreja',
+        metaTitle: 'Plan-to-Produce: Process Mining im Sondermaschinenbau | Noreja',
         metaDescription:
-          'Plan-to-Produce vom Produktionsauftrag bis zur Auslieferung: Plan-Ist-Vergleich je Arbeitsplatz, Wartezeiten zwischen Arbeitsplätzen und gebundenes Kapital im Umlaufbestand – Process Mining im Sondermaschinenbau.',
+          'Plan-to-Produce vom Produktionsauftrag bis zur Auslieferung: Plan-Ist-Vergleich je Arbeitsplatz, Wartezeiten und gebundenes Kapital im Sondermaschinenbau.',
         keywords: [
           'Plan-to-Produce',
           'Process Mining Fertigung',
@@ -3969,9 +3969,9 @@ export const endToEndProcesses: EndToEndProcess[] = [
       },
       en: {
         scenario: 'End-to-end process · Manufacturing in special machine building',
-        metaTitle: 'Plan-to-Produce: Process Mining in Special Machine Manufacturing | Noreja',
+        metaTitle: 'Plan-to-Produce: Process Mining for Special Machinery | Noreja',
         metaDescription:
-          'Plan-to-produce from production order to delivery: plan vs. actual per work center, waiting times between work centers and capital tied up in work in progress – process mining in special machine building.',
+          'Plan-to-produce from production order to delivery: plan vs. actual per work center, waiting times and tied-up capital in special machine building.',
         keywords: [
           'Plan-to-Produce',
           'process mining manufacturing',
@@ -4414,7 +4414,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
         scenario: 'End-to-End-Prozess · OP-Patientenpfad im Krankenhaus',
         metaTitle: 'Admission-to-Discharge: Process Mining im OP-Patientenpfad | Noreja',
         metaDescription:
-          'OP-Patientenpfad von der Station über OP-Saal und Aufwachraum bis zur Verlegung: wie Causal Process Mining die Ursachen von OP-Holds, verspäteten Erstfällen und Absetzungen wegen Zeitmangels findet – und warum sie oft nicht im OP liegen.',
+          'Admission-to-Discharge im OP-Patientenpfad: Causal Process Mining zeigt Gründe für OP-Holds, verspäteten Erstfällen und Absetzungen, oft außerhalb des OP.',
         keywords: [
           'Admission-to-Discharge',
           'OP-Patientenpfad',
@@ -5081,7 +5081,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
         scenario: 'End-to-end process · Surgical patient pathway in hospitals',
         metaTitle: 'Admission-to-Discharge: Hospital & OR Process Mining | Noreja',
         metaDescription:
-          'The surgical patient pathway from ward to operating room, recovery room and transfer: how causal process mining finds the causes of OR holds, late first cases and cancellations for lack of time – and why they often lie outside the OR.',
+          'Admission-to-discharge on the surgical pathway: causal process mining finds causes of OR holds, late first cases and cancellations – often outside the OR.',
         keywords: [
           'admission-to-discharge',
           'surgical patient pathway',
@@ -5754,9 +5754,9 @@ export const endToEndProcesses: EndToEndProcess[] = [
     content: {
       de: {
         scenario: 'End-to-End-Prozess · Kfz-Kaskoschadenregulierung nach Unwetter',
-        metaTitle: 'Claims-to-Payment: Process Mining in der Kfz-Schadenregulierung | Noreja',
+        metaTitle: 'Claims-to-Payment: Process Mining für Kfz-Schäden | Noreja',
         metaDescription:
-          'Claims-to-Payment in der Kfz-Kaskoschadenregulierung nach Hagel: wie Process Mining zeigt, dass der Engpass nicht in der Werkstatt liegt, sondern bei Besichtigung und Werkstattzuweisung – plus Meldekanal, Triage und Nachkalkulation.',
+          'Claims-to-Payment in der Kfz-Kaskoschadenregulierung nach Hagel: Process Mining zeigt, dass der Engpass bei Besichtigung und Werkstattzuweisung liegt.',
         keywords: [
           'Claims-to-Payment',
           'Schadenregulierung',
@@ -6350,7 +6350,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
         scenario: 'End-to-end process · Motor own-damage claims after a severe storm',
         metaTitle: 'Claims-to-Payment: Process Mining for Motor Insurance Claims | Noreja',
         metaDescription:
-          'Claims-to-payment in motor own-damage claims after a hailstorm: how process mining shows that the bottleneck is not the repair shop but inspection and repair shop assignment – plus reporting channel, triage and supplementary estimates.',
+          'Claims-to-payment in motor own-damage claims after hail: process mining shows the bottleneck is inspection and shop assignment, not the repair shop.',
         keywords: [
           'claims-to-payment',
           'claims handling',

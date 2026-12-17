@@ -13,6 +13,23 @@ export interface Definition {
     de: string;
     en: string;
   };
+  /**
+   * Search-snippet text for the detail page, 120–155 characters. Falls back to
+   * the definition, which is usually too long for a snippet.
+   */
+  metaDescription?: {
+    de: string;
+    en: string;
+  };
+  /**
+   * Shorter <title> text (without the " | Noreja" suffix) for questions too
+   * long for a search result title (over ~60 characters). Defaults to the
+   * question, which stays the H1 either way.
+   */
+  metaTitle?: {
+    de?: string;
+    en?: string;
+  };
   /** "Warum ist das wichtig?" section */
   whyImportant: {
     de: string;
@@ -63,6 +80,10 @@ export const definitions: Definition[] = [
       de: 'Process Mining ist eine datengetriebene Analysemethode, die reale Geschäftsprozesse anhand digitaler Spuren in IT-Systemen wie ERP, CRM oder Ticketsystemen rekonstruiert und visualisiert. Es macht sichtbar, wie Prozesse tatsächlich ablaufen – im Gegensatz zu der Art, wie sie geplant oder dokumentiert wurden. Dadurch lassen sich Engpässe, Abweichungen und Optimierungspotenziale objektiv und faktenbasiert aufdecken.',
       en: 'Process Mining is a data-driven analysis method that reconstructs and visualizes real business processes based on the digital traces left in IT systems such as ERP, CRM, or ticketing tools. It reveals how processes actually run – as opposed to how they were planned or documented. This makes bottlenecks, deviations, and optimization potential visible in an objective, fact-based way.',
     },
+    metaDescription: {
+      de: 'Process Mining ist eine datengetriebene Analysemethode, die reale Geschäftsprozesse aus digitalen Spuren in IT-Systemen rekonstruiert und sichtbar macht.',
+      en: 'Process Mining is a data-driven method that reconstructs real business processes from digital traces in IT systems and shows how they actually run.',
+    },
     whyImportant: {
       de: 'Unternehmen verlassen sich oft auf Annahmen über ihre Prozesse, die selten der Realität entsprechen. Process Mining schafft eine faktenbasierte Grundlage für Entscheidungen, senkt Kosten durch das Aufdecken von Ineffizienzen und bildet die Basis für Automatisierung und kontinuierliche Verbesserung.',
       en: 'Companies often rely on assumptions about their processes that rarely match reality. Process Mining provides a fact-based foundation for decisions, reduces costs by uncovering inefficiencies, and forms the basis for automation and continuous improvement.',
@@ -91,6 +112,10 @@ export const definitions: Definition[] = [
       de: 'Process Intelligence ist die Weiterentwicklung des klassischen Process Mining: Sie verbindet Prozessdaten mit Kontext- und Fachwissen und nutzt KI, um Prozesse nicht nur sichtbar, sondern verständlich und optimierbar zu machen. Statt nur zu zeigen, was passiert, erklärt Process Intelligence, warum etwas passiert, und leitet konkrete Handlungsempfehlungen ab.',
       en: 'Process Intelligence is the evolution of classic Process Mining: it combines process data with context and domain knowledge and uses AI to make processes not just visible, but understandable and optimizable. Instead of only showing what happens, Process Intelligence explains why it happens and derives concrete recommendations for action.',
     },
+    metaDescription: {
+      de: 'Process Intelligence verbindet Prozessdaten mit Kontext, Fachwissen und KI. Sie zeigt nicht nur, was passiert, sondern erklärt auch, warum es passiert.',
+      en: 'Process Intelligence combines process data with context, domain knowledge, and AI. It shows not only what happens but explains why and derives actions.',
+    },
     whyImportant: {
       de: 'Reine Prozessvisualisierung reicht nicht aus, um echten Wert zu schaffen. Process Intelligence liefert Ursachenanalysen und priorisierte Maßnahmen, wodurch Organisationen schneller von der Erkenntnis zur Umsetzung kommen und operative Exzellenz erreichen.',
       en: 'Pure process visualization is not enough to create real value. Process Intelligence delivers root-cause analysis and prioritized measures, allowing organizations to move faster from insight to action and achieve operational excellence.',
@@ -115,9 +140,16 @@ export const definitions: Definition[] = [
       de: 'Was unterscheidet Process Intelligence von Process Mining?',
       en: 'What is the difference between Process Intelligence and Process Mining?',
     },
+    metaTitle: {
+      en: 'Process Intelligence vs. Process Mining: The Difference',
+    },
     definition: {
       de: 'Process Mining ist eine Analysemethode: Sie rekonstruiert aus den Ereignisdaten von IT-Systemen, wie ein Prozess tatsächlich abläuft. Process Intelligence ist die übergeordnete Disziplin, die diese Prozessdaten mit Geschäftskontext, Kennzahlen, Fachwissen und KI verbindet, um zu erklären, warum ein Prozess so abläuft, und daraus Entscheidungen abzuleiten. Process Mining liefert also die Faktenbasis, Process Intelligence macht daraus Verständnis und Handlung.',
       en: 'Process Mining is an analysis method: it reconstructs how a process actually runs from the event data in IT systems. Process Intelligence is the wider discipline that combines this process data with business context, metrics, domain knowledge, and AI to explain why a process runs the way it does and to derive decisions from it. Process Mining supplies the factual basis; Process Intelligence turns it into understanding and action.',
+    },
+    metaDescription: {
+      de: 'Process Mining rekonstruiert aus Ereignisdaten, wie ein Prozess abläuft. Process Intelligence ergänzt Kontext, Kennzahlen und KI und erklärt, warum.',
+      en: 'Process Mining reconstructs how a process runs from event data. Process Intelligence adds context, metrics, and AI to explain why and derive decisions.',
     },
     whyImportant: {
       de: 'Der Markt ordnet sich entlang dieser Unterscheidung neu: Gartner hat seinen Marktbericht im Mai 2026 als „Magic Quadrant for Process Intelligence Platforms" veröffentlicht, die Vorgänger trugen „Process Mining" im Titel. Wer Werkzeuge auswählt, sollte deshalb prüfen, ob ein Anbieter nur Abläufe visualisiert oder auch Ursachen, Kontext und Maßnahmen liefert – das ist der eigentliche Unterschied hinter den beiden Begriffen.',
@@ -151,6 +183,10 @@ export const definitions: Definition[] = [
       de: 'Graphdatenbanken speichern Daten als Knoten (Entitäten) und Kanten (Beziehungen), anstatt sie in Tabellen mit Zeilen und Spalten abzulegen. Dadurch lassen sich stark vernetzte Daten und komplexe Beziehungen effizient abbilden und abfragen. Bekannte Beispiele sind Neo4j oder Amazon Neptune.',
       en: 'Graph databases store data as nodes (entities) and edges (relationships) instead of in tables with rows and columns. This allows highly connected data and complex relationships to be represented and queried efficiently. Well-known examples include Neo4j and Amazon Neptune.',
     },
+    metaDescription: {
+      de: 'Graphdatenbanken speichern Daten als Knoten und Kanten statt in Tabellen. So lassen sich stark vernetzte Daten und Beziehungen effizient abfragen.',
+      en: 'Graph databases store data as nodes and edges instead of tables, so highly connected data and relationships can be represented and queried efficiently.',
+    },
     whyImportant: {
       de: 'Geschäftsprozesse bestehen aus vielfältigen, miteinander verknüpften Objekten wie Aufträgen, Rechnungen und Kunden. Graphdatenbanken bilden diese Realität natürlicher ab als relationale Modelle und sind die technologische Grundlage für moderne Ansätze wie Event Knowledge Graphs und Causal Process Mining.',
       en: 'Business processes consist of diverse, interconnected objects such as orders, invoices, and customers. Graph databases represent this reality more naturally than relational models and are the technological foundation for modern approaches such as Event Knowledge Graphs and Causal Process Mining.',
@@ -178,6 +214,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Ein Event Knowledge Graph (EKG) ist eine graphbasierte Datenstruktur, die Ereignisse (Events) gemeinsam mit den beteiligten Objekten und deren Beziehungen speichert. Anders als ein flacher Event-Log kann ein EKG mehrere Prozessperspektiven und deren Verknüpfungen gleichzeitig abbilden, ohne sie auf eine einzige Fall-ID zu reduzieren.',
       en: 'An Event Knowledge Graph (EKG) is a graph-based data structure that stores events together with the objects involved and their relationships. Unlike a flat event log, an EKG can represent multiple process perspectives and their connections simultaneously, without reducing them to a single case ID.',
+    },
+    metaDescription: {
+      de: 'Ein Event Knowledge Graph (EKG) speichert Ereignisse samt Objekten und Beziehungen und bildet mehrere Prozessperspektiven ohne einzelne Fall-ID ab.',
+      en: 'An Event Knowledge Graph (EKG) stores events with their objects and relationships, representing several process perspectives without a single case ID.',
     },
     whyImportant: {
       de: 'Reale Prozesse folgen selten einer einzigen Fallnotion. Event Knowledge Graphs überwinden diese Einschränkung, indem sie mehrere Dimensionen gleichzeitig verbinden – die Grundlage für realistischere, mehrdimensionale Prozessanalysen ohne künstliche Vereinfachung.',
@@ -207,6 +247,10 @@ export const definitions: Definition[] = [
       de: 'Causal Process Mining ist ein Ansatz, der nicht nur die zeitliche Abfolge von Aktivitäten betrachtet, sondern die tatsächlichen Ursache-Wirkungs-Beziehungen zwischen ihnen aufdeckt. Statt aus bloßer Reihenfolge auf Zusammenhänge zu schließen, modelliert es, welche Ereignisse welche anderen wirklich auslösen.',
       en: 'Causal Process Mining is an approach that goes beyond the temporal order of activities to uncover the actual cause-and-effect relationships between them. Instead of inferring connections from mere sequence, it models which events genuinely trigger which others.',
     },
+    metaDescription: {
+      de: 'Causal Process Mining deckt echte Ursache-Wirkungs-Beziehungen zwischen Aktivitäten auf, statt aus bloßer Reihenfolge auf Zusammenhänge zu schließen.',
+      en: 'Causal Process Mining uncovers the actual cause-and-effect relationships between activities instead of inferring connections from mere sequence.',
+    },
     whyImportant: {
       de: 'Klassische Ansätze verwechseln zeitliche Nähe häufig mit Kausalität und erzeugen dadurch irreführende Prozessmodelle. Causal Process Mining liefert korrekte Zusammenhänge – entscheidend für verlässliche Ursachenanalysen, fundierte Entscheidungen und den sinnvollen Einsatz von KI.',
       en: 'Classic approaches often confuse temporal proximity with causality, producing misleading process models. Causal Process Mining delivers correct relationships – essential for reliable root-cause analysis, sound decisions, and the meaningful use of AI.',
@@ -234,6 +278,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Directly-Follows-Ansätze (Directly-Follows Graphs, DFG) bauen Prozessmodelle allein daraus, welche Aktivität unmittelbar auf eine andere folgt. Diese rein sequenzielle Betrachtung kann Nebenläufigkeit, Schleifen und echte Abhängigkeiten nicht korrekt darstellen und ist zudem empfindlich gegenüber Rauschen und unvollständigen Daten. Das Ergebnis sind oft ungenaue oder irreführende Modelle.',
       en: 'Directly-Follows approaches (Directly-Follows Graphs, DFG) build process models solely from which activity immediately follows another. This purely sequential view cannot correctly represent concurrency, loops, and genuine dependencies, and is also sensitive to noise and incomplete data. The result is often inaccurate or misleading models.',
+    },
+    metaDescription: {
+      de: 'Directly-Follows-Ansätze (DFG) bilden nur ab, welche Aktivität direkt folgt. Nebenläufigkeit, Schleifen und Abhängigkeiten werden so falsch dargestellt.',
+      en: 'Directly-Follows approaches (DFG) only model which activity immediately follows another, so concurrency, loops, and real dependencies are misrepresented.',
     },
     whyImportant: {
       de: 'Da viele Process-Mining-Werkzeuge auf DFGs basieren, entstehen häufig unübersichtliche "Spaghetti-Diagramme" und falsche Kausalannahmen. Wer diese Schwächen kennt, kann bewusst auf ausdrucksstärkere Methoden wie Event Knowledge Graphs und Causal Process Mining setzen.',
@@ -263,6 +311,10 @@ export const definitions: Definition[] = [
       de: 'Ein Event-Log ist eine chronologische Aufzeichnung von Ereignissen, in der jeder Eintrag mindestens eine Fall-ID (Case ID), eine Aktivität und einen Zeitstempel enthält. Er ist das klassische Eingabeformat für traditionelles Process Mining.',
       en: 'An event log is a chronological record of events in which each entry contains at least a case ID, an activity, and a timestamp. It is the classic input format for traditional Process Mining.',
     },
+    metaDescription: {
+      de: 'Ein Event-Log ist eine chronologische Aufzeichnung von Ereignissen mit Fall-ID, Aktivität und Zeitstempel – das klassische Format für Process Mining.',
+      en: 'An event log is a chronological record of events, each with at least a case ID, an activity, and a timestamp – the classic input format for Process Mining.',
+    },
     whyImportant: {
       de: 'Die Erstellung von Event-Logs ist aufwändig und zwingt komplexe, mehrdimensionale Prozesse in eine einzige Fallperspektive – ein wesentlicher Engpass klassischer Ansätze. Moderne Verfahren arbeiten deshalb direkt auf relationalen Datenbanken oder Graphen und benötigen keinen vorab erstellten Event-Log.',
       en: 'Creating event logs is labor-intensive and forces complex, multidimensional processes into a single case perspective – a major bottleneck of classic approaches. Modern methods therefore work directly on relational databases or graphs and require no pre-built event log.',
@@ -290,6 +342,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Geschäftsprozessmanagement (Business Process Management, BPM) ist eine Disziplin zur systematischen Gestaltung, Ausführung, Überwachung und Verbesserung von Geschäftsprozessen. Es verbindet Methoden, Kennzahlen und Technologien, um Abläufe konsequent an den Unternehmenszielen auszurichten.',
       en: 'Business Process Management (BPM) is a discipline for the systematic design, execution, monitoring, and improvement of business processes. It combines methods, metrics, and technologies to consistently align workflows with organizational goals.',
+    },
+    metaDescription: {
+      de: 'Geschäftsprozessmanagement (BPM) ist die Disziplin, Geschäftsprozesse systematisch zu gestalten, auszuführen, zu überwachen und zu verbessern.',
+      en: 'Business Process Management (BPM) is the discipline of systematically designing, executing, monitoring, and improving business processes.',
     },
     whyImportant: {
       de: 'Gut gemanagte Prozesse sind der Hebel für Effizienz, Qualität und Anpassungsfähigkeit. BPM schafft den Rahmen, in dem Analysemethoden wie Process Mining und Process Intelligence ihren Wert entfalten – von der Ist-Analyse bis zur kontinuierlichen Optimierung.',
@@ -319,6 +375,10 @@ export const definitions: Definition[] = [
       de: 'Ein Prozess ist eine strukturierte Abfolge von Aktivitäten, die aus definierten Eingaben (Inputs) ein Ergebnis (Output) erzeugt und dabei einen Wert für Kunden oder das Unternehmen schafft. Prozesse haben einen klaren Anfang, ein klares Ende und wiederholbare Schritte.',
       en: 'A process is a structured sequence of activities that turns defined inputs into a result (output) while creating value for customers or the organization. Processes have a clear beginning, a clear end, and repeatable steps.',
     },
+    metaDescription: {
+      de: 'Ein Prozess ist eine strukturierte Abfolge wiederholbarer Schritte, die aus Inputs ein wertvolles Ergebnis erzeugt – mit klarem Anfang und klarem Ende.',
+      en: 'A process is a structured sequence of activities that turns inputs into a valuable output, with a clear beginning, a clear end, and repeatable steps.',
+    },
     whyImportant: {
       de: 'Ein gemeinsames Verständnis des Prozessbegriffs ist die Voraussetzung für jede Analyse und Optimierung. Nur wer Prozesse klar abgrenzt und definiert, kann sie messen, vergleichen und gezielt verbessern.',
       en: 'A shared understanding of what a process is forms the prerequisite for any analysis and optimization. Only by clearly delineating and defining processes can you measure, compare, and purposefully improve them.',
@@ -346,6 +406,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'OCPM steht für Object-Centric Process Mining – einen Ansatz, der Prozesse rund um mehrere Objekttypen (z. B. Auftrag, Lieferung, Rechnung) analysiert, statt sie auf eine einzige Fall-ID zu reduzieren. Ereignisse können sich dabei auf mehrere Objekte gleichzeitig beziehen.',
       en: 'OCPM stands for Object-Centric Process Mining – an approach that analyzes processes around multiple object types (e.g. order, delivery, invoice) instead of reducing them to a single case ID. Events can relate to several objects at the same time.',
+    },
+    metaDescription: {
+      de: 'OCPM (Object-Centric Process Mining) analysiert Prozesse über mehrere Objekttypen wie Auftrag, Lieferung und Rechnung statt über eine Fall-ID.',
+      en: 'OCPM (Object-Centric Process Mining) analyzes processes across multiple object types such as order, delivery, and invoice instead of a single case ID.',
     },
     whyImportant: {
       de: 'Reale ERP- und CRM-Prozesse sind von Natur aus objektzentriert und mehrdimensional. OCPM vermeidet die Verzerrungen durch Konvergenz und Divergenz, die beim erzwungenen Zusammenfassen auf eine einzige Fallnotion entstehen, und liefert dadurch ein realistischeres Prozessbild.',
@@ -375,6 +439,10 @@ export const definitions: Definition[] = [
       de: 'Process Discovery ist eine Kerndisziplin des Process Mining, bei der aus den Ereignisdaten eines IT-Systems automatisch ein Prozessmodell erzeugt wird. Ohne vorherige Annahmen wird der tatsächliche Ablauf – inklusive aller Varianten und Abweichungen – als Diagramm rekonstruiert.',
       en: 'Process Discovery is a core Process Mining discipline that automatically generates a process model from the event data in an IT system. Without any prior assumptions, it reconstructs the actual flow – including all variants and deviations – as a diagram.',
     },
+    metaDescription: {
+      de: 'Process Discovery erzeugt aus Ereignisdaten automatisch ein Prozessmodell und rekonstruiert den tatsächlichen Ablauf samt Varianten und Abweichungen.',
+      en: 'Process Discovery automatically generates a process model from event data, reconstructing the actual flow including all variants and deviations.',
+    },
     whyImportant: {
       de: 'Manuell erstellte Prozessdokumentationen sind oft unvollständig oder veraltet. Process Discovery liefert ein objektives, datenbasiertes Ist-Bild als Ausgangspunkt für jede Analyse, Optimierung und Automatisierung.',
       en: 'Manually created process documentation is often incomplete or outdated. Process Discovery delivers an objective, data-based as-is picture as the starting point for any analysis, optimization, and automation.',
@@ -402,6 +470,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Conformance Checking ist eine Process-Mining-Technik, die den tatsächlich beobachteten Prozessablauf (Ist) mit einem definierten Referenz- oder Soll-Modell vergleicht. So werden Abweichungen, Regelverstöße und Compliance-Lücken sichtbar gemacht und quantifiziert.',
       en: 'Conformance Checking is a Process Mining technique that compares the actually observed process flow (as-is) against a defined reference or target model. This makes deviations, rule violations, and compliance gaps visible and quantifiable.',
+    },
+    metaDescription: {
+      de: 'Conformance Checking vergleicht den tatsächlichen Prozessablauf (Ist) mit einem Soll-Modell und macht Abweichungen und Regelverstöße messbar.',
+      en: 'Conformance Checking compares the actual process flow (as-is) with a target model, making deviations, rule violations, and compliance gaps measurable.',
     },
     whyImportant: {
       de: 'Unternehmen müssen nachweisen, dass Prozesse Vorgaben und Regularien einhalten. Conformance Checking deckt Abweichungen automatisch auf und ist damit ein zentraler Baustein für Compliance, Qualitätssicherung und Risikomanagement.',
@@ -431,6 +503,10 @@ export const definitions: Definition[] = [
       de: 'Task Mining analysiert die Interaktionen von Nutzer:innen direkt am Desktop – etwa Klicks, Tastatureingaben und Anwendungswechsel –, um manuelle Arbeitsschritte sichtbar zu machen. Anders als Process Mining, das auf Systemdaten basiert, erfasst Task Mining Tätigkeiten auf Aktivitätsebene direkt am Arbeitsplatz.',
       en: 'Task Mining analyzes user interactions directly at the desktop – such as clicks, keystrokes, and application switches – to make manual work steps visible. Unlike Process Mining, which relies on system data, Task Mining captures activities at the task level directly at the workstation.',
     },
+    metaDescription: {
+      de: 'Task Mining analysiert Klicks, Tastatureingaben und Anwendungswechsel am Desktop, um manuelle Arbeitsschritte am Arbeitsplatz sichtbar zu machen.',
+      en: 'Task Mining analyzes clicks, keystrokes, and application switches at the desktop to make manual work steps visible, unlike system-based Process Mining.',
+    },
     whyImportant: {
       de: 'Viele Ineffizienzen entstehen in manuellen, nicht systemgestützten Tätigkeiten, die klassisches Process Mining nicht erfasst. Task Mining schließt diese Lücke und hilft, Automatisierungspotenziale – etwa für RPA – präzise zu identifizieren.',
       en: 'Many inefficiencies arise in manual, non-system-supported tasks that classic Process Mining does not capture. Task Mining closes this gap and helps to precisely identify automation potential, for example for RPA.',
@@ -458,6 +534,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'OCEL 2.0 (Object-Centric Event Log Standard, Version 2.0) ist ein offenes Standardformat zum Speichern objektzentrierter Ereignisdaten. Es erlaubt, dass sich ein einzelnes Ereignis auf mehrere Objekte unterschiedlicher Typen bezieht, und bildet zudem Objektattribute und Beziehungen über die Zeit ab.',
       en: 'OCEL 2.0 (Object-Centric Event Log standard, version 2.0) is an open standard format for storing object-centric event data. It allows a single event to relate to multiple objects of different types and also captures object attributes and relationships over time.',
+    },
+    metaDescription: {
+      de: 'OCEL 2.0 ist ein offener Standard für objektzentrierte Ereignisdaten: Ein Ereignis kann sich auf mehrere Objekte unterschiedlicher Typen beziehen.',
+      en: 'OCEL 2.0 is an open standard for object-centric event data: one event can relate to multiple objects, with attributes and relationships tracked over time.',
     },
     whyImportant: {
       de: 'Klassische Event-Logs zwingen Prozesse in eine einzige Fall-ID und verzerren dadurch die Realität. OCEL 2.0 ist die Datengrundlage für Object-Centric Process Mining und ermöglicht realistischere, mehrdimensionale Analysen komplexer ERP- und CRM-Prozesse.',
@@ -491,6 +571,10 @@ export const definitions: Definition[] = [
       de: 'Eine Prozessvariante ist eine bestimmte, eindeutige Abfolge von Aktivitäten, mit der ein Prozess von Anfang bis Ende durchlaufen wird. Alle Prozessinstanzen, die exakt demselben Pfad folgen, gehören zur selben Variante.',
       en: 'A process variant is a specific, distinct sequence of activities through which a process runs from start to finish. All process instances that follow exactly the same path belong to the same variant.',
     },
+    metaDescription: {
+      de: 'Eine Prozessvariante ist eine eindeutige Abfolge von Aktivitäten von Anfang bis Ende. Alle Instanzen mit exakt demselben Pfad gehören zu ihr.',
+      en: 'A process variant is a distinct sequence of activities from start to finish. All process instances that follow exactly the same path belong to it.',
+    },
     whyImportant: {
       de: 'Reale Prozesse weichen oft stark vom vorgesehenen Standardablauf ab und bringen zahlreiche Varianten hervor. Die Analyse von Prozessvarianten zeigt, wo Standardisierungspotenzial, Sonderfälle und Ineffizienzen liegen.',
       en: 'Real processes often deviate significantly from the intended standard flow, producing numerous variants. Analyzing process variants reveals where standardization potential, special cases, and inefficiencies lie.',
@@ -518,6 +602,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Eine Prozessinstanz (auch „Case" genannt) ist die konkrete, einmalige Ausführung eines Prozesses – zum Beispiel ein einzelner Kundenauftrag, der den gesamten Order-to-Cash-Prozess durchläuft. Sie umfasst alle Ereignisse, die zu diesem einen Fall gehören.',
       en: 'A process instance (also called a "case") is the concrete, one-time execution of a process – for example, a single customer order running through the entire order-to-cash process. It comprises all events belonging to that one case.',
+    },
+    metaDescription: {
+      de: 'Eine Prozessinstanz (Case) ist die einmalige Ausführung eines Prozesses, etwa ein einzelner Kundenauftrag, mit allen zugehörigen Ereignissen.',
+      en: 'A process instance (or case) is a single execution of a process, such as one customer order in order-to-cash, including all events of that case.',
     },
     whyImportant: {
       de: 'Die Prozessinstanz ist die grundlegende Analyseeinheit im Process Mining. Erst durch das Bündeln von Ereignissen zu Instanzen lassen sich Durchlaufzeiten, Varianten und Abweichungen messen und vergleichen.',
@@ -547,6 +635,10 @@ export const definitions: Definition[] = [
       de: 'Process Simulation modelliert einen Geschäftsprozess und spielt seinen Ablauf rechnerisch durch, um das Verhalten unter verschiedenen Bedingungen vorherzusagen. So lassen sich Änderungen – etwa an Kapazitäten, Reihenfolgen oder Regeln – testen, bevor sie in der Realität umgesetzt werden.',
       en: 'Process Simulation models a business process and computationally plays through its execution to predict its behavior under different conditions. This makes it possible to test changes – such as to capacities, sequences, or rules – before they are implemented in reality.',
     },
+    metaDescription: {
+      de: 'Process Simulation spielt einen Geschäftsprozess rechnerisch durch, um Änderungen an Kapazitäten, Reihenfolgen oder Regeln vorab zu testen.',
+      en: 'Process Simulation computationally plays through a business process to test changes to capacities, sequences, or rules before they are implemented.',
+    },
     whyImportant: {
       de: 'Prozessänderungen sind in der Praxis teuer und riskant. Mit Process Simulation können Unternehmen „Was-wäre-wenn"-Szenarien risikofrei durchspielen, Engpässe vorhersehen und die Wirkung von Optimierungen belegen, bevor sie investieren.',
       en: 'Process changes are expensive and risky in practice. With Process Simulation, companies can play through "what-if" scenarios risk-free, anticipate bottlenecks, and prove the impact of optimizations before investing.',
@@ -575,6 +667,10 @@ export const definitions: Definition[] = [
       de: 'Ein Digital Process Twin ist ein digitales, datenbasiertes Abbild eines realen Geschäftsprozesses, das kontinuierlich mit aktuellen Betriebsdaten gespeist wird. Er bildet den Prozess nicht nur einmalig ab, sondern spiegelt seinen laufenden Zustand wider und erlaubt Analysen, Simulationen und Vorhersagen.',
       en: 'A Digital Process Twin is a digital, data-based replica of a real business process that is continuously fed with current operational data. It represents not just a one-time snapshot but reflects the process\'s ongoing state and enables analysis, simulation, and prediction.',
     },
+    metaDescription: {
+      de: 'Ein Digital Process Twin ist ein datenbasiertes Abbild eines realen Prozesses, laufend mit Betriebsdaten gespeist – für Analyse und Prognose.',
+      en: 'A Digital Process Twin is a data-based replica of a real business process, continuously fed with operational data for analysis, simulation, and prediction.',
+    },
     whyImportant: {
       de: 'Ein Digital Process Twin verbindet Ist-Transparenz mit Zukunftsfähigkeit: Unternehmen können Auswirkungen von Entscheidungen vorab simulieren, Abweichungen in Echtzeit erkennen und Prozesse kontinuierlich statt punktuell steuern.',
       en: 'A Digital Process Twin combines as-is transparency with future readiness: companies can simulate the impact of decisions in advance, detect deviations in real time, and steer processes continuously rather than sporadically.',
@@ -602,6 +698,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Der Ist-Prozess (AS-IS) beschreibt, wie ein Prozess tatsächlich abläuft, während der Soll-Prozess (TO-BE) den angestrebten, idealen Zielzustand definiert. Process Mining macht den Ist-Prozess sichtbar; das Soll-Modell dient als Referenz für Verbesserung und Vergleich.',
       en: 'The as-is process (AS-IS) describes how a process actually runs, while the to-be process (TO-BE) defines the desired, ideal target state. Process Mining makes the as-is process visible; the to-be model serves as a reference for improvement and comparison.',
+    },
+    metaDescription: {
+      de: 'Der Ist-Prozess zeigt, wie ein Prozess tatsächlich abläuft; der Soll-Prozess definiert den angestrebten Zielzustand und dient als Referenz.',
+      en: 'The as-is process describes how a process actually runs; the to-be process defines the desired target state and serves as the reference for improvement.',
     },
     whyImportant: {
       de: 'Optimierung entsteht erst aus dem Abgleich beider Sichtweisen: Nur wer Ist und Soll kennt, kann Lücken erkennen, Maßnahmen ableiten und deren Wirkung messen. Dieser Vergleich ist der Kern von Conformance Checking und kontinuierlicher Prozessverbesserung.',
@@ -635,6 +735,10 @@ export const definitions: Definition[] = [
       de: 'BPMN (Business Process Model and Notation) ist ein international standardisierter Notationsstandard zur grafischen Modellierung von Geschäftsprozessen, gepflegt von der Object Management Group. Er definiert Symbole für Aktivitäten, Ereignisse, Verzweigungen, Rollen (Pools und Lanes) sowie Nachrichtenflüsse, sodass Fachbereich und IT dieselbe Darstellung lesen können. BPMN-Modelle sind zugleich für Menschen lesbar und technisch ausführbar.',
       en: 'BPMN (Business Process Model and Notation) is an internationally standardized notation for graphically modeling business processes, maintained by the Object Management Group. It defines symbols for activities, events, gateways, roles (pools and lanes), and message flows, so that business and IT can read the same representation. BPMN models are both human-readable and technically executable.',
     },
+    metaDescription: {
+      de: 'BPMN (Business Process Model and Notation) ist ein internationaler Standard zur grafischen Prozessmodellierung, den Fachbereich und IT lesen können.',
+      en: 'BPMN (Business Process Model and Notation) is an international standard for graphically modeling business processes that business and IT can both read.',
+    },
     whyImportant: {
       de: 'In vielen Organisationen ist BPMN die Sprache, in der Soll-Prozesse dokumentiert sind. Damit ist es der natürliche Bezugspunkt für Conformance Checking: Der aus Daten rekonstruierte Ist-Prozess wird gegen das BPMN-Modell gehalten, um Abweichungen objektiv zu bestimmen.',
       en: 'In many organizations, BPMN is the language in which target processes are documented. That makes it the natural reference point for Conformance Checking: the as-is process reconstructed from data is compared against the BPMN model to determine deviations objectively.',
@@ -666,6 +770,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Die ereignisgesteuerte Prozesskette (EPK) ist eine Modellierungsnotation, die einen Prozess als strenge Abfolge von Ereignissen und Funktionen darstellt, verknüpft durch logische Operatoren (UND, ODER, XOR). Sie entstand Anfang der 1990er-Jahre an der Universität des Saarlandes und verbreitete sich über SAP R/3 und ARIS im deutschsprachigen Raum. Charakteristisch ist der strikte Wechsel: Auf jedes Ereignis folgt eine Funktion und auf jede Funktion ein Ereignis.',
       en: 'The Event-driven Process Chain (EPC) is a modeling notation that represents a process as a strict alternation of events and functions, linked by logical operators (AND, OR, XOR). It originated in the early 1990s at Saarland University and spread through SAP R/3 and ARIS across German-speaking countries. Its defining characteristic is the strict alternation: every event is followed by a function and every function by an event.',
+    },
+    metaDescription: {
+      de: 'Die ereignisgesteuerte Prozesskette (EPK) ist eine Modellierungsnotation, die Prozesse als strikten Wechsel von Ereignissen und Funktionen darstellt.',
+      en: 'The Event-driven Process Chain (EPC) is a modeling notation that represents a process as a strict alternation of events and functions.',
     },
     whyImportant: {
       de: 'In vielen deutschen Unternehmen liegt die bestehende Prozessdokumentation bis heute als EPK vor – häufig in ARIS. Wer Process Mining einführt, trifft daher fast immer auf EPK-Modelle als Soll-Referenz und muss sie mit den tatsächlich gemessenen Abläufen abgleichen.',
@@ -699,6 +807,10 @@ export const definitions: Definition[] = [
       de: 'Agentische KI (Agentic AI) bezeichnet KI-Systeme, die ein vorgegebenes Ziel eigenständig über mehrere Schritte verfolgen: Sie planen, wählen Werkzeuge und Datenquellen, führen Aktionen aus, prüfen das Ergebnis und passen ihr Vorgehen an. Grundlage ist meist ein großes Sprachmodell, das mit Werkzeugzugriff, Gedächtnis und einer Steuerungsschleife zu einem oder mehreren KI-Agenten kombiniert wird. Entscheidend ist nicht, dass die KI Text erzeugt, sondern dass sie handelt.',
       en: 'Agentic AI refers to AI systems that pursue a given goal independently across multiple steps: they plan, choose tools and data sources, carry out actions, check the result, and adjust their approach. It is usually built on a large language model that is combined with tool access, memory, and a control loop to form one or more AI agents. What matters is not that the AI generates text but that it acts.',
     },
+    metaDescription: {
+      de: 'Agentische KI (Agentic AI) bezeichnet KI-Systeme, die ein Ziel eigenständig über mehrere Schritte verfolgen: Sie planen, handeln und prüfen.',
+      en: 'Agentic AI refers to AI systems that pursue a goal independently across multiple steps: they plan, choose tools, carry out actions, and check the result.',
+    },
     whyImportant: {
       de: 'Mit agentischer KI verschiebt sich KI vom Antworten zum Erledigen – und damit aus der Einzelanfrage in den laufenden Geschäftsprozess. Das eröffnet Automatisierung dort, wo feste Regeln bisher scheiterten, wirft aber neue Fragen auf: Welches Mandat hat der Agent, auf welchen Daten entscheidet er, und wie lässt sich im Nachhinein belegen, was er getan hat? Gartner erwartet, dass bis Ende 2027 über 40 % der Agentic-AI-Projekte eingestellt werden, vor allem wegen unklarem Nutzen und unzureichender Risikokontrolle.',
       en: 'With agentic AI, AI shifts from answering to getting things done – and therefore from the single request into the running business process. That opens up automation where fixed rules used to fail, but raises new questions: what mandate does the agent have, what data does it decide on, and how can what it did be evidenced afterwards? Gartner expects more than 40% of agentic AI projects to be canceled by the end of 2027, mainly due to unclear business value and inadequate risk controls.',
@@ -730,6 +842,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Ein KI-Agent ist ein Softwaresystem, das mithilfe eines KI-Modells ein Ziel verfolgt, indem es seine Umgebung wahrnimmt, Entscheidungen trifft und über Werkzeuge handelt. Typische Bausteine sind ein Sprachmodell für das Schlussfolgern, Zugriff auf Werkzeuge und Daten wie APIs, Datenbanken oder Prozessmodelle, ein Gedächtnis für Zwischenstände sowie Regeln, die festlegen, was der Agent darf. Anders als ein Chatbot beendet ein Agent seine Arbeit nicht mit einer Antwort, sondern mit einem erreichten – oder begründet abgebrochenen – Ziel.',
       en: 'An AI agent is a software system that uses an AI model to pursue a goal by perceiving its environment, making decisions, and acting through tools. Typical building blocks are a language model for reasoning, access to tools and data such as APIs, databases, or process models, memory for intermediate state, and rules that define what the agent is allowed to do. Unlike a chatbot, an agent does not finish its work with an answer but with a goal achieved – or abandoned for a stated reason.',
+    },
+    metaDescription: {
+      de: 'Ein KI-Agent ist ein Softwaresystem, das mit einem KI-Modell ein Ziel verfolgt: Er nimmt seine Umgebung wahr, entscheidet und handelt über Werkzeuge.',
+      en: 'An AI agent is a software system that uses an AI model to pursue a goal by perceiving its environment, making decisions, and acting through tools.',
     },
     whyImportant: {
       de: 'KI-Agenten sind die Form, in der agentische KI im Unternehmen ankommt: als konkreter Akteur mit Aufgabe, Werkzeugen und Befugnissen. Wer sie einführt, muss dieselben Fragen klären wie bei einer neuen Rolle im Prozess – Zuständigkeit, Zugriffsrechte, Freigabegrenzen und Nachvollziehbarkeit.',
@@ -763,6 +879,10 @@ export const definitions: Definition[] = [
       de: 'Generative KI erzeugt Inhalte – Text, Bilder, Code oder Zusammenfassungen – als Antwort auf eine Eingabe; was damit geschieht, entscheidet der Mensch. Agentische KI nutzt generative Modelle als Denkwerkzeug, verfolgt damit aber ein Ziel über mehrere Schritte, ruft Systeme auf und führt Aktionen aus. Der Unterschied liegt im Ergebnis: Bei generativer KI ist es ein Inhalt, bei agentischer KI ein veränderter Zustand in der Welt.',
       en: 'Generative AI produces content – text, images, code, or summaries – in response to an input; a person decides what happens with it. Agentic AI uses generative models as a reasoning tool, but pursues a goal across multiple steps with them, calls systems, and carries out actions. The difference lies in the outcome: with generative AI it is content, with agentic AI it is a changed state in the world.',
     },
+    metaDescription: {
+      de: 'Generative KI erzeugt Inhalte auf eine Eingabe hin. Agentische KI nutzt solche Modelle, um ein Ziel über mehrere Schritte zu verfolgen und zu handeln.',
+      en: 'Generative AI produces content in response to an input. Agentic AI uses such models to pursue a goal across multiple steps and carry out actions.',
+    },
     whyImportant: {
       de: 'Beide Begriffe werden oft vermischt, verlangen aber unterschiedliche Absicherung. Bei generativer KI genügt meist eine Qualitätsprüfung der Ausgabe; bei agentischer KI muss geregelt sein, welche Systeme der Agent verändern darf, wann er eine Freigabe braucht und wie seine Handlungen protokolliert werden.',
       en: 'The two terms are often mixed up, yet they require different safeguards. With generative AI a quality check of the output is usually enough; with agentic AI it must be defined which systems the agent may change, when it needs approval, and how its actions are logged.',
@@ -794,6 +914,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Frontier Agents sind KI-Agenten, die nicht auf einzelne Anfragen reagieren, sondern autonom und dauerhaft an einem Ziel arbeiten – über Stunden, Tage oder fortlaufend im Hintergrund. Sie behalten ihren Kontext über die Zeit, verfolgen mehrere Aufgaben parallel und melden sich von selbst, sobald sich etwas Relevantes ergibt. Im Prozessumfeld beobachten Frontier Agents Kennzahlen, Datenquellen und Regeln eines Unternehmens kontinuierlich und arbeiten dabei auf dessen Prozessmodell statt auf isolierten Datenausschnitten.',
       en: 'Frontier Agents are AI agents that do not react to individual requests but work towards a goal autonomously and persistently – for hours, days, or continuously in the background. They retain their context over time, pursue several tasks in parallel, and report back on their own as soon as something relevant comes up. In a process setting, Frontier Agents continuously observe an organization’s metrics, data sources, and rules, working on its process model rather than on isolated data extracts.',
+    },
+    metaDescription: {
+      de: 'Frontier Agents sind KI-Agenten, die autonom und dauerhaft an einem Ziel arbeiten, ihren Kontext behalten und sich bei Relevantem selbst melden.',
+      en: 'Frontier Agents are AI agents that work on a goal autonomously and persistently, retain their context, and report back when something relevant comes up.',
     },
     whyImportant: {
       de: 'Die meisten KI-Werkzeuge warten darauf, gefragt zu werden – entdeckt wird also nur, wonach jemand sucht. Frontier Agents drehen das um: Sie bleiben an einer Fragestellung dran und verkürzen die Zeit zwischen dem Entstehen eines Problems und seiner Erkennung. In Noreja arbeiten sie als Minerva Frontier Agents auf dem Prozess- und Wissenskontext der Plattform.',
@@ -827,6 +951,10 @@ export const definitions: Definition[] = [
       de: 'Agentic Process Intelligence bezeichnet den Einsatz autonomer KI-Agenten, die kontinuierlich auf dem Prozessmodell und den Prozessdaten eines Unternehmens arbeiten, statt nur auf einzelne Nutzeranfragen zu antworten. Die Agenten beobachten Kennzahlen, bilden und prüfen Hypothesen, erkennen Abweichungen und melden Ergebnisse proaktiv zurück. Damit verschiebt sich Process Intelligence von einer Analyse auf Abruf hin zu einer dauerhaft mitlaufenden Beobachtung.',
       en: 'Agentic Process Intelligence describes the use of autonomous AI agents that work continuously on an organization’s process model and process data, rather than only responding to individual user queries. The agents monitor metrics, form and test hypotheses, detect deviations, and report results back proactively. This shifts Process Intelligence from analysis on demand to continuous, always-on observation.',
     },
+    metaDescription: {
+      de: 'Agentic Process Intelligence setzt KI-Agenten ein, die laufend auf Prozessmodell und Prozessdaten arbeiten, Abweichungen erkennen und proaktiv berichten.',
+      en: 'Agentic Process Intelligence uses autonomous AI agents that work continuously on process data, detect deviations, and report results proactively.',
+    },
     whyImportant: {
       de: 'Klassische Prozessanalyse ist an die Aufmerksamkeit von Menschen gebunden: Was niemand abfragt, bleibt unentdeckt. Agentische Ansätze skalieren die Beobachtung über alle Prozesse hinweg und verkürzen die Zeit zwischen dem Entstehen eines Problems und seiner Erkennung erheblich.',
       en: 'Classic process analysis is bound to human attention: whatever nobody queries stays undiscovered. Agentic approaches scale observation across all processes and substantially shorten the time between a problem arising and being noticed.',
@@ -858,6 +986,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Agent Mining überträgt die Methoden des Process Mining auf die Aktivität von KI-Agenten: Deren Aufrufe, Werkzeugnutzungen und Entscheidungen werden als Ereignisdaten erfasst und wie ein Prozess analysiert. So wird sichtbar, welche Wege ein Agent tatsächlich genommen hat, wo er scheitert, sich im Kreis dreht oder unnötig teure Schritte ausführt. Agent Mining verhält sich zu KI-Agenten wie Task Mining zu menschlicher Desktop-Arbeit.',
       en: 'Agent Mining applies Process Mining methods to the activity of AI agents: their calls, tool invocations, and decisions are captured as event data and analyzed like a process. This reveals which paths an agent actually took, where it fails, loops, or performs unnecessarily expensive steps. Agent Mining relates to AI agents the way Task Mining relates to human desktop work.',
+    },
+    metaDescription: {
+      de: 'Agent Mining überträgt Process Mining auf KI-Agenten: Aufrufe, Werkzeugnutzungen und Entscheidungen werden als Ereignisdaten erfasst und analysiert.',
+      en: 'Agent Mining applies Process Mining methods to AI agents: their calls, tool invocations, and decisions are captured as event data and analyzed.',
     },
     whyImportant: {
       de: 'Sobald Agenten in produktiven Abläufen mitarbeiten, werden sie selbst zu einem Prozessbestandteil – mit Laufzeiten, Kosten, Fehlerquoten und Varianten. Ohne Agent Mining bleibt ihr Verhalten eine Blackbox, die sich weder gezielt optimieren noch gegenüber Fachbereich und Revision belegen lässt.',
@@ -891,6 +1023,10 @@ export const definitions: Definition[] = [
       de: 'Agent Conformance Checking prüft, ob ein autonom handelnder KI-Agent innerhalb der für ihn erlaubten Prozess-, Rollen- und Regelgrenzen geblieben ist. Dazu wird das tatsächliche Verhalten des Agenten gegen ein Soll-Modell abgeglichen – analog zum klassischen Conformance Checking, aber mit dem Agenten als handelndem Akteur. Abweichungen wie nicht erlaubte Werkzeugaufrufe, übersprungene Freigaben oder Handlungen außerhalb des Mandats werden dadurch sichtbar.',
       en: 'Agent Conformance Checking verifies whether an autonomously acting AI agent stayed within the process, role, and policy boundaries defined for it. The agent’s actual behavior is compared against a target model – analogous to classic Conformance Checking, but with the agent as the acting party. Deviations such as disallowed tool calls, skipped approvals, or actions outside its mandate become visible.',
     },
+    metaDescription: {
+      de: 'Agent Conformance Checking prüft per Abgleich mit einem Soll-Modell, ob ein KI-Agent seine erlaubten Prozess-, Rollen- und Regelgrenzen einhält.',
+      en: 'Agent Conformance Checking verifies whether an AI agent stayed within its allowed process, role, and policy boundaries by comparing it to a target model.',
+    },
     whyImportant: {
       de: 'Mit steigender Autonomie verschiebt sich die Verantwortungsfrage: Nicht mehr nur Menschen, sondern auch Agenten müssen nachweisen können, dass sie regelkonform gehandelt haben. Regulatorische Anforderungen wie der EU AI Act verlangen Nachvollziehbarkeit und Protokollierung – Agent Conformance Checking liefert dafür die prüfbare Grundlage.',
       en: 'As autonomy increases, the accountability question shifts: not only humans but also agents must be able to demonstrate that they acted in compliance. Regulatory requirements such as the EU AI Act demand traceability and logging – Agent Conformance Checking provides the auditable basis for this.',
@@ -922,6 +1058,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Process Grounding bezeichnet die Verankerung eines Sprachmodells in den realen Prozess- und Ereignisdaten eines Unternehmens, sodass seine Aussagen auf überprüfbaren Fakten statt auf Sprachwahrscheinlichkeiten beruhen. Statt Dokumente als Textschnipsel bereitzustellen, greift das Modell auf ein strukturiertes Prozessmodell – etwa einen Event Knowledge Graph – mit Fällen, Objekten, Zeitpunkten und Beziehungen zu. Jede Antwort lässt sich damit auf konkrete Prozessinstanzen zurückführen.',
       en: 'Process Grounding means anchoring a language model in an organization’s real process and event data, so that its statements rest on verifiable facts rather than on linguistic probability. Instead of supplying documents as text snippets, the model queries a structured process model – such as an Event Knowledge Graph – containing cases, objects, timestamps, and relationships. Every answer can therefore be traced back to concrete process instances.',
+    },
+    metaDescription: {
+      de: 'Process Grounding verankert ein Sprachmodell in den realen Prozess- und Ereignisdaten eines Unternehmens, damit es auf überprüfbaren Fakten beruht.',
+      en: 'Process Grounding anchors a language model in an organization’s real process and event data so that its statements rest on verifiable facts.',
     },
     whyImportant: {
       de: 'Ein Sprachmodell ohne Prozesskontext erzeugt plausibel klingende, aber unbelegte Aussagen über Durchlaufzeiten, Ursachen oder Verantwortlichkeiten. Grounding macht den Unterschied zwischen einem Assistenten, dem man glauben muss, und einem, dessen Aussagen man nachprüfen kann – die Voraussetzung dafür, KI überhaupt in Entscheidungen einzubinden.',
@@ -955,6 +1095,10 @@ export const definitions: Definition[] = [
       de: 'Causal AI ist ein Zweig der künstlichen Intelligenz, der Ursache-Wirkungs-Beziehungen modelliert, statt nur statistische Zusammenhänge zu erkennen. Während klassisches Machine Learning aus Korrelationen Vorhersagen ableitet, beantwortet Causal AI Fragen der Form „Was passiert, wenn ich X verändere?". Grundlage dafür sind kausale Modelle, Interventionen und kontrafaktische Betrachtungen.',
       en: 'Causal AI is a branch of artificial intelligence that models cause-and-effect relationships instead of only detecting statistical associations. While classic machine learning derives predictions from correlations, Causal AI answers questions of the form "what happens if I change X?". It rests on causal models, interventions, and counterfactual reasoning.',
     },
+    metaDescription: {
+      de: 'Causal AI ist ein Zweig der KI, der Ursache-Wirkungs-Beziehungen modelliert, statt nur statistische Zusammenhänge zu erkennen – auf Basis kausaler Modelle.',
+      en: 'Causal AI is a branch of artificial intelligence that models cause-and-effect relationships instead of only detecting statistical associations in data.',
+    },
     whyImportant: {
       de: 'Für operative Entscheidungen reicht eine Vorhersage nicht aus – gebraucht wird die Wirkung einer Maßnahme. Ein Modell, das erkennt, dass verspätete Lieferungen mit Reklamationen korrelieren, sagt nichts darüber, ob schnellere Lieferung die Reklamationen senkt. Causal AI schließt genau diese Lücke zwischen Beobachtung und Handlung.',
       en: 'For operational decisions a prediction is not enough – what is needed is the effect of an action. A model that finds late deliveries correlate with complaints says nothing about whether faster delivery reduces complaints. Causal AI closes exactly this gap between observation and action.',
@@ -986,6 +1130,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Das Model Context Protocol (MCP) ist ein offener Standard, über den KI-Modelle und Agenten auf externe Datenquellen, Werkzeuge und Systeme zugreifen. Statt für jede Kombination aus Modell und System eine eigene Schnittstelle zu bauen, stellt ein MCP-Server seine Fähigkeiten einmal standardisiert bereit, und jeder MCP-fähige Client kann sie nutzen. Für Prozessdaten bedeutet das: Ein Agent kann Prozessmodell, Kennzahlen und Fallhistorien abfragen, ohne dass eine maßgeschneiderte Integration nötig ist.',
       en: 'The Model Context Protocol (MCP) is an open standard through which AI models and agents access external data sources, tools, and systems. Instead of building a separate interface for every model-and-system combination, an MCP server exposes its capabilities once in a standardized way, and any MCP-capable client can use them. For process data this means an agent can query the process model, metrics, and case histories without a bespoke integration.',
+    },
+    metaDescription: {
+      de: 'Das Model Context Protocol (MCP) ist ein offener Standard, über den KI-Modelle und Agenten auf externe Datenquellen, Werkzeuge und Systeme zugreifen.',
+      en: 'The Model Context Protocol (MCP) is an open standard through which AI models and agents access external data sources, tools, and systems.',
     },
     whyImportant: {
       de: 'Der begrenzende Faktor agentischer KI ist selten das Modell, sondern der Zugang zu belastbarem Kontext. Ein offener Zugriffsstandard entkoppelt die Werkzeuglandschaft vom eingesetzten Modell und verhindert, dass sich Unternehmen dauerhaft an einen einzelnen Anbieter binden.',
@@ -1019,6 +1167,10 @@ export const definitions: Definition[] = [
       de: 'RPA (Robotic Process Automation) führt fest definierte Regeln und Klickfolgen aus: Der Roboter tut exakt das, was vorher modelliert wurde, und bricht ab, sobald die Realität davon abweicht. Agentic Automation gibt stattdessen ein Ziel vor und überlässt dem Agenten den Weg dorthin – er wählt Werkzeuge, reagiert auf unerwartete Zustände und plant um. Der Unterschied liegt also nicht im Automatisierungsgrad, sondern darin, ob der Ablauf vorgeschrieben oder zur Laufzeit entschieden wird.',
       en: 'RPA (Robotic Process Automation) executes strictly defined rules and click sequences: the robot does exactly what was modeled beforehand and breaks as soon as reality deviates from it. Agentic Automation instead sets a goal and leaves the path to the agent – it selects tools, reacts to unexpected states, and re-plans. The difference is therefore not the degree of automation but whether the sequence is prescribed or decided at runtime.',
     },
+    metaDescription: {
+      de: 'RPA führt fest definierte Regeln und Klickfolgen aus. Bei Agentic Automation gibt man ein Ziel vor, und der Agent entscheidet den Ablauf erst zur Laufzeit.',
+      en: 'RPA executes strictly defined rules and click sequences. Agentic Automation sets a goal and lets the agent choose the path at runtime.',
+    },
     whyImportant: {
       de: 'RPA scheitert typischerweise an Ausnahmen – und genau dort liegt in den meisten Prozessen der größte Aufwand. Agentische Ansätze decken diesen Ausnahmebereich ab, verlangen dafür aber neue Kontrollmechanismen: Wer den Weg nicht vorschreibt, muss ihn im Nachhinein überprüfen können.',
       en: 'RPA typically fails on exceptions – and in most processes that is exactly where the greatest effort sits. Agentic approaches cover this exception space, but demand new control mechanisms in return: whoever does not prescribe the path must be able to review it afterwards.',
@@ -1047,9 +1199,16 @@ export const definitions: Definition[] = [
       de: 'Was ist der Unterschied zwischen einem KI-Agenten und einem Copilot?',
       en: 'What is the difference between an AI agent and a copilot?',
     },
+    metaTitle: {
+      de: 'KI-Agent vs. Copilot: Was ist der Unterschied?',
+    },
     definition: {
       de: 'Ein Copilot arbeitet reaktiv und im Takt des Menschen: Er wartet auf eine Eingabe, liefert einen Vorschlag und überlässt die Ausführung der Nutzerin oder dem Nutzer. Ein KI-Agent verfolgt dagegen ein Ziel über längere Zeit, entscheidet selbst über Zwischenschritte und wird auch dann tätig, wenn ihn niemand fragt. Der Unterschied liegt in Initiative, Zeithorizont und Handlungsspielraum – nicht im zugrunde liegenden Modell.',
       en: 'A copilot works reactively and at human pace: it waits for input, offers a suggestion, and leaves execution to the user. An AI agent, by contrast, pursues a goal over a longer period, decides on intermediate steps itself, and acts even when nobody asks. The difference lies in initiative, time horizon, and scope of action – not in the underlying model.',
+    },
+    metaDescription: {
+      de: 'Ein Copilot reagiert auf Eingaben und liefert Vorschläge. Ein KI-Agent verfolgt ein Ziel über längere Zeit, entscheidet selbst und handelt eigenständig.',
+      en: 'A copilot reacts to input and offers suggestions. An AI agent pursues a goal over time, decides intermediate steps itself, and acts even when nobody asks.',
     },
     whyImportant: {
       de: 'Die Begriffe werden im Marketing häufig synonym verwendet, führen aber zu völlig unterschiedlichen Erwartungen und Kontrollanforderungen. Wer einen Agenten einführt, braucht Mandat, Grenzen und Protokollierung; wer einen Copilot einführt, braucht vor allem gute Vorschlagsqualität.',
@@ -1083,6 +1242,10 @@ export const definitions: Definition[] = [
       de: 'Selbstverbessernde Prozesse sind Abläufe, die ihre eigene Ausführung messen, Schwachstellen erkennen und Anpassungen anstoßen, ohne dass dafür ein Verbesserungsprojekt gestartet werden muss. Sie entstehen aus der Kopplung von kontinuierlicher Prozessbeobachtung, Ursachenanalyse und der Fähigkeit, Maßnahmen vorzuschlagen oder auszulösen. Der Regelkreis aus Messen, Verstehen und Eingreifen läuft dabei dauerhaft statt in Projektzyklen.',
       en: 'Self-improving processes are workflows that measure their own execution, identify weaknesses, and trigger adjustments without an improvement project having to be launched. They emerge from coupling continuous process observation, root-cause analysis, and the ability to propose or initiate measures. The loop of measuring, understanding, and intervening runs permanently instead of in project cycles.',
     },
+    metaDescription: {
+      de: 'Selbstverbessernde Prozesse messen ihre eigene Ausführung, erkennen Schwachstellen und stoßen Anpassungen an – ganz ohne Verbesserungsprojekt.',
+      en: 'Self-improving processes measure their own execution, identify weaknesses, and trigger adjustments without an improvement project having to be launched.',
+    },
     whyImportant: {
       de: 'Klassische Prozessoptimierung ist projektförmig: Sie erzeugt einen Verbesserungssprung, der danach langsam wieder erodiert. Ein dauerhaft laufender Regelkreis hält das erreichte Niveau und reagiert auf Veränderungen in Märkten, Systemen und Volumina, ohne auf die nächste Analysewelle zu warten.',
       en: 'Classic process optimization is project-shaped: it produces a step change that then slowly erodes again. A permanently running control loop holds the level achieved and reacts to changes in markets, systems, and volumes without waiting for the next wave of analysis.',
@@ -1114,6 +1277,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Eine Prozess-Ontologie ist eine formale Beschreibung der Begriffe eines Prozessbereichs und ihrer Beziehungen: welche Objekttypen es gibt, welche Ereignisse an ihnen auftreten und wie beides zusammenhängt. Sie hält fest, dass etwa Bestellung, Lieferung und Rechnung eigenständige Objekte mit definierten Verbindungen sind – und nicht bloß Spaltennamen in einer Tabelle. Damit wird aus Rohdaten ein Modell, das auch von Maschinen interpretiert werden kann.',
       en: 'A process ontology is a formal description of the concepts in a process domain and their relationships: which object types exist, which events occur on them, and how the two connect. It records that a purchase order, a delivery, and an invoice are distinct objects with defined links – not merely column names in a table. This turns raw data into a model that machines can interpret as well.',
+    },
+    metaDescription: {
+      de: 'Eine Prozess-Ontologie beschreibt formal, welche Objekttypen ein Prozessbereich kennt, welche Ereignisse an ihnen auftreten und wie beides zusammenhängt.',
+      en: 'A process ontology is a formal description of a process domain: which object types exist, which events occur on them, and how the two are connected.',
     },
     whyImportant: {
       de: 'KI-Agenten können nur so präzise arbeiten, wie die Bedeutung der Daten hinterlegt ist. Ohne Ontologie muss jedes Modell die Semantik erraten; mit Ontologie kann es Fragen entlang echter Zusammenhänge beantworten und Fehlschlüsse durch falsch verknüpfte Objekte vermeiden.',
@@ -1147,6 +1314,10 @@ export const definitions: Definition[] = [
       de: 'Bei der agentischen Ursachenanalyse übernimmt ein KI-Agent die Schrittfolge, die sonst eine Analystin oder ein Analyst manuell durchläuft: Auffälligkeit erkennen, Hypothesen bilden, sie gegen die Prozessdaten prüfen, verwerfen oder bestätigen und das Ergebnis begründen. Der Agent arbeitet iterativ und kann viele Hypothesen parallel prüfen, statt sich auf die naheliegendsten zu beschränken. Das Ergebnis ist keine Kennzahl, sondern eine belegte Erklärung samt der zugehörigen Fälle.',
       en: 'In agentic root cause analysis, an AI agent takes over the sequence of steps an analyst would otherwise perform manually: spot an anomaly, form hypotheses, test them against the process data, reject or confirm them, and justify the result. The agent works iteratively and can test many hypotheses in parallel rather than being limited to the most obvious ones. The output is not a metric but a substantiated explanation together with the underlying cases.',
     },
+    metaDescription: {
+      de: 'Agentische Ursachenanalyse heißt: Ein KI-Agent erkennt Auffälligkeiten, prüft Hypothesen gegen die Prozessdaten und liefert eine belegte Erklärung.',
+      en: 'Agentic root cause analysis means an AI agent spots anomalies, tests hypotheses against process data, and delivers a substantiated explanation.',
+    },
     whyImportant: {
       de: 'Der Engpass in der Prozessverbesserung ist selten das Erkennen einer Abweichung, sondern das Erklären ihrer Ursache – dieser Schritt ist zeitaufwendig und stark erfahrungsabhängig. Wird er automatisiert, verschiebt sich der menschliche Beitrag vom Suchen zum Bewerten und Entscheiden.',
       en: 'The bottleneck in process improvement is rarely spotting a deviation but explaining its cause – a step that is time-consuming and heavily experience-dependent. Automating it shifts the human contribution from searching to judging and deciding.',
@@ -1178,6 +1349,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Agent Readiness beschreibt, ob die Prozessdaten eines Unternehmens so beschaffen sind, dass KI-Agenten verlässlich darauf arbeiten können. Dazu gehören eindeutige Identifikatoren, verlässliche Zeitstempel, klar benannte Aktivitäten, abgebildete Objektbeziehungen und ein hinterlegtes semantisches Modell. Fehlt eine dieser Voraussetzungen, liefert ein Agent zwar Antworten – aber keine belastbaren.',
       en: 'Agent Readiness describes whether an organization’s process data is structured such that AI agents can work on it reliably. This includes unambiguous identifiers, dependable timestamps, clearly named activities, modeled object relationships, and a documented semantic model. If any of these is missing, an agent will still produce answers – just not dependable ones.',
+    },
+    metaDescription: {
+      de: 'Agent Readiness beschreibt, ob Prozessdaten so beschaffen sind, dass KI-Agenten verlässlich darauf arbeiten können – von IDs bis zur Semantik.',
+      en: 'Agent Readiness describes whether an organization’s process data is structured so that AI agents can work on it reliably and give dependable answers.',
     },
     whyImportant: {
       de: 'Die meisten gescheiterten KI-Initiativen scheitern nicht am Modell, sondern an der Datengrundlage. Agent Readiness früh zu prüfen verhindert, dass Aufwand in Agenten fließt, für deren Aussagen später niemand einstehen kann.',
@@ -1211,6 +1386,10 @@ export const definitions: Definition[] = [
       de: 'Agentic Process Automation (APA) automatisiert Geschäftsprozesse mit KI-Agenten, denen Ziele statt fester Abläufe vorgegeben werden. Die Agenten arbeiten neben regelbasierter Automatisierung wie RPA oder Workflow-Engines und übernehmen vor allem die Teile, an denen Regeln scheitern: Ausnahmen, unstrukturierte Eingaben und Entscheidungen mit Ermessensspielraum. Stabile Standardschritte bleiben deterministisch, die variablen Stellen löst der Agent zur Laufzeit.',
       en: 'Agentic Process Automation (APA) automates business processes with AI agents that are given goals rather than fixed sequences. The agents work alongside rule-based automation such as RPA or workflow engines and mainly take over the parts where rules fail: exceptions, unstructured input, and decisions that require judgment. Stable standard steps stay deterministic; the variable parts are resolved by the agent at runtime.',
     },
+    metaDescription: {
+      de: 'Agentic Process Automation (APA) automatisiert Prozesse mit KI-Agenten, die Ziele statt fester Abläufe erhalten und dort übernehmen, wo Regeln scheitern.',
+      en: 'Agentic Process Automation (APA) automates processes with AI agents that get goals instead of fixed sequences and handle the exceptions where rules fail.',
+    },
     whyImportant: {
       de: 'In vielen Prozessen läuft der Standardfall längst automatisch – Aufwand und Durchlaufzeit stecken in den Ausnahmen. Genau dort setzt APA an. Damit das funktioniert, muss klar sein, wo die Ausnahmen liegen, wie häufig sie sind und was sie kosten; ohne diese Prozesskenntnis automatisiert man die falschen Stellen.',
       en: 'In many processes the standard case has long been automated – effort and cycle time sit in the exceptions. That is exactly where APA comes in. For it to work, it must be clear where the exceptions occur, how frequent they are, and what they cost; without that process knowledge, you automate the wrong places.',
@@ -1242,6 +1421,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Agentic Process Mining bezeichnet Process Mining, das von KI-Agenten durchgeführt wird: Statt dass eine Analystin oder ein Analyst Filter setzt, Varianten vergleicht und Abweichungen untersucht, übernimmt ein Agent diese Schritte selbstständig. Er formuliert Fragen an die Prozessdaten, wählt passende Analysen, prüft Hypothesen und berichtet Ergebnisse mit Belegen. Die Prozessdaten bleiben dieselben – neu ist, wer die Analyse steuert.',
       en: 'Agentic Process Mining refers to process mining carried out by AI agents: instead of an analyst setting filters, comparing variants, and investigating deviations, an agent performs these steps on its own. It formulates questions to the process data, selects suitable analyses, tests hypotheses, and reports results with evidence. The process data stays the same – what is new is who drives the analysis.',
+    },
+    metaDescription: {
+      de: 'Agentic Process Mining ist Process Mining durch KI-Agenten: Sie stellen Fragen an die Prozessdaten, prüfen Hypothesen und belegen ihre Ergebnisse.',
+      en: 'Agentic Process Mining is process mining carried out by AI agents: they query the process data, test hypotheses, and report results with evidence.',
     },
     whyImportant: {
       de: 'Process-Mining-Initiativen stocken selten an der Technik, sondern an der Analysekapazität: Es gibt mehr Prozesse und Fragen als Menschen, die sie auswerten können. Agentic Process Mining skaliert die Analyse über alle Prozesse und macht Process Mining auch für Fachbereiche nutzbar, die keine eigenen Analysten haben.',
@@ -1275,6 +1458,10 @@ export const definitions: Definition[] = [
       de: 'Context Engineering ist die Gestaltung all dessen, was ein KI-Modell oder Agent im Moment einer Entscheidung „sieht": Anweisungen, Daten, Werkzeuge, Gedächtnis, Beispiele und Regeln. Statt nur die Formulierung einer Anfrage zu optimieren, legt es fest, welche Informationen in welcher Struktur, Reihenfolge und Menge bereitgestellt werden. Ziel ist, dass das Modell genau das Relevante erhält – nicht zu wenig und nicht zu viel.',
       en: 'Context Engineering is the design of everything an AI model or agent "sees" at the moment of a decision: instructions, data, tools, memory, examples, and rules. Rather than only optimizing the wording of a request, it defines which information is provided in what structure, order, and amount. The aim is for the model to receive exactly what is relevant – neither too little nor too much.',
     },
+    metaDescription: {
+      de: 'Context Engineering gestaltet, was ein KI-Modell oder Agent bei einer Entscheidung sieht: Anweisungen, Daten, Werkzeuge, Gedächtnis und Regeln.',
+      en: 'Context Engineering is the design of everything an AI model or agent sees when it decides: instructions, data, tools, memory, examples, and rules.',
+    },
     whyImportant: {
       de: 'Die Qualität eines Agenten hängt weniger am Modell als am Kontext, den es bekommt. Für Prozessfragen heißt das: Ein Agent braucht Fälle, Objekte, Zeitstempel, Kennzahlendefinitionen und Zuständigkeiten in strukturierter Form – nicht einen Stapel Dokumente. Wer diesen Prozesskontext sauber bereitstellt, bekommt belastbare Antworten; wer ihn dem Zufall überlässt, bekommt plausible.',
       en: 'An agent’s quality depends less on the model than on the context it receives. For process questions this means an agent needs cases, objects, timestamps, metric definitions, and responsibilities in structured form – not a pile of documents. Provide that process context cleanly and you get dependable answers; leave it to chance and you get plausible ones.',
@@ -1306,6 +1493,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Human-in-the-Loop (HITL) bezeichnet KI-Systeme, in denen ein Mensch an festgelegten Stellen in den Ablauf eingebunden ist: Er prüft, korrigiert oder gibt frei, bevor das System weiterarbeitet. Bei KI-Agenten betrifft das vor allem Handlungen mit Außenwirkung oder hohem Risiko, etwa Buchungen, Zahlungen oder Änderungen an Stammdaten. Wo genau der Mensch eingreift, ist eine bewusste Designentscheidung zwischen Tempo und Kontrolle.',
       en: 'Human-in-the-Loop (HITL) describes AI systems in which a person is involved at defined points in the flow: they review, correct, or approve before the system continues. For AI agents this mainly concerns actions with external effect or high risk, such as postings, payments, or master-data changes. Exactly where the person steps in is a deliberate design choice between speed and control.',
+    },
+    metaDescription: {
+      de: 'Human-in-the-Loop (HITL) bezeichnet KI-Systeme, in denen ein Mensch an festgelegten Stellen prüft, korrigiert oder freigibt, bevor es weitergeht.',
+      en: 'Human-in-the-Loop (HITL) describes AI systems in which a person reviews, corrects, or approves at defined points before the system continues its work.',
     },
     whyImportant: {
       de: 'Autonomie ohne Eingriffspunkte ist in den meisten Unternehmensprozessen weder erlaubt noch sinnvoll; ständige Rückfragen machen einen Agenten dagegen nutzlos. Human-in-the-Loop legt fest, wo die Verantwortung beim Menschen bleibt – und der EU AI Act verlangt für Hochrisiko-Systeme ausdrücklich eine wirksame menschliche Aufsicht.',
@@ -1339,6 +1530,10 @@ export const definitions: Definition[] = [
       de: 'Agent Orchestration (auch Agentic Orchestration) ist die Koordination mehrerer KI-Agenten, regelbasierter Automatisierung und Menschen in einem gemeinsamen Ablauf. Eine Orchestrierungsschicht verteilt Aufgaben, übergibt Zwischenergebnisse, achtet auf Reihenfolge und Abhängigkeiten und entscheidet, wann ein Mensch einbezogen wird. Sie sorgt dafür, dass spezialisierte Agenten gemeinsam einen Prozess Ende-zu-Ende abdecken, statt nebeneinander her zu arbeiten.',
       en: 'Agent Orchestration (also agentic orchestration) is the coordination of multiple AI agents, rule-based automation, and people within a shared flow. An orchestration layer distributes tasks, hands over intermediate results, manages sequence and dependencies, and decides when a person is brought in. It ensures that specialized agents together cover a process end to end instead of working side by side in isolation.',
     },
+    metaDescription: {
+      de: 'Agent Orchestration koordiniert KI-Agenten, regelbasierte Automatisierung und Menschen in einem Ablauf, damit sie einen Prozess Ende-zu-Ende abdecken.',
+      en: 'Agent Orchestration is the coordination of multiple AI agents, rule-based automation, and people within a shared flow so they cover a process end to end.',
+    },
     whyImportant: {
       de: 'Einzelne Agenten lösen Teilaufgaben; Wert entsteht erst, wenn sie gemeinsam einen Prozess tragen. Ohne Orchestrierung entstehen Insellösungen, deren Übergaben niemand verantwortet – und gerade an Übergaben entstehen in Prozessen die meisten Wartezeiten.',
       en: 'Individual agents solve subtasks; value only emerges when together they carry a process. Without orchestration, isolated solutions arise whose handovers nobody owns – and handovers are precisely where most waiting time in processes builds up.',
@@ -1370,6 +1565,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Ein Multi-Agenten-System besteht aus mehreren KI-Agenten, die jeweils eine spezialisierte Rolle haben und gemeinsam eine Aufgabe lösen, die für einen einzelnen Agenten zu umfangreich oder zu vielseitig wäre. Die Agenten tauschen Zwischenergebnisse aus, prüfen sich gegenseitig oder bearbeiten Teilaufgaben parallel; häufig koordiniert ein übergeordneter Agent die Verteilung. Das Prinzip entspricht einem Team aus Fachleuten statt eines einzelnen Generalisten.',
       en: 'A multi-agent system consists of several AI agents, each with a specialized role, that together solve a task too large or too varied for a single agent. The agents exchange intermediate results, check each other, or work on subtasks in parallel; often a supervising agent coordinates the distribution. The principle is that of a team of specialists rather than a single generalist.',
+    },
+    metaDescription: {
+      de: 'Ein Multi-Agenten-System besteht aus mehreren spezialisierten KI-Agenten, die gemeinsam eine Aufgabe lösen, die für einen allein zu groß wäre.',
+      en: 'A multi-agent system consists of several AI agents with specialized roles that together solve a task too large or too varied for a single agent.',
     },
     whyImportant: {
       de: 'Spezialisierte Agenten mit eng begrenztem Werkzeug- und Datenzugriff lassen sich leichter testen, absichern und verbessern als ein Agent, der alles kann. Zugleich wachsen mit der Zahl der Agenten auch Übergaben, Kosten und Fehlerquellen – Multi-Agenten-Systeme brauchen deshalb Orchestrierung und eine Auswertung ihres tatsächlichen Zusammenspiels.',
@@ -1403,6 +1602,10 @@ export const definitions: Definition[] = [
       de: 'Das Agent2Agent-Protokoll (A2A) ist ein offener Standard, über den KI-Agenten unterschiedlicher Hersteller und Plattformen miteinander kommunizieren und einander Aufgaben übergeben. Jeder Agent beschreibt seine Fähigkeiten in einer sogenannten Agent Card; andere Agenten können ihn darüber finden, beauftragen und den Stand der Aufgabe verfolgen. Google hat A2A im April 2025 vorgestellt und noch im selben Jahr an die Linux Foundation übergeben.',
       en: 'The Agent2Agent Protocol (A2A) is an open standard through which AI agents from different vendors and platforms communicate with one another and hand tasks over. Each agent describes its capabilities in a so-called agent card; other agents can use it to discover the agent, assign it work, and track the task’s progress. Google introduced A2A in April 2025 and handed it over to the Linux Foundation later that year.',
     },
+    metaDescription: {
+      de: 'Das Agent2Agent-Protokoll (A2A) ist ein offener Standard, über den KI-Agenten verschiedener Hersteller kommunizieren und Aufgaben übergeben.',
+      en: 'The Agent2Agent Protocol (A2A) is an open standard through which AI agents from different vendors communicate and hand tasks over to one another.',
+    },
     whyImportant: {
       de: 'In Unternehmen entstehen Agenten in vielen Systemen gleichzeitig – im ERP, im CRM, in Analyseplattformen. Ohne gemeinsamen Standard bleibt jeder davon eine Insel oder braucht maßgeschneiderte Schnittstellen. A2A macht Agenten über Plattformgrenzen hinweg kombinierbar und verringert die Abhängigkeit von einem einzelnen Anbieter.',
       en: 'Organizations are building agents in many systems at once – in the ERP, the CRM, analytics platforms. Without a shared standard, each one remains an island or needs bespoke interfaces. A2A makes agents combinable across platform boundaries and reduces dependence on a single vendor.',
@@ -1434,6 +1637,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'KI-Agenten-Governance umfasst die Regeln, Rollen und Kontrollmechanismen, mit denen ein Unternehmen steuert, welcher KI-Agent was tun darf. Dazu gehören ein festgelegtes Mandat je Agent, Zugriffsrechte und Freigabegrenzen, eine eindeutige Agenten-Identität, die Protokollierung aller Handlungen und die regelmäßige Prüfung, ob sich Agenten innerhalb dieser Grenzen bewegen. Sie überträgt bewährte Prinzipien der IT- und Prozess-Governance auf Akteure, die selbst Entscheidungen treffen.',
       en: 'AI agent governance comprises the rules, roles, and control mechanisms with which an organization determines which AI agent may do what. It includes a defined mandate per agent, access rights and approval limits, a unique agent identity, logging of all actions, and regular review of whether agents stay within those boundaries. It carries proven principles of IT and process governance over to actors that make decisions themselves.',
+    },
+    metaDescription: {
+      de: 'KI-Agenten-Governance umfasst Regeln, Rollen und Kontrollen, mit denen ein Unternehmen steuert, welcher KI-Agent was tun darf und wie das geprüft wird.',
+      en: 'AI agent governance comprises the rules, roles, and controls with which an organization determines which AI agent may do what and checks compliance.',
     },
     whyImportant: {
       de: 'Mit jedem Agenten, der in Systemen handelt, entsteht eine neue Stelle, an der etwas schiefgehen kann – und eine neue Frage, wer dafür verantwortlich ist. Ohne Governance bleiben Agenten Pilotprojekte, weil Revision, Datenschutz und Fachbereich ihnen keine echten Befugnisse geben. Regulatorisch verlangt der EU AI Act je nach Risikoklasse Dokumentation, Protokollierung und menschliche Aufsicht.',
@@ -1467,6 +1674,10 @@ export const definitions: Definition[] = [
       de: 'Guardian Agents sind KI-Agenten, deren Aufgabe die Überwachung anderer KI-Agenten ist: Sie beobachten deren Handlungen, prüfen sie gegen Ziele, Regeln und Grenzen und können je nach Befugnis warnen, umlenken oder blockieren. Bekannt gemacht hat den Begriff das Analystenhaus Gartner, das Guardian Agents als eigene Technologiekategorie beschreibt. Die Bandbreite reicht von prüfenden Assistenten bis zu autonomen Kontrollinstanzen, die selbst eingreifen.',
       en: 'Guardian Agents are AI agents whose job is to supervise other AI agents: they observe their actions, check them against goals, rules, and boundaries, and – depending on their authority – warn, redirect, or block. The term was popularized by the analyst firm Gartner, which describes guardian agents as a technology category of its own. They range from reviewing assistants to autonomous control instances that intervene themselves.',
     },
+    metaDescription: {
+      de: 'Guardian Agents sind KI-Agenten, die andere KI-Agenten überwachen: Sie prüfen deren Handlungen gegen Regeln und Grenzen und können eingreifen.',
+      en: 'Guardian Agents are AI agents that supervise other AI agents, checking their actions against goals, rules, and boundaries, and able to warn or block.',
+    },
     whyImportant: {
       de: 'Wenn Agenten in großer Zahl und schneller als Menschen handeln, kann ihre Überwachung nicht mehr allein manuell erfolgen. Gartner erwartet, dass Guardian-Agent-Technologien bis 2030 mindestens 10 bis 15 % des Marktes für agentische KI ausmachen. Ihre Wirksamkeit hängt davon ab, ob sie das Soll-Verhalten kennen – also den Prozess, in dem der überwachte Agent arbeitet.',
       en: 'When agents act in large numbers and faster than people, supervising them can no longer be purely manual. Gartner expects guardian agent technologies to account for at least 10 to 15% of the agentic AI market by 2030. Their effectiveness depends on whether they know the target behavior – that is, the process in which the supervised agent works.',
@@ -1498,6 +1709,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Agent Observability macht sichtbar, was ein KI-Agent im Betrieb tatsächlich tut: welche Modellaufrufe und Werkzeugnutzungen er auslöst, wie lange sie dauern, was sie kosten, wo Fehler auftreten und wie gut die Ergebnisse sind. Grundlage sind Traces – lückenlose Aufzeichnungen jedes Schritts eines Agentenlaufs. AgentOps bezeichnet die Betriebspraxis darum herum: Agenten überwachen, testen, versionieren und fortlaufend verbessern.',
       en: 'Agent Observability makes visible what an AI agent actually does in operation: which model calls and tool invocations it triggers, how long they take, what they cost, where errors occur, and how good the results are. It rests on traces – complete records of every step in an agent run. AgentOps refers to the operating practice around it: monitoring, testing, versioning, and continuously improving agents.',
+    },
+    metaDescription: {
+      de: 'Agent Observability macht sichtbar, was ein KI-Agent im Betrieb tut: Aufrufe, Werkzeugnutzung, Dauer, Kosten, Fehler und Ergebnisqualität.',
+      en: 'Agent Observability makes visible what an AI agent does in operation: model calls, tool use, duration, cost, errors, and result quality, based on traces.',
     },
     whyImportant: {
       de: 'Agenten verhalten sich nicht deterministisch: Dieselbe Aufgabe kann heute drei und morgen elf Schritte brauchen. Ohne Observability fallen Kostensprünge, Endlosschleifen und schleichende Qualitätsverluste erst auf, wenn sich Nutzer beschweren. Sie ist die technische Voraussetzung dafür, Agenten überhaupt verantwortbar zu betreiben.',
@@ -1531,6 +1746,10 @@ export const definitions: Definition[] = [
       de: 'Agentic BPM (Agentic Business Process Management) erweitert das klassische Geschäftsprozessmanagement um autonome Akteure: Prozesse werden nicht mehr nur von Menschen und fest programmierten Systemen ausgeführt, sondern auch von KI-Agenten, die innerhalb eines Prozessrahmens eigene Entscheidungen treffen. Gestaltung, Steuerung und Verbesserung von Prozessen müssen deshalb regeln, wie viel Spielraum ein Agent hat und wie seine Entscheidungen nachvollziehbar bleiben. Systematisch beschrieben hat das Konzept ein Forschungsmanifest von 18 BPM-Forschenden, darunter Marlon Dumas, Peter Fettke und Stefanie Rinderle-Ma (März 2026).',
       en: 'Agentic BPM (Agentic Business Process Management) extends classic business process management to autonomous actors: processes are no longer executed only by people and hard-coded systems but also by AI agents that make their own decisions within a process frame. Designing, steering, and improving processes must therefore define how much latitude an agent has and how its decisions stay traceable. The concept was set out systematically in a research manifesto by 18 BPM researchers, including Marlon Dumas, Peter Fettke, and Stefanie Rinderle-Ma (March 2026).',
     },
+    metaDescription: {
+      de: 'Agentic BPM erweitert das Geschäftsprozessmanagement um KI-Agenten, die in einem Prozessrahmen selbst entscheiden – mit klar geregeltem Spielraum.',
+      en: 'Agentic BPM extends business process management to AI agents that make their own decisions within a process frame, with defined latitude.',
+    },
     whyImportant: {
       de: 'BPM wurde für Abläufe entwickelt, deren Schritte vorab modelliert werden. Agenten entscheiden ihre Schritte zur Laufzeit – damit verschiebt sich BPM vom Vorschreiben zum Rahmensetzen und Überprüfen. Das Manifest nennt vier Fähigkeiten, die solche Agenten mitbringen müssen: gerahmte Autonomie (Framed Autonomy), Erklärbarkeit, Handlungsfähigkeit im Dialog und die Fähigkeit zur Selbstanpassung.',
       en: 'BPM was developed for flows whose steps are modeled in advance. Agents decide their steps at runtime – so BPM shifts from prescribing to setting frames and reviewing. The manifesto names four capabilities such agents must have: framed autonomy, explainability, conversational actionability, and self-modification.',
@@ -1562,6 +1781,10 @@ export const definitions: Definition[] = [
     definition: {
       de: 'Agent Washing bezeichnet die Praxis, bestehende Produkte wie Chatbots, KI-Assistenten oder RPA-Lösungen als „agentisch" oder als „KI-Agenten" zu vermarkten, obwohl ihnen wesentliche agentische Eigenschaften fehlen. Typischerweise können sie kein Ziel über mehrere Schritte eigenständig verfolgen, ihre Werkzeuge nicht selbst wählen und nicht auf unvorhergesehene Situationen reagieren. Der Begriff lehnt sich an „Greenwashing" an und wurde vor allem durch das Analystenhaus Gartner verbreitet.',
       en: 'Agent washing is the practice of marketing existing products such as chatbots, AI assistants, or RPA tools as "agentic" or as "AI agents" even though they lack essential agentic capabilities. Typically they cannot pursue a goal across multiple steps on their own, choose their tools themselves, or respond to unforeseen situations. The term echoes "greenwashing" and was popularized mainly by the analyst firm Gartner.',
+    },
+    metaDescription: {
+      de: 'Agent Washing bezeichnet die Vermarktung von Chatbots, KI-Assistenten oder RPA als KI-Agenten, obwohl ihnen wesentliche agentische Eigenschaften fehlen.',
+      en: 'Agent washing is the practice of marketing chatbots, AI assistants, or RPA tools as AI agents even though they lack essential agentic capabilities.',
     },
     whyImportant: {
       de: 'Gartner schätzte 2025, dass von Tausenden Anbietern, die sich als „agentic" bezeichnen, nur rund 130 echte agentische Fähigkeiten bieten. Wer Lösungen auswählt, sollte deshalb prüfen, ob ein Produkt selbst plant und handelt oder nur auf Anfragen antwortet – sonst investiert man in Erwartungen, die das Produkt nicht einlösen kann.',

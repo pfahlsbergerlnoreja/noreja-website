@@ -11,7 +11,7 @@ export const forecastToPlan: ProcessProfile = {
     de: {
       metaTitle: 'Forecast-to-Plan (F2P): Prozess, Phasen & KPIs | Noreja',
       metaDescription:
-        'Forecast-to-Plan (F2P) von der Prognose bis zum freigegebenen Plan: Phasen der Absatz- und Kapazitätsplanung, S&OP, KPIs wie Forecast-Genauigkeit und typische Probleme.',
+        'Forecast-to-Plan (F2P) von der Prognose bis zum freigegebenen Plan: Absatz- und Kapazitätsplanung, S&OP, KPIs wie Forecast-Genauigkeit, typische Probleme.',
       keywords: [
         'Forecast-to-Plan',
         'F2P Prozess',

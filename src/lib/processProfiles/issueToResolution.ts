@@ -11,7 +11,7 @@ export const issueToResolution: ProcessProfile = {
     de: {
       metaTitle: 'Issue-to-Resolution (I2R): Prozess, Phasen & KPIs | Noreja',
       metaDescription:
-        'Issue-to-Resolution (I2R) von der Kundenanfrage bis zur gelösten Reklamation: Phasen, Tickets, KPIs wie First Contact Resolution und SLA-Treue, typische Probleme.',
+        'Issue-to-Resolution (I2R) von der Kundenanfrage bis zur gelösten Reklamation: Phasen, KPIs wie First Contact Resolution und SLA-Treue, typische Probleme.',
       keywords: [
         'Issue-to-Resolution',
         'I2R Prozess',
@@ -138,7 +138,7 @@ export const issueToResolution: ProcessProfile = {
     en: {
       metaTitle: 'Issue-to-Resolution (I2R): Process, Phases & KPIs | Noreja',
       metaDescription:
-        'Issue-to-resolution (I2R) from customer request to resolved complaint: phases, tickets, KPIs such as first contact resolution and SLA adherence, typical problems.',
+        'Issue-to-resolution (I2R) from customer request to resolved complaint: phases, KPIs such as first contact resolution and SLA adherence, typical problems.',
       keywords: [
         'Issue-to-Resolution',
         'I2R process',

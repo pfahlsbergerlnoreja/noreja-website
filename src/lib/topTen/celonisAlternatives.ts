@@ -7,8 +7,8 @@ export const celonisAlternatives: TopTenContent = {
     en: 'Top 10 Celonis Alternatives 2027 Compared',
   },
   metaDescription: {
-    de: 'Die 10 besten Celonis-Alternativen 2027: Noreja, SAP Signavio, UiPath, Microsoft, ARIS, IBM, QPR, Apromore, mpmX und ABBYY – mit Einordnung, wann Celonis besser passt.',
-    en: 'The 10 best Celonis alternatives for 2027: Noreja, SAP Signavio, UiPath, Microsoft, ARIS, IBM, QPR, Apromore, mpmX and ABBYY – and when Celonis remains the better fit.',
+    de: 'Die 10 besten Celonis-Alternativen 2027: Noreja, SAP Signavio, UiPath, Microsoft, ARIS, IBM, QPR, Apromore, mpmX, ABBYY – und wann Celonis besser passt.',
+    en: 'The 10 best Celonis alternatives for 2027: Noreja, SAP Signavio, UiPath, Microsoft, ARIS, IBM, QPR, Apromore, mpmX, ABBYY – and when Celonis fits better.',
   },
   intro: {
     de: 'Celonis ist der Pionier des Process-Mining-Markts, bietet die größte Auswahl an vorgefertigten Konnektoren und ist 2026 erneut Leader im Gartner® Magic Quadrant™ für Process Intelligence Platforms. Eine Alternative lohnt sich dennoch, wenn Pricing auf Anfrage, mehrmonatige Einführungen, die Bindung an ein bestimmtes Ökosystem oder ein rein frequenzbasiertes Analysemodell nicht zum eigenen Bedarf passen. Diese Liste ordnet die zehn wichtigsten Celonis-Alternativen ein und nennt bei jeder ehrlich, wann Celonis die bessere Wahl bleibt. Sie spiegelt den Marktstand im Oktober 2026 und blickt auf 2027.',

@@ -8,7 +8,7 @@ export const stuttgart: CompetenceCityContent = {
   },
   metaDescription: {
     de: 'Process Mining Beratung für Automobilzulieferer, Maschinenbau und Versicherer in der Region Stuttgart: Workshops vor Ort, Proof of Value in 3–4 Wochen.',
-    en: 'Process mining consulting for automotive suppliers, mechanical engineering and insurers in the Stuttgart region: on-site workshops, proof of value in 3–4 weeks.',
+    en: 'Process mining consulting for automotive suppliers, engineering firms and insurers in the Stuttgart region: on-site workshops, proof of value in 3–4 weeks.',
   },
   h1: {
     de: 'Process Mining Beratung in Stuttgart und der Region',

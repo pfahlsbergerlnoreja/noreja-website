@@ -122,7 +122,6 @@ const Processes = () => {
     "@type": "ItemList",
     "@id": `${pageUrl}#processes`,
     name: `${text.title} – ${text.titleSub}`,
-    inLanguage: language,
     numberOfItems: processes.length,
     itemListElement: processes.map((process, index) => ({
       "@type": "ListItem",
@@ -138,7 +137,6 @@ const Processes = () => {
     "@type": "ItemList",
     "@id": `${pageUrl}#process-profiles`,
     name: text.profilesHeading,
-    inLanguage: language,
     numberOfItems: processProfiles.length,
     itemListElement: processProfiles.map((profile, index) => ({
       "@type": "ListItem",

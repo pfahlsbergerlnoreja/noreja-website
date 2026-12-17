@@ -60,13 +60,17 @@ npm run test         # Vitest
 1. `prebuild` regenerates `public/sitemap.xml` (`scripts/generate-sitemap.ts`),
    `src/lib/imageSizes.ts` and `src/lib/blogPosts.ts` (latest posts from the
    blog's RSS feeds, `scripts/generate-blog-posts.ts`; on a fetch error the
+   committed file is kept) and `src/lib/contentDates.ts` (first and last commit
+   date of every glossary entry, battle card and their hubs,
+   `scripts/generate-content-dates.ts`; without a full git history the
    committed file is kept), then runs `scripts/sync-llms.ts` (see below).
 2. `vite build` produces the client bundle.
 3. `build:ssr` bundles `src/entry-server.tsx` (the same `AppRoutes` tree, but in a
    `StaticRouter`) into `dist-ssr/`.
 4. `scripts/prerender.ts` renders every sitemap URL plus a few unlisted routes and
    writes `dist/<route>/index.html`: per-route title, description, canonical,
-   hreflang, Open Graph, robots and JSON-LD, plus the page's own markup as a
+   hreflang, Open Graph, robots and JSON-LD (WebPage, BreadcrumbList, and for
+   the routes in `ARTICLE_ROUTES` an Article with those dates), plus the page's own markup as a
    no-JavaScript fallback inside `<div id="root">`. It also writes `dist/404.html`.
 5. `scripts/inline-css.ts` inlines the CSS into the root `dist/index.html` only;
    the prerendered route files keep the cacheable `<link rel="stylesheet">`.

@@ -853,14 +853,14 @@ export const de: Translations = {
     message: "Unsere Plattform ist vorübergehend nicht verfügbar, da wir derzeit Updates und Verbesserungen implementieren. Wir sind in Kürze wieder online. Vielen Dank für Ihre Geduld."
   },
   metaDescriptions: {
-    functionalities: "Erhalte mit Noreja vollständige Prozess-Transparenz in Echtzeit – datenbasiert, KI-gestützt und für fundierte Entscheidungen zur Optimierung deiner Geschäftsprozesse.",
-    pricing: "Entdecke die Preismodelle von Noreja – flexible Pakete für datenbasierte, KI-gestützte Prozessanalyse und transparente Entscheidungen, abgestimmt auf deine Organisation.",
-    successStories: "Lerne aus echten Projekten: Unsere Noreja Success Stories zeigen, wie Unternehmen mit datenbasierter, KI-gestützter Prozessanalyse schneller, transparenter und effizienter arbeiten.",
-    partners: "Unser Partner-Ecosystem bei Noreja unterstützt Beratung, Implementierung und den Weg zu datenbasierter, KI-gestützter Process Intelligence – für mehr Transparenz und operativen Erfolg.",
-    team: "Lerne das Noreja-Team kennen – erfahrene Experten für datenbasierte Prozessanalyse und KI-gestützte Process Intelligence, die gemeinsam Transparenz und Wert schaffen.",
-    events: "Bleib informiert über Noreja-Veranstaltungen zu KI-gestützter Prozessanalyse und datenbasierter Prozessoptimierung – praxisnahe Formate für Wissen, Austausch und echte Einblicke.",
-    careers: "Werde Teil des Noreja-Teams – entdecke offene Stellen im Bereich KI-gestützter Process Intelligence und gestalte die Zukunft der datenbasierten Prozessanalyse mit.",
-    downloads: "Lade Whitepaper, Produkt-Briefs und praxisrelevante Ressourcen zu datenbasierter, KI-gestützter Process Intelligence von Noreja herunter – für fundiertes Wissen und bessere Entscheidungen.",
+    functionalities: "Erhalte mit der Noreja Plattform Prozess-Transparenz in Echtzeit – datenbasiert, KI-gestützt und für fundierte Entscheidungen zu deinen Geschäftsprozessen.",
+    pricing: "Preise & Pakete von Noreja: flexible Modelle für KI-gestützte Prozessanalyse und transparente Entscheidungen, abgestimmt auf deine Organisation.",
+    successStories: "Noreja Success Stories aus echten Projekten: wie Unternehmen mit KI-gestützter Prozessanalyse schneller, transparenter und effizienter arbeiten.",
+    partners: "Noreja-Partner unterstützen bei Beratung, Implementierung und dem Weg zu KI-gestützter Process Intelligence – für mehr Transparenz und operativen Erfolg.",
+    team: "Lerne das Noreja-Team kennen: erfahrene Experten für datenbasierte Prozessanalyse und KI-gestützte Process Intelligence, die Transparenz schaffen.",
+    events: "Noreja-Veranstaltungen zu KI-gestützter Prozessanalyse und datenbasierter Prozessoptimierung – praxisnahe Formate für Wissen, Austausch und Einblicke.",
+    careers: "Karriere bei Noreja: Entdecke offene Stellen in KI-gestützter Process Intelligence und gestalte die Zukunft der datenbasierten Prozessanalyse mit.",
+    downloads: "Noreja Downloads: Whitepaper, Produkt-Briefs und praxisnahe Ressourcen zu datenbasierter, KI-gestützter Process Intelligence für bessere Entscheidungen.",
     contact: "Nimm Kontakt mit Noreja auf – wir unterstützen dich bei Fragen zu datenbasierter, KI-gestützter Process Intelligence, Lösungen und Implementierung."
   }
 };

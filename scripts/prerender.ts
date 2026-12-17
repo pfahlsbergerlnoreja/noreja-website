@@ -25,6 +25,7 @@ import { resolve, dirname, join } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { JSDOM } from 'jsdom';
 import { matchPath } from 'react-router';
+import { contentDates, type ContentDates } from '../src/lib/contentDates';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(__dirname, '..');
@@ -255,7 +256,32 @@ function extractContent(html: string): string {
 /** Absolute URL for a site-relative path. */
 const abs = (path: string) => `${SITE_URL}${path}`;
 
+/**
+ * Article-like pages (glossary entries, battle cards and their hubs) and the
+ * key of their dates in src/lib/contentDates.ts. These pages carry no Article
+ * schema of their own; the ones that do (case studies, process pages, top-10
+ * lists) are left out so they do not get a second Article node.
+ */
+const ARTICLE_ROUTES: Array<[RegExp, (match: RegExpMatchArray) => string]> = [
+  [/^\/(?:de\/definitionen|en\/definitions)\/([^/]+)$/, (m) => `definition:${m[1]}`],
+  [/^\/(?:de\/definitionen|en\/definitions)$/, () => 'page:definitions'],
+  [/^\/(?:de|en)\/battle-cards\/(?!top-10(?:\/|$))([^/]+)$/, (m) => `battleCard:${m[1]}`],
+  [/^\/(?:de|en)\/battle-cards$/, () => 'page:battleCards'],
+  [/^\/(?:de|en)\/success-stories$/, () => 'page:successStories'],
+  [/^\/(?:de\/vier-experten-fuenf-meinungen|en\/four-experts-five-opinions)$/, () => 'page:expertTalk'],
+];
+
+function getArticleDates(route: string): ContentDates | undefined {
+  for (const [pattern, key] of ARTICLE_ROUTES) {
+    const match = route.match(pattern);
+    if (match) return contentDates[key(match)];
+  }
+  return undefined;
+}
+
 function buildWebPageSchema(result: RenderResult, route: string): Record<string, unknown> {
+  const dates = getArticleDates(route);
+  const inLanguage = result.lang === 'de' ? 'de-DE' : 'en-US';
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'WebPage',
@@ -263,13 +289,32 @@ function buildWebPageSchema(result: RenderResult, route: string): Record<string,
       url: result.canonical,
       name: result.title,
       description: result.description,
-      inLanguage: result.lang === 'de' ? 'de-DE' : 'en-US',
+      inLanguage,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
       publisher: { '@id': `${SITE_URL}/#organization` },
       primaryImageOfPage: `${SITE_URL}/og-image.png`,
+      ...(dates ? { datePublished: dates.published, dateModified: dates.modified } : {}),
     },
   ];
+
+  // Machine-readable authorship and dates for article-like pages, which search
+  // engines and AI tools use to judge how fresh and attributable a source is.
+  if (dates) {
+    graph.push({
+      '@type': 'Article',
+      '@id': `${result.canonical}#article`,
+      headline: result.title.replace(/\s*\|\s*Noreja$/, ''),
+      description: result.description,
+      inLanguage,
+      mainEntityOfPage: { '@id': `${result.canonical}#webpage` },
+      datePublished: dates.published,
+      dateModified: dates.modified,
+      author: { '@id': `${SITE_URL}/#organization` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      image: `${SITE_URL}/og-image.png`,
+    });
+  }
 
   // Breadcrumbs for anything below the language home page.
   const segments = route.split('/').filter(Boolean);

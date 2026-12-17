@@ -137,7 +137,7 @@ export const sourceToContract: ProcessProfile = {
     en: {
       metaTitle: 'Source-to-Contract (S2C): Process, Phases & KPIs | Noreja',
       metaDescription:
-        'Source-to-contract (S2C) from demand to a usable contract: phases, business objects, KPIs such as sourcing cycle time and typical problems in strategic sourcing.',
+        'Source-to-contract (S2C) from demand to a usable contract: phases, business objects, KPIs such as sourcing cycle time and typical sourcing problems.',
       keywords: [
         'Source-to-Contract',
         'S2C process',

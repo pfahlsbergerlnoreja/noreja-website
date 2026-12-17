@@ -155,7 +155,6 @@ const AgentLibrary = () => {
     "@type": "ItemList",
     "@id": `${pageUrl}#agents`,
     name: `${text.title} – ${text.titleSub}`,
-    inLanguage: language,
     numberOfItems: agents.length,
     itemListElement: agentCategoryOrder
       .flatMap(getAgentsByCategory)

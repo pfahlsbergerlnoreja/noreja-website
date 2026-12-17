@@ -121,8 +121,9 @@ const ExpertTalk = () => {
     url: pageUrl,
     inLanguage: "de",
     publisher: organization,
-    contributor: [organization, { "@type": "Organization", name: "Miragon GmbH", url: MIRAGON_URL }],
-    actor: actors,
+    // CreativeWorkSeries has no `actor` property (only its episodes do), so the
+    // experts are listed as contributors here and as actors on each video.
+    contributor: [organization, { "@type": "Organization", name: "Miragon GmbH", url: MIRAGON_URL }, ...actors],
     hasPart: expertTalkEpisodes.map((episode) => {
       const content = episode.content[language];
       return {
@@ -140,7 +141,9 @@ const ExpertTalk = () => {
         contentUrl: `https://www.youtube.com/watch?v=${episode.youtubeId}`,
         url: `${pageUrl}#${episode.anchor}`,
         inLanguage: "de",
-        episodeNumber: episode.number,
+        // `episodeNumber` belongs to Episode, not VideoObject; `position` is
+        // the CreativeWork way to give a part's place in its series.
+        position: episode.number,
         keywords: content.topics.join(", "),
         publisher: organization,
         actor: actors,

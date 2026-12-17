@@ -16,55 +16,95 @@ export interface BlogPost {
 export const blogPosts: Record<'de' | 'en', BlogPost[]> = {
   "de": [
     {
+      "title": "Business Case: Wie du den Produktionsfluss sichtbar machst",
+      "link": "https://blog.noreja.com/de-de/produktionsfluss-sichtbar-machen",
+      "pubDate": "Tue, 15 Dec 2026 08:00:00 GMT",
+      "description": "Warum der Produktionsfluss jetzt zählt Willkommen zur neuen Ausgabe von Business Case, dem Format, in dem wir einen Prozess, ein fiktives, aber realistisches Unternehmen und eine Rechnung nehmen und a...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-12-15-business-case-production-flow.png?width=640&name=2026-12-15-business-case-production-flow.png"
+    },
+    {
+      "title": "Two for One: Wenn Delegation am Prozess scheitert",
+      "link": "https://blog.noreja.com/de-de/wenn-delegation-am-prozess-scheitert",
+      "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT",
+      "description": "Die Leiterin Operations eines mittelständischen Logistikers hält ihre Tür offen. Darauf ist sie stolz. Es ist aber auch der Grund, warum jede Sonderlieferung, jede Frage zum Kreditlimit und jede Kunde...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-12-08-two-for-one-delegation.png?width=640&name=2026-12-08-two-for-one-delegation.png"
+    },
+    {
+      "title": "Process Pulse: November 2026",
+      "link": "https://blog.noreja.com/de-de/process-pulse-november-2026",
+      "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
+      "description": "Willkommen bei Process Pulse, unserem monatlichen Round-up zu dem, was sich in Process Management und Process Mining bewegt hat. Einmal im Monat wählen wir die Ankündigungen, Studien und Forschungserg...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-12-01-news-roundup-process-pulse-november.png?width=640&name=2026-12-01-news-roundup-process-pulse-november.png"
+    },
+    {
+      "title": "Quick Tips: Prozessprobleme erkennen, bevor sie eskalieren",
+      "link": "https://blog.noreja.com/de-de/prozessprobleme-erkennen-bevor-sie-eskalieren",
+      "pubDate": "Tue, 24 Nov 2026 08:00:00 GMT",
+      "description": "Das Prozessproblem, das in der Geschäftsführungsrunde landet, ist meistens drei Wochen alt. Wenn es eine Folie hat, hat es auch einen Kundennamen, einen verpassten Liefertermin und jemanden, der sich ...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-11-24-quick-tips-spotting-problems-early.png?width=640&name=2026-11-24-quick-tips-spotting-problems-early.png"
+    },
+    {
+      "title": "Myth Buster: Automatisierung repariert kaputte Prozesse",
+      "link": "https://blog.noreja.com/de-de/automatisierung-repariert-kaputte-prozesse",
+      "pubDate": "Tue, 17 Nov 2026 08:00:00 GMT",
+      "description": "Der Satz fällt meist nach etwa vierzig Minuten in einem Budgetgespräch. Jemand hat gerade die Zahlen zur Rechnungsverarbeitung, zum Kunden-Onboarding oder zur Schadenbearbeitung vorgestellt: zu langsa...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-11-17-myth-buster-automation-fixes-broken-processes.png?width=640&name=2026-11-17-myth-buster-automation-fixes-broken-processes.png"
+    },
+    {
       "title": "Business Case: Wie du KYC-Prüfungen beschleunigst",
       "link": "https://blog.noreja.com/de-de/kyc-pruefungen-beschleunigen",
       "pubDate": "Tue, 10 Nov 2026 08:00:00 GMT",
       "description": "Warum KYC-Prüfungen jetzt zählen Willkommen zur neuen Ausgabe von Business Case, dem Format, in dem wir ein fiktives, aber realistisches Unternehmen nehmen, beziffern, was sein Prozessproblem pro Jahr...",
       "author": "Lukas Pfahlsberger",
       "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-11-10-business-case-kyc-compliance-reviews.png?width=640&name=2026-11-10-business-case-kyc-compliance-reviews.png"
-    },
-    {
-      "title": "Process Pulse: Oktober 2026",
-      "link": "https://blog.noreja.com/de-de/process-pulse-oktober-2026",
-      "pubDate": "Tue, 03 Nov 2026 08:00:00 GMT",
-      "description": "Willkommen bei Process Pulse, unserem monatlichen Round-up zu dem, was sich in Process Management und Process Mining bewegt hat. Einmal im Monat wählen wir die Ankündigungen, Studien und Forschungserg...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-11-03-news-roundup-process-pulse-october-1.png?width=640&name=2026-11-03-news-roundup-process-pulse-october-1.png"
-    },
-    {
-      "title": "Two for One: Wenn Workarounds zum echten Prozess werden",
-      "link": "https://blog.noreja.com/de-de/wenn-workarounds-zum-prozess-werden",
-      "pubDate": "Tue, 27 Oct 2026 08:00:00 GMT",
-      "description": "Über die Rasenfläche fast jedes Bürogeländes läuft ein Trampelpfad, diagonal durchs Gras, dort wo der gepflasterte Weg den großen Bogen macht. Niemand hat ihn geplant, alle benutzen ihn, und der Hausm...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-10-27-two-for-one-workarounds.png?width=640&name=2026-10-27-two-for-one-workarounds.png"
-    },
-    {
-      "title": "Quick Tips: Warum Vereinfachen schwerer ist als Hinzufügen",
-      "link": "https://blog.noreja.com/de-de/warum-vereinfachen-schwerer-ist",
-      "pubDate": "Tue, 20 Oct 2026 07:00:00 GMT",
-      "description": "Bitte ein Team, einen Prozess zu verbessern, und du bekommst Vorschläge: ein neues Feld für die fehlende Information, eine zusätzliche Prüfung vor der Übergabe, ein Status-Update, damit alle wissen, w...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-10-20-quick-tips-simplifying-processes.png?width=640&name=2026-10-20-quick-tips-simplifying-processes.png"
-    },
-    {
-      "title": "Business Case: Wie du Kampagnenfreigaben beschleunigst",
-      "link": "https://blog.noreja.com/de-de/kampagnenfreigaben-beschleunigen",
-      "pubDate": "Tue, 13 Oct 2026 07:00:00 GMT",
-      "description": "Warum Kampagnenfreigaben jetzt zählen Willkommen zur neuen Ausgabe von Business Case — dem Format, in dem wir ein realistisches Unternehmen nehmen, ein Prozessproblem mit Zahlen versehen und ausrechne...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-10-13-business-case-campaign-approvals.png?width=640&name=2026-10-13-business-case-campaign-approvals.png"
-    },
-    {
-      "title": "Two for One: Wenn Freigaben mehr kosten als sie schützen",
-      "link": "https://blog.noreja.com/de-de/wenn-freigaben-mehr-kosten-als-sie-schuetzen",
-      "pubDate": "Tue, 06 Oct 2026 07:00:00 GMT",
-      "description": "Niemand hat je Ärger bekommen, weil er eine Freigabestufe hinzugefügt hat. Diese Asymmetrie — unsichtbare Kosten auf der einen, sichtbare Schuld auf der anderen Seite — ist der Grund, warum Freigabeke...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/.png-Aug-28-2026-07-39-57-5591-AM.png?width=640&name=.png-Aug-28-2026-07-39-57-5591-AM.png"
     }
   ],
   "en": [
+    {
+      "title": "Business Case: How to Make Production Flow Visible",
+      "link": "https://blog.noreja.com/en/make-production-flow-visible",
+      "pubDate": "Tue, 15 Dec 2026 08:00:00 GMT",
+      "description": "Why Production Flow Deserves the Attention Now Welcome to the new edition of Business Case, the format in which we take one process, one fictional but realistic company and one calculation, and work o...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-12-15-business-case-production-flow.png?width=640&name=2026-12-15-business-case-production-flow.png"
+    },
+    {
+      "title": "Two for One: Delegation Fails When the Process Isn't Ready",
+      "link": "https://blog.noreja.com/en/delegation-fails-when-the-process-isnt-ready",
+      "pubDate": "Tue, 08 Dec 2026 08:00:00 GMT",
+      "description": "The head of operations at a mid-sized logistics company keeps her door open. It is a point of pride. It is also the reason that every non-standard shipment, every credit limit question and every custo...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-12-08-two-for-one-delegation.png?width=640&name=2026-12-08-two-for-one-delegation.png"
+    },
+    {
+      "title": "Process Pulse: November 2026",
+      "link": "https://blog.noreja.com/en/process-pulse-november-2026",
+      "pubDate": "Tue, 01 Dec 2026 08:00:00 GMT",
+      "description": "Welcome to Process Pulse, our monthly round-up of what moved in process management and process mining. Once a month we pick the announcements, studies and research results that matter for people who r...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-12-01-news-roundup-process-pulse-november.png?width=640&name=2026-12-01-news-roundup-process-pulse-november.png"
+    },
+    {
+      "title": "Quick Tips: Spotting Process Problems Before They Escalate",
+      "link": "https://blog.noreja.com/en/spotting-process-problems-before-they-escalate",
+      "pubDate": "Tue, 24 Nov 2026 08:00:00 GMT",
+      "description": "The process problem that reaches the management meeting is usually three weeks old. By the time it has a slide, it also has a customer's name on it, a delivery date that was missed and someone who has...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-11-24-quick-tips-spotting-problems-early.png?width=640&name=2026-11-24-quick-tips-spotting-problems-early.png"
+    },
+    {
+      "title": "Myth Buster: Automation Fixes Broken Processes",
+      "link": "https://blog.noreja.com/en/automation-fixes-broken-processes",
+      "pubDate": "Tue, 17 Nov 2026 08:00:00 GMT",
+      "description": "The sentence usually arrives about forty minutes into a budget meeting. Someone has just walked through the numbers on invoice processing, or customer onboarding, or claims handling: too slow, too man...",
+      "author": "Lukas Pfahlsberger",
+      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-11-17-myth-buster-automation-fixes-broken-processes.png?width=640&name=2026-11-17-myth-buster-automation-fixes-broken-processes.png"
+    },
     {
       "title": "Business Case: How to Speed Up KYC Compliance Reviews",
       "link": "https://blog.noreja.com/en/speed-up-kyc-compliance-reviews",
@@ -72,46 +112,6 @@ export const blogPosts: Record<'de' | 'en', BlogPost[]> = {
       "description": "Why KYC Compliance Reviews Deserve the Attention Now Welcome to the new edition of Business Case, the format in which we take a fictional but realistic company, put a number on what its process proble...",
       "author": "Lukas Pfahlsberger",
       "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-11-10-business-case-kyc-compliance-reviews.png?width=640&name=2026-11-10-business-case-kyc-compliance-reviews.png"
-    },
-    {
-      "title": "Two for One: Why Workarounds Become the Real Process",
-      "link": "https://blog.noreja.com/en/why-workarounds-become-the-real-process",
-      "pubDate": "Tue, 03 Nov 2026 11:28:06 GMT",
-      "description": "There is a shortcut worn into the lawn of almost every office park, running diagonally across the grass where the paved path curves the long way around. Nobody planned it, everybody uses it, and the g...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-10-27-two-for-one-workarounds.png?width=640&name=2026-10-27-two-for-one-workarounds.png"
-    },
-    {
-      "title": "Process Pulse: October 2026",
-      "link": "https://blog.noreja.com/en/process-pulse-october-2026",
-      "pubDate": "Tue, 03 Nov 2026 08:00:00 GMT",
-      "description": "Welcome to Process Pulse, our monthly round-up of what moved in process management and process mining. Once a month we pick the announcements, studies and research results that matter for people who r...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-11-03-news-roundup-process-pulse-october-1.png?width=640&name=2026-11-03-news-roundup-process-pulse-october-1.png"
-    },
-    {
-      "title": "Quick Tips: Why Simplifying Is Harder Than Adding",
-      "link": "https://blog.noreja.com/en/why-simplifying-is-harder-than-adding",
-      "pubDate": "Tue, 20 Oct 2026 07:00:00 GMT",
-      "description": "Ask a team to improve a process and you will get suggestions: a new field to capture the missing information, an extra check before handover, a status update so everyone knows where things stand, a sh...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-10-20-quick-tips-simplifying-processes.png?width=640&name=2026-10-20-quick-tips-simplifying-processes.png"
-    },
-    {
-      "title": "Business Case: How to Cut Campaign Approval Time",
-      "link": "https://blog.noreja.com/en/cut-campaign-approval-time",
-      "pubDate": "Tue, 13 Oct 2026 07:00:00 GMT",
-      "description": "Why Campaign Approvals Deserve the Attention Now Welcome to this edition of Business Case, the format in which we take a realistic company, put numbers on a process problem, and calculate what doing n...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/2026-10-13-business-case-campaign-approvals.png?width=640&name=2026-10-13-business-case-campaign-approvals.png"
-    },
-    {
-      "title": "Two for One: When Approvals Cost More Than They Protect",
-      "link": "https://blog.noreja.com/en/when-approvals-cost-more-than-they-protect",
-      "pubDate": "Tue, 06 Oct 2026 07:00:00 GMT",
-      "description": "Nobody ever got into trouble for adding an approval step. That asymmetry — invisible cost on one side, visible blame on the other — is why approval chains only ever grow. Every incident produces a new...",
-      "author": "Lukas Pfahlsberger",
-      "imageUrl": "https://blog.noreja.com/hs-fs/hubfs/blog/featured-images/.png-Aug-28-2026-07-39-57-5591-AM.png?width=640&name=.png-Aug-28-2026-07-39-57-5591-AM.png"
     }
   ]
 };

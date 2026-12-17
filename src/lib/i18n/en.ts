@@ -852,14 +852,14 @@ export const en: Translations = {
     message: "Our platform is temporarily unavailable while we deploy updates and improvements. We'll be back online shortly. Thank you for your patience."
   },
   metaDescriptions: {
-    functionalities: "Gain full real-time process transparency with Noreja – data-driven, AI-powered, and designed to support well-founded decisions for optimizing your business processes.",
-    pricing: "Discover Noreja’s pricing models – flexible packages for data-driven, AI-powered process analysis and transparent decision-making, tailored to your organization.",
-    successStories: "Learn from real projects: Noreja success stories show how companies achieve faster, more transparent, and more efficient operations through data-driven, AI-powered process analysis.",
-    partners: "Noreja’s partner ecosystem supports consulting, implementation, and the journey toward data-driven, AI-powered Process Intelligence – enabling transparency and operational impact.",
-    team: "Meet the Noreja team – experienced experts in data-driven process analysis and AI-powered Process Intelligence, working together to create transparency and value.",
-    events: "Stay informed about Noreja events focused on AI-powered process analysis and data-driven process optimization – practical formats for insights, exchange, and real-world learnings.",
+    functionalities: "Gain real-time process transparency with the Noreja platform – data-driven, AI-powered and built for well-founded decisions on your business processes.",
+    pricing: "Noreja pricing and plans: flexible packages for data-driven, AI-powered process analysis and transparent decision-making, tailored to your organization.",
+    successStories: "Noreja success stories from real projects: how companies work faster, more transparently and more efficiently with AI-powered process analysis.",
+    partners: "Noreja’s partner ecosystem supports consulting, implementation and the path to AI-powered Process Intelligence – for transparency and operational impact.",
+    team: "Meet the Noreja team: experienced experts in data-driven process analysis and AI-powered Process Intelligence, working together to create transparency.",
+    events: "Noreja events on AI-powered process analysis and data-driven process optimization – practical formats for insights, exchange and real-world learnings.",
     careers: "Join the Noreja team – explore open positions in AI-powered process intelligence and help shape the future of data-driven process analysis.",
-    downloads: "Download whitepapers, product briefs, and practical resources on data-driven, AI-powered Process Intelligence from Noreja – for deeper understanding and better decisions.",
+    downloads: "Noreja downloads: whitepapers, product briefs and practical resources on data-driven, AI-powered Process Intelligence – for better-informed decisions.",
     contact: "Get in touch with Noreja – we support you with questions around data-driven, AI-powered Process Intelligence, solutions, and implementation."
   }
 };

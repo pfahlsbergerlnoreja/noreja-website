@@ -90,7 +90,7 @@ export function Footer() {
   const processRoute = (processSlug: string) => getRoutePath('endToEndProcess', language, { processSlug });
 
   const documentationHref = language === 'de'
-    ? 'https://docs.noreja.com/de/article/der-ursprung-des-causal-process-mining'
+    ? 'https://docs.noreja.com/de/article/der-ursprung-von-causal-process-mining'
     : 'https://docs.noreja.com/en/article/the-origin-of-causal-process-mining';
   const blogHref = language === 'de' ? 'https://blog.noreja.com/de-de' : 'https://blog.noreja.com/en';
 

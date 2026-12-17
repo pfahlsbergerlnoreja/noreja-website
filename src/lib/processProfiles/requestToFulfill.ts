@@ -11,7 +11,7 @@ export const requestToFulfill: ProcessProfile = {
     de: {
       metaTitle: 'Request-to-Fulfill (R2F): Prozess, Phasen & KPIs | Noreja',
       metaDescription:
-        'Request-to-Fulfill (R2F) im IT-Service-Management vom Serviceantrag bis zur Bereitstellung: Phasen, Objekte, KPIs wie SLA-Erfüllung und typische Probleme bei Freigaben.',
+        'Request-to-Fulfill (R2F) vom IT-Serviceantrag bis zur Bereitstellung: Phasen, Objekte, KPIs wie SLA-Erfüllung und typische Probleme bei Freigaben.',
       keywords: [
         'Request-to-Fulfill',
         'R2F Prozess',
@@ -127,7 +127,7 @@ export const requestToFulfill: ProcessProfile = {
     en: {
       metaTitle: 'Request-to-Fulfill (R2F): Process, Phases & KPIs | Noreja',
       metaDescription:
-        'Request-to-fulfill (R2F) in IT service management from service request to delivery: phases, business objects, KPIs such as SLA compliance and typical approval problems.',
+        'Request-to-fulfill (R2F) from IT service request to delivery: phases, business objects, KPIs such as SLA compliance and typical approval problems.',
       keywords: [
         'Request-to-Fulfill',
         'R2F process',

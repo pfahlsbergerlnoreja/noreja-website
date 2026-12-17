@@ -7,8 +7,8 @@ export const mannheim: CompetenceCityContent = {
     en: 'Process Mining Consulting Mannheim',
   },
   metaDescription: {
-    de: 'Process Mining Beratung in Mannheim und Rhein-Neckar: Ursachen von Prozessproblemen direkt aus SAP finden, Prozesse optimieren, Proof of Value in 3–4 Wochen.',
-    en: 'Process mining consulting in Mannheim and Rhine-Neckar: find the causes of process problems straight from SAP, optimize processes, proof of value in 3–4 weeks.',
+    de: 'Process Mining Beratung in Mannheim und Rhein-Neckar: Ursachen von Prozessproblemen direkt aus SAP finden, Proof of Value in 3–4 Wochen.',
+    en: 'Process mining consulting in Mannheim and Rhine-Neckar: find the causes of process problems straight from SAP, proof of value in 3–4 weeks.',
   },
   h1: {
     de: 'Process Mining Beratung in Mannheim und der Metropolregion Rhein-Neckar',

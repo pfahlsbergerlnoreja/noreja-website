@@ -9,8 +9,8 @@ import type { TopTenContent } from '../topTenLists';
 export const processIntelligenceAgents: TopTenContent = {
   id: 'process-intelligence-agents',
   metaTitle: {
-    de: 'Top 10 Process Intelligence Agents 2027: KI-Agenten für die Prozessanalyse',
-    en: 'Top 10 Process Intelligence Agents 2027: AI Agents for Process Analysis',
+    de: 'Top 10 Process Intelligence Agents 2027 im Vergleich',
+    en: 'Top 10 Process Intelligence Agents 2027 Compared',
   },
   metaDescription: {
     de: 'Die zehn wichtigsten KI-Agenten für Process Mining und Prozessanalyse 2027 – von Ursachenanalyse über Compliance bis Working Capital.',

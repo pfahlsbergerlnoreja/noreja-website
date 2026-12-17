@@ -8,7 +8,7 @@ export const badenWuerttemberg: CompetenceStateContent = {
   },
   metaDescription: {
     de: 'Process Mining Beratung für den Mittelstand in Baden-Württemberg – vor Ort in Freiburg, Stuttgart, Karlsruhe und Mannheim. Proof of Value in 3–4 Wochen.',
-    en: 'Process mining consulting for mid-sized companies in Baden-Württemberg – on site in Freiburg, Stuttgart, Karlsruhe and Mannheim. Proof of value in 3–4 weeks.',
+    en: 'Process mining consulting for mid-sized firms in Baden-Württemberg – on site in Freiburg, Stuttgart, Karlsruhe and Mannheim. Proof of value in 3–4 weeks.',
   },
   h1: {
     de: 'Process Mining & Prozessoptimierung in Baden-Württemberg',

@@ -51,8 +51,8 @@ const pageTitles: Record<string, Record<Language, string>> = {
     de: 'Partner | Noreja',
   },
   team: {
-    en: 'Team | Noreja',
-    de: 'Team | Noreja',
+    en: 'Team – Meet the Process Intelligence Experts | Noreja',
+    de: 'Team – Unsere Experten für Process Intelligence | Noreja',
   },
   events: {
     en: 'Events | Noreja',
@@ -119,8 +119,8 @@ const pageTitles: Record<string, Record<Language, string>> = {
     de: 'End-to-End-Prozesse – Order-to-Cash, Purchase-to-Pay & mehr | Noreja',
   },
   agentLibrary: {
-    en: 'Minerva Agent Library – AI Agents for Business Process Analysis | Noreja',
-    de: 'Minerva Agent Library – KI-Agenten für die Geschäftsprozessanalyse | Noreja',
+    en: 'Minerva Agent Library – AI Agents for Process Analysis | Noreja',
+    de: 'Minerva Agent Library – KI-Agenten für Prozessanalyse | Noreja',
   },
   expertTalk: {
     en: 'Four Experts, Five Opinions – Talk Series with Miragon | Noreja',
@@ -143,20 +143,20 @@ const extraDescriptions: Record<string, Record<Language, string>> = {
     de: 'Generative Process Intelligence: Noreja bindet Quellsysteme direkt an, modelliert Prozesse kausal im Event Knowledge Graph und analysiert sie mit KI.',
   },
   aiAgents: {
-    en: 'Minerva Frontier Agents are context-aware AI agents that continuously monitor processes, maintain process models, and flag deviations, data-source changes, and compliance risks.',
-    de: 'Minerva Frontier Agents sind kontextbewusste KI-Agenten, die Prozesse laufend überwachen, Prozessmodelle pflegen und Abweichungen, Datenquellenänderungen und Compliance-Risiken melden.',
+    en: 'Minerva Frontier Agents are context-aware AI agents that continuously monitor processes, maintain process models and flag deviations and compliance risks.',
+    de: 'Minerva Frontier Agents: kontextbewusste KI-Agenten, die Prozesse laufend überwachen, Modelle pflegen und Abweichungen und Compliance-Risiken melden.',
   },
   imprint: {
     en: 'Legal notice for Noreja Intelligence GmbH: company details, management, commercial register entry, VAT ID and contact information.',
     de: 'Impressum der Noreja Intelligence GmbH: Firmenangaben, Geschäftsführung, Registereintrag, Umsatzsteuer-ID und Kontaktdaten.',
   },
   privacy: {
-    en: 'How Noreja Intelligence GmbH processes personal data on noreja.com: purposes, legal bases, third-party services, storage periods and your rights under the GDPR.',
-    de: 'Wie die Noreja Intelligence GmbH personenbezogene Daten auf noreja.com verarbeitet: Zwecke, Rechtsgrundlagen, Drittdienste, Speicherdauer und Ihre Rechte nach DSGVO.',
+    en: 'Privacy policy of Noreja Intelligence GmbH: purposes, legal bases, third-party services, storage periods and your GDPR rights on noreja.com.',
+    de: 'Datenschutzerklärung der Noreja Intelligence GmbH: Zwecke, Rechtsgrundlagen, Drittdienste, Speicherdauer und Ihre Rechte nach DSGVO auf noreja.com.',
   },
   terms: {
-    en: 'Terms of service for the use of noreja.com and the Noreja Process Intelligence platform.',
-    de: 'Nutzungsbedingungen für die Website noreja.com und die Noreja Process Intelligence Plattform.',
+    en: 'Terms of service of Noreja Intelligence GmbH for noreja.com and the Process Intelligence platform: services, permitted use, copyright and liability.',
+    de: 'Nutzungsbedingungen der Noreja Intelligence GmbH für noreja.com und die Process Intelligence Plattform: Leistungen, Nutzung, Urheberrecht und Haftung.',
   },
   downloadThankYou: {
     en: 'Your download is starting. Thank you for your interest in Noreja Generative Process Intelligence.',
@@ -167,24 +167,24 @@ const extraDescriptions: Record<string, Record<Language, string>> = {
     de: 'noreja.com ist wegen Wartungsarbeiten kurzzeitig nicht verfügbar.',
   },
   expertTalk: {
-    en: 'Five short videos, four experts from Noreja and Miragon: organisational hurdles of process intelligence, process mining without impact, process discovery beyond the event log, IT governance for AI and the future of AI in products.',
-    de: 'Fünf Videos, vier Experten von Noreja und Miragon: organisatorische Hürden von Process Intelligence, Process Mining ohne Impact, Prozessaufnahme jenseits des Event-Logs, IT-Governance bei KI und die Zukunft von KI in Produkten.',
+    en: 'Five videos, four experts from Noreja and Miragon: process intelligence hurdles, process mining without impact, IT governance for AI and AI in products.',
+    de: 'Fünf Videos, vier Experten von Noreja und Miragon: Hürden von Process Intelligence, Process Mining ohne Impact, IT-Governance bei KI und KI in Produkten.',
   },
   minerva: {
-    en: 'Ask questions about your processes in plain language. Minerva reads the causal process graph, draws on your company knowledge and delivers answers, causes and finished files – with local or cloud models.',
-    de: 'Stell Fragen zu deinen Prozessen in Klartext. Minerva liest den kausalen Prozessgraphen, bezieht euer Unternehmenswissen ein und liefert Antworten, Ursachen und fertige Dateien – mit lokalen oder Cloud-Modellen.',
+    en: 'Minerva answers your process questions in plain language, based on the causal process graph and your company knowledge – with causes and finished files.',
+    de: 'Minerva beantwortet deine Prozessfragen in Klartext – auf Basis des kausalen Prozessgraphen und eures Unternehmenswissens, mit Ursachen und Dateien.',
   },
   processes: {
-    en: 'End-to-end processes analyzed with causal process mining – seven demo cases from order-to-cash, the surgical patient pathway and motor claims-to-payment to premium-to-tax, plus profiles of record-to-report, hire-to-retire and eight more processes.',
-    de: 'End-to-End-Prozesse analysiert mit Causal Process Mining – sieben Demo-Cases von Order-to-Cash über den OP-Patientenpfad und Claims-to-Payment bis Premium-to-Tax, dazu Profile für Record-to-Report, Hire-to-Retire und acht weitere Prozesse.',
+    en: 'End-to-end processes analyzed with causal process mining: seven demo cases from order-to-cash to premium-to-tax, plus profiles of ten more processes.',
+    de: 'End-to-End-Prozesse mit Causal Process Mining analysiert: sieben Demo-Cases von Order-to-Cash bis Premium-to-Tax, dazu Profile für zehn weitere Prozesse.',
   },
   agentLibrary: {
-    en: 'Specialized AI agents for process analysis in Noreja Minerva: structural deviations, cycle times, waiting times, working capital, work in progress, compliance, rework, root causes and more.',
-    de: 'Spezialisierte KI-Agenten für die Prozessanalyse in Noreja Minerva: Strukturfehler, Laufzeiten, Wartezeiten, Working Capital, Work in Progress, Compliance, Nacharbeit, Ursachen und mehr.',
+    en: 'Minerva Agent Library: specialized AI agents for process analysis – deviations, cycle times, waiting times, working capital, compliance and more.',
+    de: 'Minerva Agent Library: spezialisierte KI-Agenten für die Prozessanalyse – Strukturfehler, Laufzeiten, Wartezeiten, Working Capital, Compliance und mehr.',
   },
   smartDataForge: {
-    en: 'Smart Data Forge builds synthetic process data with a known root cause: tables, causal chains, deviations and business impact, exported as DDL and INSERT scripts for PostgreSQL, SQL Server, MySQL and Oracle. Runs straight in your browser, nothing to install.',
-    de: 'Smart Data Forge erzeugt synthetische Prozessdaten mit bekannter Ursache: Tabellen, Kausalketten, Abweichungen und Business Impact – als DDL- und INSERT-Skripte für PostgreSQL, SQL Server, MySQL und Oracle. Läuft direkt im Browser, ohne Installation.',
+    en: 'Smart Data Forge builds synthetic process data with a known root cause – exported as DDL and INSERT scripts for PostgreSQL, SQL Server, MySQL and Oracle.',
+    de: 'Smart Data Forge erzeugt synthetische Prozessdaten mit bekannter Ursache – als DDL- und INSERT-Skripte für PostgreSQL, SQL Server, MySQL und Oracle.',
   },
 };
 
@@ -233,14 +233,17 @@ export function getPageMeta(pathname: string, language: Language): PageMeta {
       : undefined;
     if (useCase) {
       title = `${useCase.title[language]} – Use Case | ${SITE_NAME}`;
-      description = useCase.description?.[language] || '';
+      // `description` is the on-page intro and too long for a search snippet.
+      description = useCase.metaDescription?.[language] || useCase.description?.[language] || '';
     }
   } else if (routeKey === 'definitionDetail') {
     const match = path.match(/^\/(?:de|en)\/(?:definitionen|definitions)\/(.+)$/);
     const definition = match ? getDefinitionById(match[1].toLowerCase()) : undefined;
     if (definition) {
-      title = `${definition.question[language]} | ${SITE_NAME}`;
-      description = definition.definition[language];
+      title = `${definition.metaTitle?.[language] || definition.question[language]} | ${SITE_NAME}`;
+      // The definition itself often runs past what a search snippet shows, so
+      // a definition can carry its own shorter meta description.
+      description = definition.metaDescription?.[language] || definition.definition[language];
     }
   } else if (routeKey === 'definitions') {
     description =
@@ -250,18 +253,18 @@ export function getPageMeta(pathname: string, language: Language): PageMeta {
   } else if (routeKey === 'costOfInaction') {
     description =
       language === 'de'
-        ? 'Berechne in 5 Minuten, was Prozessprobleme pro Jahr kosten – aufgeteilt auf Zeit, Kosten, Qualität und Komplexität. Plus interaktives Devil’s Quadrangle zum Zielkonflikt jeder Prozessinitiative.'
-        : 'Calculate in 5 minutes what your process problems cost per year – split across time, cost, quality and complexity. Plus an interactive Devil’s Quadrangle on the trade-off behind every process initiative.';
+        ? 'Cost-of-Inaction-Rechner: Berechne in 5 Minuten, was Prozessprobleme jährlich kosten – nach Zeit, Kosten, Qualität, Komplexität, plus Devil’s Quadrangle.'
+        : 'Cost of inaction calculator: work out in 5 minutes what process problems cost per year – by time, cost, quality and complexity, plus a Devil’s Quadrangle.';
   } else if (routeKey === 'faq') {
     description =
       language === 'de'
-        ? 'Antworten auf häufige Fragen zu Noreja: Technologie und Methodik, Einführung und Proof-of-Value, Lizenzen und Preise, Datenhosting und Sicherheit sowie Auszeichnungen.'
-        : 'Answers to common questions about Noreja: technology and methodology, implementation and proof-of-value, licensing and pricing, data hosting and security, and analyst recognition.';
+        ? 'FAQ zu Noreja: Antworten zu Technologie und Methodik, Einführung und Proof-of-Value, Lizenzen und Preisen, Datenhosting, Sicherheit und Auszeichnungen.'
+        : 'Noreja FAQ: answers on technology, methodology, implementation, proof-of-value, licensing and pricing, data hosting, security and analyst recognition.';
   } else if (routeKey === 'battleCards') {
     description =
       language === 'de'
-        ? 'Sachlicher Vergleich führender Process-Mining- und Process-Intelligence-Plattformen – und wie sich Norejas kausaler Ansatz vom frequenzbasierten Paradigma abgrenzt.'
-        : 'A factual comparison of leading process mining and process intelligence platforms – and how Noreja’s causal approach differs from the frequency-based paradigm.';
+        ? 'Führende Process-Mining- und Process-Intelligence-Plattformen im Vergleich – und wie sich Norejas kausaler Ansatz vom frequenzbasierten Paradigma abgrenzt.'
+        : 'Leading process mining and process intelligence platforms compared – and how Noreja’s causal approach differs from the frequency-based paradigm.';
   } else if (routeKey === 'battleCardDetail') {
     const match = path.match(/^\/(?:de|en)\/battle-cards\/(.+)$/);
     const card = match ? getBattleCardById(match[1].toLowerCase()) : undefined;
@@ -270,8 +273,8 @@ export function getPageMeta(pathname: string, language: Language): PageMeta {
       title = `${getBattleCardVsTitle(card.id, language)} | ${SITE_NAME}`;
       description =
         language === 'de'
-          ? `Noreja vs. ${vsName}: sachlicher Vergleich von Analyse-Paradigma, Datenmodell und Ökosystem-Bindung – kausale Process Intelligence gegenüber frequenzbasiertem Process Mining.`
-          : `Noreja vs. ${vsName}: a factual comparison of analysis paradigm, data model, and ecosystem lock-in – causal process intelligence versus frequency-based process mining.`;
+          ? `Noreja vs. ${vsName} im Vergleich: Analyse-Paradigma, Datenmodell, Ökosystem-Bindung – kausale Process Intelligence vs. frequenzbasiertes Process Mining.`
+          : `Noreja vs. ${vsName}: comparing analysis paradigm, data model and ecosystem lock-in – causal process intelligence vs. frequency-based process mining.`;
     }
   } else if (routeKey === 'topTenList') {
     const match = path.match(/^\/(?:de|en)\/battle-cards\/top-10\/(.+)$/);
@@ -320,8 +323,8 @@ export function getPageMeta(pathname: string, language: Language): PageMeta {
       title = `${job.title} – ${label} | ${SITE_NAME}`;
       description =
         language === 'de'
-          ? `${job.title} bei Noreja Intelligence: Aufgaben, Profil und Rahmenbedingungen der Stelle im Bereich Generative Process Intelligence.`
-          : `${job.title} at Noreja Intelligence: responsibilities, profile and terms for this role in generative process intelligence.`;
+          ? `${job.title} bei Noreja: Aufgaben, Profil und Rahmenbedingungen der Stelle in Generative Process Intelligence.`
+          : `${job.title} at Noreja: responsibilities, profile and terms for this role in generative process intelligence.`;
     }
   }
 

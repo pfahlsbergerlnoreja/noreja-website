@@ -11,7 +11,7 @@ export const projectToProfit: ProcessProfile = {
     de: {
       metaTitle: 'Project-to-Profit (PtP): Prozess, Phasen & KPIs | Noreja',
       metaDescription:
-        'Project-to-Profit (PtP) im Projektgeschäft vom Auftrag bis zur Nachkalkulation: Phasen, PSP-Elemente, KPIs wie Projektmarge und typische Probleme in der Abrechnung.',
+        'Project-to-Profit (PtP) vom Auftrag bis zur Nachkalkulation: Phasen, PSP-Elemente, KPIs wie Projektmarge und typische Probleme in der Abrechnung.',
       keywords: [
         'Project-to-Profit',
         'PtP Prozess',
@@ -133,7 +133,7 @@ export const projectToProfit: ProcessProfile = {
     en: {
       metaTitle: 'Project-to-Profit (PtP): Process, Phases & KPIs | Noreja',
       metaDescription:
-        'Project-to-profit (PtP) in project business from order to final costing: phases, WBS elements, KPIs such as project margin and typical problems with budgets and billing.',
+        'Project-to-profit (PtP) from order to final costing: phases, WBS elements, KPIs such as project margin and typical problems with budgets and billing.',
       keywords: [
         'Project-to-Profit',
         'PtP process',

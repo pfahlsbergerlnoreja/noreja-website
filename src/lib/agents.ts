@@ -127,9 +127,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Strukturfehleranalyse-Agent',
         tagline: 'Übersprungene Schritte, falsche Reihenfolgen und unerwartete Pfade im Prozess automatisch finden',
-        metaTitle: 'Strukturfehleranalyse-Agent – Prozessabweichungen mit KI finden | Noreja',
+        metaTitle: 'Strukturfehleranalyse-Agent – Prozessabweichungen finden | Noreja',
         metaDescription:
-          'Der Strukturfehleranalyse-Agent in Minerva findet übersprungene Schritte, vertauschte Reihenfolgen, Schleifen und unerwartete Pfade in Geschäftsprozessen – mit Fallzahl, Mehrdauer und Ursprung.',
+          'Der Strukturfehleranalyse-Agent in Minerva findet übersprungene Schritte, vertauschte Reihenfolgen und unerwartete Pfade – mit Fallzahl und Mehrdauer.',
         teaser:
           'Findet übersprungene Schritte, vertauschte Reihenfolgen und Pfade, die es laut Soll-Prozess nicht geben dürfte – und zeigt, was sie kosten.',
         summary:
@@ -191,9 +191,9 @@ export const agents: Agent[] = [
       en: {
         name: 'Structural Deviation Analysis Agent',
         tagline: 'Automatically find skipped steps, wrong sequences and unexpected paths in your business processes',
-        metaTitle: 'Structural Deviation Analysis Agent – Find Process Deviations with AI | Noreja',
+        metaTitle: 'Structural Deviation Analysis Agent – Find Deviations | Noreja',
         metaDescription:
-          'The Structural Deviation Analysis Agent in Minerva finds skipped steps, swapped sequences, loops and unexpected paths in business processes – with case counts, added duration and where they originate.',
+          'The Structural Deviation Analysis Agent in Minerva finds skipped steps, swapped sequences and unexpected paths – with case counts and added duration.',
         teaser:
           'Finds skipped steps, swapped sequences and paths that should not exist according to the target process – and shows what they cost.',
         summary:
@@ -264,9 +264,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Nacharbeitsanalyse-Agent',
         tagline: 'Schleifen, Wiederholungen und Korrekturen im Prozess finden – und beziffern, was sie kosten',
-        metaTitle: 'Nacharbeitsanalyse-Agent – Rework und Schleifen im Prozess finden | Noreja',
+        metaTitle: 'Nacharbeitsanalyse-Agent – Rework und Schleifen finden | Noreja',
         metaDescription:
-          'Der Nacharbeitsanalyse-Agent in Minerva berechnet Nacharbeitsquoten, findet Schleifen und Wiederholungen im Prozess, beziffert den Mehraufwand und zeigt die Ursachen dahinter.',
+          'Der Nacharbeitsanalyse-Agent in Minerva berechnet Nacharbeitsquoten, findet Schleifen, beziffert den Mehraufwand und zeigt die Ursachen dahinter.',
         teaser:
           'Berechnet die Nacharbeitsquote, findet Schleifen und wiederholte Schritte und verbindet sie mit ihren Ursachen.',
         summary:
@@ -328,9 +328,9 @@ export const agents: Agent[] = [
       en: {
         name: 'Rework Analysis Agent',
         tagline: 'Find loops, repetitions and corrections in your processes – and quantify what they cost',
-        metaTitle: 'Rework Analysis Agent – Find Rework and Loops in Processes | Noreja',
+        metaTitle: 'Rework Analysis Agent – Find Rework and Process Loops | Noreja',
         metaDescription:
-          'The Rework Analysis Agent in Minerva calculates rework rates, finds loops and repeated steps in your processes, quantifies the extra effort and shows the causes behind it.',
+          'The Rework Analysis Agent in Minerva calculates rework rates, finds loops in your processes, quantifies the extra effort and shows the causes behind it.',
         teaser: 'Calculates the rework rate, finds loops and repeated steps and connects them with their causes.',
         summary:
           'The Rework Analysis Agent finds the places where your processes do work twice: invoices that are changed several times, orders that go back to review, applications for which documents are requested again and again. It calculates the rework rate, quantifies extra effort and added cycle time and shows the causes behind the loops – from the process data and from the knowledge in the Context Hub.',
@@ -400,9 +400,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Compliance-Agent',
         tagline: 'Freigaben, Funktionstrennung und interne Kontrollen im Prozess prüfen – in jedem Fall statt in Stichproben',
-        metaTitle: 'Compliance-Agent – Prozess-Compliance und Kontrollen mit KI prüfen | Noreja',
+        metaTitle: 'Compliance-Agent – Prozess-Compliance mit KI prüfen | Noreja',
         metaDescription:
-          'Der Compliance-Agent in Minerva prüft alle Fälle eines Prozesses gegen eure Richtlinien: Freigabegrenzen, Vier-Augen-Prinzip, Funktionstrennung und nachträgliche Bestellungen – mit Nachweis je Befund.',
+          'Der Compliance-Agent in Minerva prüft alle Fälle gegen eure Richtlinien: Freigabegrenzen, Vier-Augen-Prinzip und Funktionstrennung – mit Beleg je Befund.',
         teaser:
           'Prüft alle Fälle gegen eure Richtlinien – Freigabegrenzen, Vier-Augen-Prinzip, Funktionstrennung – und belegt jeden Befund.',
         summary:
@@ -470,9 +470,9 @@ export const agents: Agent[] = [
       en: {
         name: 'Compliance Agent',
         tagline: 'Check approvals, segregation of duties and internal controls in your processes – in every case, not in samples',
-        metaTitle: 'Compliance Agent – Check Process Compliance and Controls with AI | Noreja',
+        metaTitle: 'Compliance Agent – Check Process Compliance with AI | Noreja',
         metaDescription:
-          'The Compliance Agent in Minerva checks every case of a process against your policies: approval limits, four-eyes principle, segregation of duties and after-the-fact purchase orders – with evidence for each finding.',
+          'The Compliance Agent in Minerva checks all cases for approval limits, four-eyes principle and segregation of duties – with evidence for each finding.',
         teaser:
           'Checks every case against your policies – approval limits, four-eyes principle, segregation of duties – and backs up each finding.',
         summary:
@@ -548,9 +548,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Laufzeitenanalyse-Agent',
         tagline: 'Durchlaufzeiten von Geschäftsprozessen messen, vergleichen und erklären',
-        metaTitle: 'Laufzeitenanalyse-Agent – Durchlaufzeiten mit KI analysieren | Noreja',
+        metaTitle: 'Laufzeitenanalyse-Agent – Durchlaufzeiten analysieren | Noreja',
         metaDescription:
-          'Der Laufzeitenanalyse-Agent in Minerva misst Durchlaufzeiten je Fall, Übergang und Variante, zeigt Median und Ausreißer und erklärt, warum manche Fälle deutlich länger dauern als andere.',
+          'Der Laufzeitenanalyse-Agent in Minerva misst Durchlaufzeiten je Übergang und Variante, zeigt Median und Ausreißer und erklärt, warum Fälle länger dauern.',
         teaser:
           'Misst Durchlaufzeiten je Fall, Übergang und Variante, zeigt die Verteilung statt nur des Durchschnitts und erklärt die Ausreißer.',
         summary:
@@ -612,9 +612,9 @@ export const agents: Agent[] = [
       en: {
         name: 'Cycle Time Analysis Agent',
         tagline: 'Measure, compare and explain the cycle times of your business processes',
-        metaTitle: 'Cycle Time Analysis Agent – Analyze Process Cycle Times with AI | Noreja',
+        metaTitle: 'Cycle Time Analysis Agent – Analyze Process Cycle Times | Noreja',
         metaDescription:
-          'The Cycle Time Analysis Agent in Minerva measures cycle times per case, transition and variant, shows median and outliers and explains why some cases take much longer than others.',
+          'The Cycle Time Analysis Agent in Minerva measures cycle times per transition and variant, shows median and outliers and explains why cases take longer.',
         teaser:
           'Measures cycle times per case, transition and variant, shows the distribution rather than just the average and explains the outliers.',
         summary:
@@ -685,9 +685,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Wartezeitenanalyse-Agent',
         tagline: 'Liegezeiten zwischen Prozessschritten finden, Engpässe erkennen und ihre Ursachen erklären',
-        metaTitle: 'Wartezeitenanalyse-Agent – Liegezeiten und Engpässe im Prozess finden | Noreja',
+        metaTitle: 'Wartezeitenanalyse-Agent – Liegezeiten & Engpässe finden | Noreja',
         metaDescription:
-          'Der Wartezeitenanalyse-Agent in Minerva misst Liegezeiten zwischen Prozessschritten, findet Engpässe und zeitliche Muster und erklärt mit Prozessdaten und Unternehmenswissen, warum Vorgänge liegen bleiben.',
+          'Der Wartezeitenanalyse-Agent in Minerva misst Liegezeiten zwischen Prozessschritten, findet Engpässe und erklärt, warum Vorgänge liegen bleiben.',
         teaser:
           'Findet die Zeit, in der nichts passiert: Liegezeiten zwischen Schritten, Engpässe und die Gründe, warum Vorgänge liegen bleiben.',
         summary:
@@ -749,9 +749,9 @@ export const agents: Agent[] = [
       en: {
         name: 'Waiting Time Analysis Agent',
         tagline: 'Find idle time between process steps, spot bottlenecks and explain their causes',
-        metaTitle: 'Waiting Time Analysis Agent – Find Idle Time and Bottlenecks | Noreja',
+        metaTitle: 'Waiting Time Analysis Agent – Idle Time & Bottlenecks | Noreja',
         metaDescription:
-          'The Waiting Time Analysis Agent in Minerva measures idle time between process steps, finds bottlenecks and time patterns and uses process data and company knowledge to explain why work sits idle.',
+          'The Waiting Time Analysis Agent in Minerva measures idle time between process steps, finds bottlenecks and time patterns and explains why work sits idle.',
         teaser:
           'Finds the time in which nothing happens: idle time between steps, bottlenecks and the reasons why work sits still.',
         summary:
@@ -822,9 +822,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Termintreue-Analyse-Agent',
         tagline: 'Liefertermintreue, SLA-Einhaltung und Fristen im Prozess messen – und jede Verspätung erklären',
-        metaTitle: 'Termintreue-Analyse-Agent – Liefertreue und SLAs mit KI analysieren | Noreja',
+        metaTitle: 'Termintreue-Analyse-Agent – Liefertreue & SLAs messen | Noreja',
         metaDescription:
-          'Der Termintreue-Analyse-Agent in Minerva misst Liefertermintreue, OTIF und SLA-Einhaltung, zeigt, an welchem Prozessschritt Zeit verloren geht, und findet die Muster hinter Verspätungen.',
+          'Der Termintreue-Analyse-Agent in Minerva misst Liefertermintreue, OTIF und SLA-Einhaltung und zeigt, an welchem Prozessschritt Zeit verloren geht.',
         teaser:
           'Misst Liefertermintreue, OTIF und SLA-Einhaltung und zeigt, an welchem Schritt Zusagen gerissen werden.',
         summary:
@@ -886,9 +886,9 @@ export const agents: Agent[] = [
       en: {
         name: 'On-Time Performance Agent',
         tagline: 'Measure on-time delivery, SLA compliance and deadlines in your processes – and explain every delay',
-        metaTitle: 'On-Time Performance Agent – Analyze On-Time Delivery and SLAs with AI | Noreja',
+        metaTitle: 'On-Time Performance Agent – On-Time Delivery & SLAs | Noreja',
         metaDescription:
-          'The On-Time Performance Agent in Minerva measures on-time delivery, OTIF and SLA compliance, shows at which process step time is lost and finds the patterns behind delays.',
+          'The On-Time Performance Agent in Minerva measures on-time delivery, OTIF and SLA compliance and shows at which process step time is lost.',
         teaser: 'Measures on-time delivery, OTIF and SLA compliance and shows at which step commitments are missed.',
         summary:
           'The On-Time Performance Agent measures how reliably your processes keep their commitments: delivery dates to customers, service level agreements, legal or contractual deadlines. It shows the share of on-time cases, how large the delays are and at which process step the time is lost. Because it knows the full process history, it also finds open cases whose deadline has already passed or is close.',
@@ -960,9 +960,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Working-Capital-Analyse-Agent',
         tagline: 'Gebundenes Kapital in Purchase-to-Pay und Order-to-Cash aufdecken – von Zahlungszielen bis Skonto',
-        metaTitle: 'Working-Capital-Analyse-Agent – DSO, DPO und Skonto analysieren | Noreja',
+        metaTitle: 'Working-Capital-Analyse-Agent – DSO, DPO & Skonto | Noreja',
         metaDescription:
-          'Der Working-Capital-Analyse-Agent in Minerva verbindet Prozessdaten mit Zahlungszielen und Beträgen: verfrühte Zahlungen, verlorenes Skonto, DSO und DPO – und die Prozessschritte dahinter.',
+          'Der Working-Capital-Analyse-Agent in Minerva verbindet Prozessdaten mit Zahlungszielen und zeigt verfrühte Zahlungen, verlorenes Skonto, DSO und DPO.',
         teaser:
           'Zeigt, wo in Purchase-to-Pay und Order-to-Cash Kapital gebunden ist: verfrühte Zahlungen, verlorenes Skonto, späte Zahlungseingänge.',
         summary:
@@ -1024,9 +1024,9 @@ export const agents: Agent[] = [
       en: {
         name: 'Working Capital Analysis Agent',
         tagline: 'Uncover tied-up capital in purchase-to-pay and order-to-cash – from payment terms to cash discounts',
-        metaTitle: 'Working Capital Analysis Agent – Analyze DSO, DPO and Cash Discounts | Noreja',
+        metaTitle: 'Working Capital Analysis Agent – DSO, DPO & Discounts | Noreja',
         metaDescription:
-          'The Working Capital Analysis Agent in Minerva combines process data with payment terms and amounts: early payments, lost cash discounts, DSO and DPO – and the process steps behind them.',
+          'The Working Capital Analysis Agent in Minerva combines process data with payment terms and shows early payments, lost cash discounts, DSO and DPO.',
         teaser:
           'Shows where capital is tied up in purchase-to-pay and order-to-cash: early payments, lost cash discounts, late incoming payments.',
         summary:
@@ -1097,9 +1097,9 @@ export const agents: Agent[] = [
       de: {
         name: 'WIP-Analyse-Agent',
         tagline: 'Work in Progress im Blick: offene Fälle, Rückstau und gealterte Vorgänge im Prozess analysieren',
-        metaTitle: 'WIP-Analyse-Agent – Work in Progress und Rückstau analysieren | Noreja',
+        metaTitle: 'WIP-Analyse-Agent – Work in Progress & Rückstau | Noreja',
         metaDescription:
-          'Der WIP-Analyse-Agent in Minerva zählt den Work in Progress je Prozessschritt, zeigt das Alter offener Fälle und erkennt, wo sich ein Rückstau aufbaut – bevor er die Durchlaufzeit verschlechtert.',
+          'Der WIP-Analyse-Agent in Minerva zählt den Work in Progress je Prozessschritt, zeigt das Alter offener Fälle und erkennt, wo sich ein Rückstau aufbaut.',
         teaser:
           'Zählt offene Fälle je Prozessschritt, zeigt ihr Alter und erkennt, wo sich ein Rückstau aufbaut.',
         summary:
@@ -1161,9 +1161,9 @@ export const agents: Agent[] = [
       en: {
         name: 'WIP Analysis Agent',
         tagline: 'Keep work in progress in view: analyze open cases, backlogs and aging items in your processes',
-        metaTitle: 'WIP Analysis Agent – Analyze Work in Progress and Backlogs | Noreja',
+        metaTitle: 'WIP Analysis Agent – Work in Progress & Backlogs | Noreja',
         metaDescription:
-          'The WIP Analysis Agent in Minerva counts work in progress per process step, shows the age of open cases and detects where a backlog builds up – before it hurts your cycle time.',
+          'The WIP Analysis Agent in Minerva counts work in progress per process step, shows the age of open cases and detects where a backlog builds up.',
         teaser: 'Counts open cases per process step, shows their age and detects where a backlog is building up.',
         summary:
           'The WIP Analysis Agent answers a question classic cycle time analyses leave out: what is currently open in the process? It counts the work in progress – every case started but not yet completed – shows which step each one is in and for how long, and detects where a backlog is building up. You don’t learn after the fact that a process has slowed down; you see it while work is piling up.',
@@ -1235,9 +1235,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Ursachenanalyse-Agent',
         tagline: 'Root-Cause-Analyse für Geschäftsprozesse: herausfinden, warum Fälle verspätet, teuer oder fehlerhaft sind',
-        metaTitle: 'Ursachenanalyse-Agent – Root-Cause-Analyse für Prozesse mit KI | Noreja',
+        metaTitle: 'Ursachenanalyse-Agent – Root-Cause-Analyse für Prozesse | Noreja',
         metaDescription:
-          'Der Ursachenanalyse-Agent in Minerva findet die Gründe hinter Prozessproblemen: Er verfolgt Abhängigkeiten im kausalen Prozessgraphen, vergleicht betroffene und unauffällige Fälle und bezieht Unternehmenswissen ein.',
+          'Der Ursachenanalyse-Agent in Minerva findet die Gründe hinter Prozessproblemen – mit dem kausalen Prozessgraphen, Fallvergleichen und Unternehmenswissen.',
         teaser:
           'Beantwortet die Frage nach dem Warum: verfolgt Abhängigkeiten im kausalen Prozessgraphen und erklärt Probleme mit Belegen.',
         summary:
@@ -1299,9 +1299,9 @@ export const agents: Agent[] = [
       en: {
         name: 'Root Cause Analysis Agent',
         tagline: 'Root cause analysis for business processes: find out why cases are late, costly or faulty',
-        metaTitle: 'Root Cause Analysis Agent – AI-Powered Process Root Cause Analysis | Noreja',
+        metaTitle: 'Root Cause Analysis Agent – Explain Process Problems | Noreja',
         metaDescription:
-          'The Root Cause Analysis Agent in Minerva finds the reasons behind process problems: it traces dependencies in the causal process graph, compares affected and unaffected cases and draws on company knowledge.',
+          'The Root Cause Analysis Agent in Minerva finds the reasons behind process problems using the causal process graph, case comparisons and company knowledge.',
         teaser:
           'Answers the question of why: traces dependencies in the causal process graph and explains problems with evidence.',
         summary:
@@ -1372,9 +1372,9 @@ export const agents: Agent[] = [
       de: {
         name: 'Automatisierungspotenzial-Agent',
         tagline: 'Manuelle, wiederkehrende Prozessschritte finden und bewerten, wo sich Automatisierung lohnt',
-        metaTitle: 'Automatisierungspotenzial-Agent – Automatisierung im Prozess finden | Noreja',
+        metaTitle: 'Automatisierungspotenzial-Agent für Geschäftsprozesse | Noreja',
         metaDescription:
-          'Der Automatisierungspotenzial-Agent in Minerva findet manuelle, gleichförmige Prozessschritte, misst die Automatisierungsquote und schätzt ab, wie viel Arbeitszeit eine Automatisierung freisetzt.',
+          'Der Automatisierungspotenzial-Agent in Minerva findet manuelle, gleichförmige Prozessschritte und schätzt, wie viel Arbeitszeit Automatisierung freisetzt.',
         teaser:
           'Findet manuelle, gleichförmige Schritte, misst die Automatisierungsquote und sortiert Kandidaten nach Potenzial.',
         summary:
@@ -1436,9 +1436,9 @@ export const agents: Agent[] = [
       en: {
         name: 'Automation Potential Agent',
         tagline: 'Find manual, repetitive process steps and assess where automation pays off',
-        metaTitle: 'Automation Potential Agent – Find Automation Opportunities in Processes | Noreja',
+        metaTitle: 'Automation Potential Agent – Find What to Automate | Noreja',
         metaDescription:
-          'The Automation Potential Agent in Minerva finds manual, uniform process steps, measures the automation rate and estimates how much working time automation would free up.',
+          'The Automation Potential Agent in Minerva finds manual, uniform process steps, measures the automation rate and estimates the time automation frees up.',
         teaser: 'Finds manual, uniform steps, measures the automation rate and ranks candidates by potential.',
         summary:
           'The Automation Potential Agent shows which steps in your processes are suitable for automation – and which are not. It finds activities that are performed often, uniformly and manually, checks whether they follow fixed rules and estimates how much working time automation would free up. It also recognizes steps that are already automated, so you see where your automation rate stands today and where the next step pays off.',

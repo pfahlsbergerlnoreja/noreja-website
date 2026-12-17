@@ -12,8 +12,8 @@ import type { TopTenContent } from '../topTenLists';
 export const aiProcessMiningTools: TopTenContent = {
   id: 'ai-process-mining-tools',
   metaTitle: {
-    de: 'Top 10 KI-Tools für Process Mining 2027: Copilots, Agenten, MCP',
-    en: 'Top 10 AI Process Mining Tools 2027: Copilots, Agents, MCP',
+    de: 'Top 10 KI-Process-Mining-Tools 2027: Copilots & Agenten',
+    en: 'Top 10 AI Process Mining Tools 2027: Copilots & Agents',
   },
   metaDescription: {
     de: 'KI im Process Mining 2027: zehn Tools im Vergleich – Copilots, Agenten, MCP-Schnittstellen, KI-Ursachenanalyse und wie gut das Datenmodell die KI erdet.',

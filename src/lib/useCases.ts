@@ -34,6 +34,8 @@ export interface UseCase {
   title: Record<Language, string>;
   shortDescription: Record<Language, string>;
   description: Record<Language, string>;
+  /** Shorter search-snippet text; `description` is the on-page intro and runs too long for a meta description. */
+  metaDescription?: Record<Language, string>;
   sections: Record<Language, UseCaseSection[]>;
   additionalUseCases?: AdditionalUseCase[]; // Optional: specific additional use cases for this use case
 }
@@ -52,6 +54,10 @@ export const useCases: UseCase[] = [
     description: {
       en: "Noreja's innovative Process Intelligence approach and Supply Chain Management are made for each other. With the ability to uncover deep structural problems across data and systems, we can solve a variety of common problems in the industry. Now we present some application areas where our solution can make your organization's processes leaner and more effective!",
       de: "Norejas innovativer Process-Intelligence-Ansatz und Supply Chain Management sind wie gemacht für einander. Mit der Fähigkeit daten- und systemüberfreifend tiefgreifende Strukturprobleme aufzudecken, können wir eine Vielzahl gängiger Probleme in der Branche lösen. Nun präsentieren wir einige Anwendungsfelder, in denen unsere Lösung die Prozesse deiner Organisation schlanker und effektiver machen kann!"
+    },
+    metaDescription: {
+      en: "Process intelligence for supply chain management: uncover structural problems across data and systems – from production lines to CO2 tracking.",
+      de: "Process Intelligence im Supply Chain Management: Strukturprobleme daten- und systemübergreifend aufdecken – von der Produktionslinie bis zum CO2-Tracking."
     },
     sections: {
       en: [
@@ -148,6 +154,10 @@ export const useCases: UseCase[] = [
       en: "Noreja's innovative Process Intelligence approach and Manufacturing are made for each other. With the ability to uncover deep structural problems across data and systems, we can solve a variety of common problems in the industry. Now we present some application areas where our solution can make your organization's processes leaner and more effective!",
       de: "Norejas innovativer Process-Intelligence-Ansatz und Manufacturing sind wie gemacht für einander. Mit der Fähigkeit daten- und systemüberfreifend tiefgreifende Strukturprobleme aufzudecken, können wir eine Vielzahl gängiger Probleme in der Branche lösen. Nun präsentieren wir einige Anwendungsfelder, in denen unsere Lösung die Prozesse deiner Organisation schlanker und effektiver machen kann!"
     },
+    metaDescription: {
+      en: "Process intelligence for manufacturing: uncover structural problems across data and systems – in procurement, waste reduction and working capital.",
+      de: "Process Intelligence in der Produktion: Strukturprobleme daten- und systemübergreifend aufdecken – in Beschaffung, Ausschuss und Working Capital."
+    },
     sections: {
       en: [
         {
@@ -243,6 +253,10 @@ export const useCases: UseCase[] = [
       en: "Noreja's innovative Process Intelligence approach and insurance are made for each other. With the ability to uncover deep structural problems across data and systems, we can solve a variety of common problems in the industry. Now we present some application areas where our solution can make your organization's processes leaner and more effective!",
       de: "Norejas innovativer Process-Intelligence-Ansatz und die Assekuranz sind wie gemacht für einander. Mit der Fähigkeit daten- und systemüberfreifend tiefgreifende Strukturprobleme aufzudecken, können wir eine Vielzahl gängiger Probleme in der Branche lösen. Nun präsentieren wir einige Anwendungsfelder, in denen unsere Lösung die Prozesse deiner Organisation schlanker und effektiver machen kann!"
     },
+    metaDescription: {
+      en: "Process intelligence for insurance: uncover structural problems across data and systems – in claims management, regulatory compliance and fraud detection.",
+      de: "Process Intelligence für Versicherungen: Strukturprobleme daten- und systemübergreifend aufdecken – in Schadenmanagement, Compliance und Betrugserkennung."
+    },
     sections: {
       en: [
         {
@@ -337,6 +351,10 @@ export const useCases: UseCase[] = [
     description: {
       en: "Noreja's innovative Process Intelligence approach and Banking are made for each other. With the ability to uncover deep structural problems across data and systems, we can solve a variety of common problems in the industry. Now we present some application areas where our solution can make your organization's processes leaner and more effective!",
       de: "Norejas innovativer Process-Intelligence-Ansatz und Banking sind wie gemacht für einander. Mit der Fähigkeit daten- und systemüberfreifend tiefgreifende Strukturprobleme aufzudecken, können wir eine Vielzahl gängiger Probleme in der Branche lösen. Nun präsentieren wir einige Anwendungsfelder, in denen unsere Lösung die Prozesse deiner Organisation schlanker und effektiver machen kann!"
+    },
+    metaDescription: {
+      en: "Process intelligence for banking: uncover structural problems across data and systems – in fraud detection, risk management and loan applications.",
+      de: "Process Intelligence im Banking: Strukturprobleme daten- und systemübergreifend aufdecken – bei Betrugserkennung, Risikomanagement und Kreditanträgen."
     },
     sections: {
       en: [
