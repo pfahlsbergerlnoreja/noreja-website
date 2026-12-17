@@ -561,6 +561,57 @@ export const eventData: EventData[] = [
       url: 'https://de.linkedin.com/company/women-in-process-mining',
       type: 'learn-more'
     }
+  },
+  {
+    id: '25',
+    title: 'Webinar: Causal Process Mining & AI Context',
+    description: {
+      de: 'Webinar von [What\'s Your Baseline?](https://www.linkedin.com/company/75013536/) mit unserer Kollegin Monika Leitner: Wie Causal Process Mining Ursachen statt bloßer Korrelationen sichtbar macht und warum KI für belastbare Antworten den Kontext echter Prozessdaten braucht. Das Webinar fand live auf LinkedIn statt, 17:00–18:00 Uhr.',
+      en: 'Webinar by [What\'s Your Baseline?](https://www.linkedin.com/company/75013536/) with our colleague Monika Leitner: how causal process mining reveals causes rather than mere correlations, and why AI needs the context of real process data to give reliable answers. The webinar was streamed on LinkedIn Live, 5:00–6:00 pm CET.'
+    },
+    date: new Date('2026-12-15T17:00:00+01:00'),
+    endDate: new Date('2026-12-15T18:00:00+01:00'),
+    location: {
+      type: 'online',
+      platform: 'LinkedIn Live',
+    },
+    registration: {
+      required: false,
+      url: 'https://www.linkedin.com/events/7536462391081877504/'
+    },
+    type: 'webinar',
+    featured: true,
+    speaker: {
+      name: 'Monika Leitner',
+      image: monikaLeitnerImage,
+      role: {
+        de: 'Speakerin',
+        en: 'Speaker'
+      }
+    },
+    cta: {
+      text: 'Learn more',
+      url: 'https://www.linkedin.com/events/7536462391081877504/',
+      type: 'learn-more'
+    }
+  },
+  {
+    id: '26',
+    title: 'Headless BPM (Arbeitstitel)',
+    description: {
+      de: 'Save the Date: Unser nächstes Event am Weizenbaum-Institut in Berlin richten wir wieder gemeinsam mit unserem Partner [Miragon](https://www.miragon.io/) aus. Arbeitstitel: Headless BPM. Programm, Uhrzeit und Anmeldung folgen in Kürze.',
+      en: 'Save the date: our next event at the Weizenbaum Institute in Berlin, again hosted together with our partner [Miragon](https://www.miragon.io/). Working title: Headless BPM. Program, times and registration will follow soon.'
+    },
+    date: new Date('2027-03-10'),
+    location: {
+      type: 'onsite',
+      address: 'Weizenbaum-Institut, Hardenbergstr. 32, 10623 Berlin, Germany',
+    },
+    registration: {
+      required: false,
+    },
+    type: 'conference',
+    featured: true,
   }
 ];
 
