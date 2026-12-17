@@ -363,7 +363,7 @@ export const definitions: Definition[] = [
       de: 'Nicht mit Process Mining zu verwechseln: BPM ist die Management-Disziplin, Process Mining eine Analysemethode darin. BPM legt fest, wie ein Prozess laufen soll; Process Mining zeigt, wie er läuft. Und nicht mit Workflow-Automatisierung: die führt einzelne Abläufe technisch aus, BPM steuert den gesamten Lebenszyklus.',
       en: 'Not to be confused with process mining: BPM is the management discipline, process mining one analysis method within it. BPM defines how a process should run; process mining shows how it does. Nor with workflow automation, which executes individual flows technically while BPM governs the whole lifecycle.',
     },
-    related: ['process-mining', 'process-intelligence', 'what-is-a-process', 'bpmn', 'epk', 'agentic-bpm'],
+    related: ['process-mining', 'process-intelligence', 'what-is-a-process', 'bpmn', 'epk', 'agentic-bpm', 'headless-bpm'],
   },
   {
     id: 'what-is-a-process',
@@ -1155,7 +1155,7 @@ export const definitions: Definition[] = [
       de: 'Nicht mit einer gewöhnlichen REST-API zu verwechseln: MCP standardisiert, wie ein Modell Werkzeuge und Datenquellen entdeckt und aufruft, nicht was das einzelne System fachlich anbietet. Und nicht mit dem Function Calling eines einzelnen Anbieters: MCP ist offen und anbieterübergreifend.',
       en: 'Not to be confused with an ordinary REST API: MCP standardises how a model discovers and calls tools and data sources, not what any individual system offers. Nor with one vendor\'s function calling: MCP is open and works across providers.',
     },
-    related: ['agentic-process-intelligence', 'process-grounding', 'agent-readiness', 'a2a-protocol', 'context-engineering'],
+    related: ['agentic-process-intelligence', 'process-grounding', 'agent-readiness', 'a2a-protocol', 'context-engineering', 'headless-process-intelligence'],
   },
   {
     id: 'agentic-automation-vs-rpa',
@@ -1554,7 +1554,7 @@ export const definitions: Definition[] = [
       de: 'Nicht mit einem Multi-Agenten-System gleichzusetzen: das beschreibt eine Architektur aus mehreren Agenten, die Orchestrierung die Steuerung ihres Zusammenspiels – auch mit Menschen und klassischen Bots. Und nicht mit klassischer Workflow-Automatisierung: die folgt einem festen Ablaufmodell, eine agentische Orchestrierung kann den Ablauf zur Laufzeit anpassen.',
       en: 'Not the same as a multi-agent system, which describes an architecture made of several agents; orchestration governs how they work together – including with people and classic bots. Nor the same as classic workflow automation, which follows a fixed flow model, whereas agentic orchestration can adapt the flow at runtime.',
     },
-    related: ['multi-agent-system', 'agentic-process-automation', 'a2a-protocol', 'human-in-the-loop'],
+    related: ['multi-agent-system', 'agentic-process-automation', 'a2a-protocol', 'human-in-the-loop', 'process-orchestration'],
   },
   {
     id: 'multi-agent-system',
@@ -1770,7 +1770,7 @@ export const definitions: Definition[] = [
       de: 'Nicht mit Agentic Process Automation gleichzusetzen: APA beschreibt die Automatisierung einzelner Abläufe mit Agenten, Agentic BPM den gesamten Managementzyklus von der Gestaltung bis zur Verbesserung. Und nicht als Abkehr von Prozessmodellen zu verstehen: das Modell bleibt, es legt aber Grenzen und Ziele fest statt jeder einzelnen Aktivität.',
       en: 'Not the same as agentic process automation: APA describes automating individual flows with agents, agentic BPM the entire management cycle from design to improvement. Nor a departure from process models: the model remains, but it defines boundaries and goals rather than every single activity.',
     },
-    related: ['business-process-management', 'agentic-process-automation', 'agent-conformance-checking', 'self-improving-processes'],
+    related: ['business-process-management', 'agentic-process-automation', 'agent-conformance-checking', 'self-improving-processes', 'headless-bpm'],
   },
   {
     id: 'agent-washing',
@@ -1807,6 +1807,258 @@ export const definitions: Definition[] = [
       en: 'Not a verdict against rule-based solutions: RPA or chatbots may be exactly the right choice — the problem is only the wrong label. Nor the same as the copilot-versus-agent distinction, which describes two legitimate designs, whereas agent washing describes a misleading label.',
     },
     related: ['ai-agent-vs-copilot', 'agentic-automation-vs-rpa', 'agentic-ai', 'ai-agent'],
+  },
+  {
+    id: 'headless-architecture',
+    question: {
+      de: 'Was ist eine Headless-Architektur?',
+      en: 'What is a headless architecture?',
+    },
+    definition: {
+      de: 'Eine Headless-Architektur trennt die Logik und die Daten einer Software konsequent von ihrer Benutzeroberfläche. Der „Kopf“ – das mitgelieferte Frontend – entfällt oder wird optional: Alle Funktionen sind über Schnittstellen wie APIs, Events oder das Model Context Protocol (MCP) erreichbar und können von beliebigen Oberflächen, anderen Systemen oder KI-Agenten genutzt werden. Bekannt wurde das Prinzip mit Headless-CMS, die Inhalte ohne festes Website-Layout ausliefern.',
+      en: 'A headless architecture strictly separates a software product’s logic and data from its user interface. The “head” – the bundled front end – is dropped or becomes optional: every function is reachable through interfaces such as APIs, events, or the Model Context Protocol (MCP) and can be used by any interface, other systems, or AI agents. The principle became widely known through headless CMSs, which deliver content without a fixed website layout.',
+    },
+    metaDescription: {
+      de: 'Eine Headless-Architektur trennt Logik und Daten von der Oberfläche. Alle Funktionen sind per API nutzbar – für Apps, andere Systeme und KI-Agenten.',
+      en: 'A headless architecture separates logic and data from the user interface, so every function can be used via API by apps, other systems, and AI agents.',
+    },
+    whyImportant: {
+      de: 'Software wird zunehmend nicht mehr nur von Menschen am Bildschirm bedient, sondern von anderen Anwendungen und KI-Agenten. Ein Produkt, dessen Regeln und Funktionen nur über die eigene Oberfläche erreichbar sind, bleibt für diese Nutzer verschlossen. Headless macht dieselbe Logik in jedem Kanal verfügbar – im Kundenportal, in Microsoft Teams, in einer Fachanwendung oder für einen Agenten.',
+      en: 'Software is increasingly operated not only by people at a screen but by other applications and AI agents. A product whose rules and functions can only be reached through its own interface stays closed to these users. Headless makes the same logic available in every channel – in a customer portal, in Microsoft Teams, in a business application, or for an agent.',
+    },
+    teaser: {
+      de: 'Software, deren Logik ohne eigene Oberfläche über Schnittstellen nutzbar ist.',
+      en: 'Software whose logic can be used through interfaces, without its own front end.',
+    },
+    term: {
+      de: 'Headless-Architektur',
+      en: 'Headless Architecture',
+    },
+    example: {
+      de: 'Ein Hersteller pflegt seine Produktdaten einmal zentral. Website, Händler-App und Katalogexport holen sie über dieselbe API ab und stellen sie jeweils auf ihre Weise dar. Ändert sich ein Preis, ändert er sich überall gleichzeitig – ohne dass drei Oberflächen einzeln gepflegt werden müssen. Fragt ein Einkaufsagent eines Händlers nach Lieferzeiten, bekommt er die Antwort aus derselben Quelle.',
+      en: 'A manufacturer maintains its product data once, centrally. The website, the dealer app, and the catalog export all fetch it through the same API and present it in their own way. When a price changes, it changes everywhere at once – without three interfaces having to be maintained separately. When a dealer’s purchasing agent asks for delivery times, it gets the answer from the same source.',
+    },
+    delimitation: {
+      de: 'Nicht mit API-first gleichzusetzen: API-first beschreibt, wie ein Produkt gebaut wurde – die Schnittstelle zuerst. Headless beschreibt, was es erlaubt – den vollen Betrieb ohne die eigene Oberfläche. Ein Produkt mit nachträglich ergänzter API ist oft nicht headless, wenn wichtige Regeln weiterhin nur im Frontend geprüft werden. Und Headless heißt nicht „ohne Oberfläche“: Viele Headless-Systeme haben eine, sie ist nur nicht mehr der einzige Zugang.',
+      en: 'Not the same as API-first: API-first describes how a product was built – interface first. Headless describes what it allows – full operation without its own interface. A product with an API added later is often not headless if important rules are still only checked in the front end. And headless does not mean “without an interface”: many headless systems have one, it is simply no longer the only way in.',
+    },
+    related: ['headless-bpm', 'headless-process-management', 'headless-process-intelligence', 'model-context-protocol'],
+  },
+  {
+    id: 'headless-bpm',
+    question: {
+      de: 'Was ist Headless BPM?',
+      en: 'What is Headless BPM?',
+    },
+    definition: {
+      de: 'Headless BPM (Headless Business Process Management) bezeichnet Geschäftsprozessmanagement, bei dem die Process Engine unabhängig von einer Benutzeroberfläche läuft. Prozessmodelle – etwa in BPMN –, Regeln, Fristen und Freigaben werden zentral in der Engine ausgeführt und über APIs angesteuert; Aufgabenlisten, Formulare und Portale baut jedes Team selbst oder bindet sie in vorhandene Anwendungen ein. Zunehmend starten und bearbeiten auch KI-Agenten Prozessschritte über dieselben Schnittstellen.',
+      en: 'Headless BPM (headless business process management) is business process management in which the process engine runs independently of any user interface. Process models – in BPMN, for example – rules, deadlines, and approvals are executed centrally in the engine and driven through APIs; task lists, forms, and portals are built by each team or embedded in existing applications. Increasingly, AI agents also start and work on process steps through the same interfaces.',
+    },
+    metaDescription: {
+      de: 'Headless BPM trennt die Process Engine von der Oberfläche: Prozesse laufen zentral und werden per API von Apps, Portalen und KI-Agenten genutzt.',
+      en: 'Headless BPM decouples the process engine from the user interface: processes run centrally and are used via API by apps, portals, and AI agents.',
+    },
+    whyImportant: {
+      de: 'Klassische BPM-Suiten bündeln Modellierung, Ausführung und Oberfläche in einem Paket. Das führt zu Brüchen, sobald Mitarbeitende in ihren gewohnten Systemen bleiben sollen oder Agenten mitarbeiten. Headless BPM hält die Prozesslogik an einer Stelle verbindlich: Freigaben, Vier-Augen-Prinzip und Fristen gelten unabhängig davon, ob ein Mensch im Portal, eine App oder ein Agent den Schritt auslöst.',
+      en: 'Classic BPM suites bundle modeling, execution, and user interface into one package. That causes breaks as soon as employees are meant to stay in their familiar systems or agents join the work. Headless BPM keeps the process logic binding in one place: approvals, the four-eyes principle, and deadlines apply regardless of whether a person in a portal, an app, or an agent triggers the step.',
+    },
+    teaser: {
+      de: 'Prozessausführung über eine Engine ohne festes Frontend – nutzbar für Apps und Agenten.',
+      en: 'Process execution through an engine without a fixed front end – usable by apps and agents.',
+    },
+    term: {
+      de: 'Headless BPM',
+      en: 'Headless BPM',
+    },
+    example: {
+      de: 'Eine Versicherung führt ihren Antragsprozess in einer BPMN-Engine aus. Makler erfassen Anträge im eigenen Portal, Sachbearbeiter bearbeiten ihre Aufgaben in der vorhandenen Fachanwendung, und ein KI-Agent prüft eingereichte Unterlagen auf Vollständigkeit. Alle drei sprechen mit derselben Engine. Die Regel „Versicherungssummen über 1 Mio. € brauchen eine Zweitprüfung“ steht einmal im Modell und greift für jeden von ihnen.',
+      en: 'An insurer runs its application process in a BPMN engine. Brokers enter applications in their own portal, case handlers work on their tasks in the existing business application, and an AI agent checks submitted documents for completeness. All three talk to the same engine. The rule “sums insured above €1 million need a second review” sits in the model once and applies to each of them.',
+    },
+    delimitation: {
+      de: 'Nicht mit Agentic BPM gleichzusetzen: Headless BPM beschreibt eine Architektur – Prozesslogik ohne festes Frontend –, Agentic BPM eine Managementfrage, nämlich wie viel Entscheidungsspielraum Agenten im Prozess bekommen. Headless BPM ist oft die technische Voraussetzung dafür. Und nicht mit einer reinen Integrationsplattform: die verbindet Systeme, Headless BPM steuert zusätzlich Zustand, Zuständigkeit und Fristen jedes einzelnen Falls.',
+      en: 'Not the same as agentic BPM: headless BPM describes an architecture – process logic without a fixed front end – while agentic BPM is a management question, namely how much decision latitude agents get in the process. Headless BPM is often the technical prerequisite for it. Nor the same as a pure integration platform, which connects systems, whereas headless BPM also governs the state, ownership, and deadlines of every single case.',
+    },
+    related: ['headless-architecture', 'process-engine', 'headless-process-management', 'agentic-bpm', 'bpmn'],
+  },
+  {
+    id: 'headless-process-management',
+    question: {
+      de: 'Was ist Headless Process Management?',
+      en: 'What is Headless Process Management?',
+    },
+    definition: {
+      de: 'Headless Process Management überträgt das Headless-Prinzip auf den gesamten Prozesslebenszyklus: Prozessdefinitionen, Regeln, Zuständigkeiten, Kennzahlen und der aktuelle Zustand jedes Falls stehen als Dienste bereit, die Anwendungen, Mitarbeitende in ihren gewohnten Werkzeugen und KI-Agenten direkt abrufen. Der Prozess wird damit zur Infrastruktur, auf die andere Systeme zugreifen – nicht zu einer Anwendung, in die Nutzer wechseln müssen.',
+      en: 'Headless Process Management applies the headless principle to the entire process lifecycle: process definitions, rules, responsibilities, metrics, and the current state of every case are available as services that applications, employees in their familiar tools, and AI agents call directly. The process thereby becomes infrastructure that other systems access – not an application users have to switch into.',
+    },
+    metaDescription: {
+      de: 'Headless Process Management macht Prozessregeln, Zuständigkeiten, Kennzahlen und Fallstatus per API abrufbar – für Anwendungen, Menschen und KI-Agenten.',
+      en: 'Headless Process Management makes process rules, responsibilities, metrics, and case status available via API – for applications, people, and AI agents.',
+    },
+    whyImportant: {
+      de: 'Mit KI-Agenten entsteht eine neue Gruppe von Prozessbeteiligten, die keine Oberfläche braucht, wohl aber verbindliche Regeln. Muss ein Agent wissen, welcher Schritt als Nächstes zulässig ist, wer freigeben darf und welche Frist gilt, dann muss diese Information abrufbar sein, statt in Handbüchern oder Bildschirmmasken zu stecken. Headless Process Management macht Prozesswissen maschinenlesbar und hält es für Menschen und Agenten gleich.',
+      en: 'AI agents create a new group of process participants that needs no interface but does need binding rules. If an agent must know which step is permitted next, who may approve, and which deadline applies, that information has to be retrievable rather than buried in manuals or screen masks. Headless Process Management makes process knowledge machine-readable and keeps it identical for people and agents.',
+    },
+    teaser: {
+      de: 'Der ganze Prozesslebenszyklus als abrufbare Dienste – für Anwendungen, Menschen und Agenten.',
+      en: 'The whole process lifecycle as callable services – for applications, people, and agents.',
+    },
+    term: {
+      de: 'Headless Process Management',
+      en: 'Headless Process Management',
+    },
+    example: {
+      de: 'Ein Einkaufsagent will eine Bestellung über 25.000 € auslösen. Vorher fragt er die Prozessschicht ab: Welche Freigabestufe gilt, wer ist zuständig, gibt es einen Rahmenvertrag mit dem Lieferanten? Die Antwort kommt aus derselben Quelle, die auch das Einkaufsportal und das Reporting nutzen. Senkt die Einkaufsleitung die Freigabegrenze, gilt die neue Regel sofort für Portal, Agent und Kennzahlen.',
+      en: 'A purchasing agent wants to place an order worth €25,000. First it queries the process layer: which approval level applies, who is responsible, is there a framework agreement with the supplier? The answer comes from the same source that the purchasing portal and the reporting use. When the head of purchasing lowers the approval limit, the new rule applies immediately to portal, agent, and metrics.',
+    },
+    delimitation: {
+      de: 'Nicht mit Headless BPM gleichzusetzen: Headless BPM meint vor allem die Ausführung über eine Process Engine ohne festes Frontend; Headless Process Management umfasst auch Gestaltung, Überwachung und Verbesserung – einschließlich der Analyse über Headless Process Mining und Headless Process Intelligence. Und kein Verzicht auf Prozessverantwortung: Prozessverantwortliche, Governance und Modelle bleiben, sie wirken nur über Schnittstellen statt über eine einzelne Anwendung.',
+      en: 'Not the same as headless BPM: headless BPM mainly refers to execution through a process engine without a fixed front end; headless process management also covers design, monitoring, and improvement – including analysis through headless process mining and headless process intelligence. Nor does it give up process ownership: process owners, governance, and models remain, they simply take effect through interfaces rather than through a single application.',
+    },
+    related: ['headless-bpm', 'headless-process-intelligence', 'business-process-management', 'ai-agent-governance'],
+  },
+  {
+    id: 'process-engine',
+    question: {
+      de: 'Was ist eine Process Engine?',
+      en: 'What is a process engine?',
+    },
+    definition: {
+      de: 'Eine Process Engine (auch Workflow Engine) ist die Software-Komponente, die Prozessmodelle ausführt. Sie startet Prozessinstanzen, hält für jeden Fall fest, an welchem Schritt er steht, verteilt Aufgaben an Menschen, Systeme oder KI-Agenten, überwacht Fristen und entscheidet an Verzweigungen anhand von Regeln, welcher Pfad folgt. Viele Engines führen Modelle im Standard BPMN 2.0 direkt aus.',
+      en: 'A process engine (also workflow engine) is the software component that executes process models. It starts process instances, records for every case which step it has reached, assigns tasks to people, systems, or AI agents, monitors deadlines, and decides at branches which path follows based on rules. Many engines execute models in the BPMN 2.0 standard directly.',
+    },
+    metaDescription: {
+      de: 'Eine Process Engine (Workflow Engine) führt Prozessmodelle aus: Sie startet Fälle, verteilt Aufgaben, überwacht Fristen und protokolliert jeden Schritt.',
+      en: 'A process engine (workflow engine) executes process models: it starts cases, assigns tasks, monitors deadlines, and records every step it takes.',
+    },
+    whyImportant: {
+      de: 'Ohne Engine stecken Prozessregeln verstreut im Code einzelner Anwendungen, in E-Mails und in den Köpfen der Beteiligten. Eine Engine macht den Ablauf explizit, ausführbar und nachvollziehbar. Jeder Fall hinterlässt eine Historie, aus der sich später ein Event Log für Process Mining gewinnen lässt – und sie ist der Kern jeder Headless-BPM-Architektur.',
+      en: 'Without an engine, process rules are scattered across the code of individual applications, emails, and the heads of those involved. An engine makes the flow explicit, executable, and traceable. Every case leaves a history from which an event log for process mining can later be derived – and it is the core of every headless BPM architecture.',
+    },
+    teaser: {
+      de: 'Die Software, die Prozessmodelle ausführt, Aufgaben verteilt und jeden Fall verfolgt.',
+      en: 'The software that executes process models, assigns tasks, and tracks every case.',
+    },
+    term: {
+      de: 'Process Engine (Workflow Engine)',
+      en: 'Process Engine (Workflow Engine)',
+    },
+    example: {
+      de: 'Beim Urlaubsantrag startet die Engine nach dem Absenden eine Instanz, legt der Führungskraft eine Aufgabe an und wartet. Bleibt die Aufgabe drei Tage liegen, eskaliert sie an die Vertretung; nach der Genehmigung ruft sie das HR-System auf, das den Urlaub bucht. Jeder dieser Schritte wird mit Zeitstempel protokolliert.',
+      en: 'For a leave request, the engine starts an instance once the request is submitted, creates a task for the manager, and waits. If the task sits for three days, it escalates to the deputy; after approval it calls the HR system, which books the leave. Every one of these steps is logged with a timestamp.',
+    },
+    delimitation: {
+      de: 'Nicht mit einem Process-Mining-Werkzeug zu verwechseln: Die Engine steuert Prozesse, die laufen sollen; Process Mining analysiert, wie Prozesse tatsächlich gelaufen sind – auch solche, die nie in einer Engine modelliert wurden. Und nicht mit RPA: Ein Bot bedient Oberflächen wie ein Mensch, die Engine koordiniert den Gesamtablauf und kann dabei auch Bots aufrufen.',
+      en: 'Not to be confused with a process mining tool: the engine steers processes that are meant to run; process mining analyzes how processes actually ran – including those never modeled in an engine. Nor with RPA: a bot operates interfaces like a person, while the engine coordinates the overall flow and may call bots along the way.',
+    },
+    related: ['headless-bpm', 'process-orchestration', 'bpmn', 'process-instance', 'event-log'],
+  },
+  {
+    id: 'process-orchestration',
+    question: {
+      de: 'Was ist Process Orchestration?',
+      en: 'What is Process Orchestration?',
+    },
+    definition: {
+      de: 'Process Orchestration (Prozessorchestrierung) ist die Steuerung eines Ende-zu-Ende-Prozesses über Systeme, Menschen, Bots und KI-Agenten hinweg. Eine zentrale Orchestrierungsschicht – meist eine Process Engine – kennt den Gesamtablauf, ruft die Beteiligten in der richtigen Reihenfolge auf, übergibt Daten, behandelt Fehler und Zeitüberschreitungen und behält den Zustand jedes Falls im Blick. Die einzelnen Systeme müssen den Gesamtprozess dafür nicht kennen.',
+      en: 'Process Orchestration is the steering of an end-to-end process across systems, people, bots, and AI agents. A central orchestration layer – usually a process engine – knows the overall flow, calls the participants in the right order, hands over data, handles errors and timeouts, and keeps track of the state of every case. The individual systems do not need to know the overall process for this.',
+    },
+    metaDescription: {
+      de: 'Process Orchestration steuert einen Ende-zu-Ende-Prozess über Systeme, Menschen, Bots und KI-Agenten hinweg – mit zentralem Blick auf jeden Fall.',
+      en: 'Process Orchestration steers an end-to-end process across systems, people, bots, and AI agents, with a central view of the state of every case.',
+    },
+    whyImportant: {
+      de: 'In den meisten Unternehmen verteilt sich ein Prozess über viele Anwendungen – ERP, CRM, Fachsysteme, E-Mail. Ohne Orchestrierung hängen die Übergaben an Punkt-zu-Punkt-Schnittstellen und manuellem Nachfassen, und niemand sieht, wo ein Fall gerade steht. Orchestrierung macht den Ende-zu-Ende-Ablauf steuerbar und ist die Grundlage, um KI-Agenten kontrolliert in bestehende Prozesse einzubinden.',
+      en: 'In most companies a process is spread across many applications – ERP, CRM, business systems, email. Without orchestration, handovers depend on point-to-point interfaces and manual follow-up, and nobody sees where a case currently stands. Orchestration makes the end-to-end flow steerable and is the basis for bringing AI agents into existing processes in a controlled way.',
+    },
+    teaser: {
+      de: 'Die zentrale Steuerung eines Prozesses über Systeme, Menschen, Bots und Agenten hinweg.',
+      en: 'Central steering of a process across systems, people, bots, and agents.',
+    },
+    term: {
+      de: 'Process Orchestration',
+      en: 'Process Orchestration',
+    },
+    example: {
+      de: 'Bei einer Kontoeröffnung ruft die Orchestrierung nacheinander die Identitätsprüfung eines Dienstleisters, die interne Geldwäscheprüfung und das Kernbankensystem auf. Antwortet der Identitätsdienst nicht binnen zehn Minuten, wiederholt sie den Aufruf; schlägt die Geldwäscheprüfung an, erzeugt sie eine Aufgabe für die Compliance-Abteilung. Die Kundin sieht im Portal jederzeit, wo ihr Antrag steht.',
+      en: 'When an account is opened, the orchestration calls a provider’s identity check, the internal anti-money-laundering check, and the core banking system in turn. If the identity service does not respond within ten minutes, it retries the call; if the AML check raises an alert, it creates a task for the compliance team. The customer can see in the portal at any time where her application stands.',
+    },
+    delimitation: {
+      de: 'Nicht mit Agent Orchestration gleichzusetzen: die konzentriert sich auf das Zusammenspiel mehrerer KI-Agenten; Process Orchestration ist der umfassendere Begriff, in dem Agenten neben Systemen, Bots und Menschen eine Gruppe von Beteiligten sind. Und nicht mit Choreografie: Dort reagieren Systeme eigenständig auf Ereignisse ohne zentrale Steuerung – das ist flexibel, macht den Gesamtablauf aber schwer sichtbar.',
+      en: 'Not the same as agent orchestration, which focuses on how several AI agents work together; process orchestration is the broader term, in which agents are one group of participants alongside systems, bots, and people. Nor the same as choreography, where systems react to events independently without central control – flexible, but it makes the overall flow hard to see.',
+    },
+    related: ['process-engine', 'headless-bpm', 'agent-orchestration', 'human-in-the-loop'],
+  },
+  {
+    id: 'headless-process-mining',
+    question: {
+      de: 'Was ist Headless Process Mining?',
+      en: 'What is Headless Process Mining?',
+    },
+    definition: {
+      de: 'Headless Process Mining bezeichnet Process Mining, dessen Analysen – etwa Process Discovery, Conformance Checking, Varianten- und Durchlaufzeitanalysen – über Schnittstellen, Programmbibliotheken oder Abfragesprachen genutzt werden statt über die Analyseoberfläche eines Werkzeugs. Die Ergebnisse fließen direkt in andere Anwendungen, Datenpipelines, Notebooks oder KI-Agenten. Die Rekonstruktion des Prozesses aus Ereignisdaten bleibt dieselbe; es ändert sich nur der Zugriff.',
+      en: 'Headless Process Mining is process mining whose analyses – such as process discovery, conformance checking, variant and cycle-time analysis – are used through interfaces, code libraries, or query languages instead of through a tool’s analysis interface. The results flow directly into other applications, data pipelines, notebooks, or AI agents. The reconstruction of the process from event data stays the same; only the access changes.',
+    },
+    metaDescription: {
+      de: 'Headless Process Mining nutzt Discovery, Conformance Checking und Variantenanalyse per API statt Dashboard – direkt in Anwendungen und KI-Agenten.',
+      en: 'Headless Process Mining uses discovery, conformance checking, and variant analysis via API instead of a dashboard, directly in applications and AI agents.',
+    },
+    whyImportant: {
+      de: 'Process-Mining-Erkenntnisse bleiben oft in Dashboards, die nur wenige Analysten öffnen. Müssen Abweichungen erkannt werden, solange ein Fall noch läuft – etwa im ERP oder im Ticketsystem –, hilft ein Dashboard wenig. Headless Process Mining bringt die Analyse an die Stelle, an der entschieden wird, und macht sie automatisierbar: in Prüfroutinen, in Data-Science-Projekten und als Werkzeug für KI-Agenten.',
+      en: 'Process mining insights often stay in dashboards that only a few analysts open. When deviations need to be caught while a case is still running – in the ERP or the ticketing system, for example – a dashboard is of little help. Headless Process Mining brings the analysis to where decisions are made and makes it automatable: in control routines, in data science projects, and as a tool for AI agents.',
+    },
+    teaser: {
+      de: 'Process-Mining-Analysen per Schnittstelle – direkt in Anwendungen, Pipelines und Agenten.',
+      en: 'Process mining analyses via interface – directly in applications, pipelines, and agents.',
+    },
+    term: {
+      de: 'Headless Process Mining',
+      en: 'Headless Process Mining',
+    },
+    example: {
+      de: 'Ein Shared-Service-Center lässt jede Nacht ein Skript Conformance Checking auf den Zahlungsprozess anwenden. Fälle, die die Freigabereihenfolge verletzen, landen nicht in einem Dashboard, sondern als Aufgabe direkt in der Arbeitsliste des zuständigen Teams – mit dem betroffenen Pfad als Begründung. Dieselbe Abfrage nutzt ein Agent, wenn die Revision wissen will, wie viele solcher Fälle es im letzten Quartal gab.',
+      en: 'A shared service center has a script run conformance checking on the payment process every night. Cases that violate the approval sequence do not end up in a dashboard but as a task directly in the responsible team’s work list – with the affected path as the reason. An agent uses the same query when internal audit wants to know how many such cases there were last quarter.',
+    },
+    delimitation: {
+      de: 'Nicht mit Headless Process Intelligence gleichzusetzen: Headless Process Mining liefert Rekonstruktion und Messung – was passiert ist; Headless Process Intelligence ergänzt Kontext, Ursachen und Handlungsempfehlungen. Und nicht mit Agentic Process Mining: Dort führt ein Agent die Analyse selbst. Headless beschreibt nur, dass sie ohne festes Frontend abrufbar ist – eine Voraussetzung für Agentic Process Mining, aber nicht dasselbe.',
+      en: 'Not the same as headless process intelligence: headless process mining delivers reconstruction and measurement – what happened; headless process intelligence adds context, causes, and recommendations. Nor the same as agentic process mining, where an agent carries out the analysis itself. Headless only says that the analysis can be called without a fixed front end – a prerequisite for agentic process mining, but not the same thing.',
+    },
+    related: ['process-mining', 'headless-process-intelligence', 'agentic-process-mining', 'conformance-checking'],
+  },
+  {
+    id: 'headless-process-intelligence',
+    question: {
+      de: 'Was ist Headless Process Intelligence?',
+      en: 'What is Headless Process Intelligence?',
+    },
+    definition: {
+      de: 'Headless Process Intelligence stellt die Erkenntnisse einer Process-Intelligence-Plattform – Prozesskennzahlen, Abweichungen, Ursachen und Handlungsempfehlungen – dort bereit, wo Menschen und KI-Agenten ohnehin arbeiten: in KI-Assistenten, Chat-Werkzeugen, Fachanwendungen oder Agenten-Workflows. Der Zugriff erfolgt über APIs oder Protokolle wie das Model Context Protocol (MCP). Die Plattform rechnet auf den echten Prozessdaten, die jeweilige Oberfläche stellt nur dar; das Dashboard wird so zu einem von mehreren Zugängen.',
+      en: 'Headless Process Intelligence delivers the insights of a process intelligence platform – process metrics, deviations, causes, and recommendations – where people and AI agents already work: in AI assistants, chat tools, business applications, or agent workflows. Access runs through APIs or protocols such as the Model Context Protocol (MCP). The platform computes on the real process data, the respective interface only presents the results; the dashboard thus becomes one of several ways in.',
+    },
+    metaDescription: {
+      de: 'Headless Process Intelligence liefert Prozesskennzahlen, Ursachen und Empfehlungen per API oder MCP direkt in KI-Assistenten, Agenten und Fachanwendungen.',
+      en: 'Headless Process Intelligence delivers process metrics, causes, and recommendations via API or MCP into AI assistants, agents, and business applications.',
+    },
+    whyImportant: {
+      de: 'Ohne Zugriff auf Prozessdaten beantworten KI-Assistenten Fragen zu Prozessen aus Sprachwahrscheinlichkeit statt aus Fakten. Headless Process Intelligence gibt ihnen eine belastbare Grundlage: Statt zu raten, warum Lieferungen verspätet sind, fragen sie die Prozessanalyse ab und liefern belegbare Antworten. Zugleich erreicht Prozesswissen Menschen, die nie ein Process-Mining-Dashboard öffnen würden.',
+      en: 'Without access to process data, AI assistants answer questions about processes from linguistic probability rather than facts. Headless Process Intelligence gives them a reliable basis: instead of guessing why deliveries are late, they query the process analysis and return answers that can be traced. At the same time, process knowledge reaches people who would never open a process mining dashboard.',
+    },
+    teaser: {
+      de: 'Prozesserkenntnisse per API oder MCP direkt in KI-Assistenten, Agenten und Fachanwendungen.',
+      en: 'Process insights via API or MCP, directly in AI assistants, agents, and business applications.',
+    },
+    term: {
+      de: 'Headless Process Intelligence',
+      en: 'Headless Process Intelligence',
+    },
+    example: {
+      de: 'Eine Vertriebsleiterin fragt ihren KI-Assistenten, warum sich die Auftragsabwicklung im Oktober verlangsamt hat. Der Assistent ruft über MCP die Process-Intelligence-Plattform auf und erhält die Antwort: 38 % der Verzögerungen entstehen durch Kreditlimitprüfungen, die seit einer Systemumstellung manuell laufen – mit Verweis auf die betroffenen Aufträge. Ein Dashboard musste sie dafür nicht öffnen.',
+      en: 'A head of sales asks her AI assistant why order processing slowed down in October. The assistant calls the process intelligence platform via MCP and gets the answer: 38% of the delays come from credit limit checks that have run manually since a system migration – with references to the affected orders. She did not have to open a dashboard for it.',
+    },
+    delimitation: {
+      de: 'Nicht damit zu verwechseln, dass ein Sprachmodell selbst Prozesse analysiert: Die Berechnung bleibt in der Process-Intelligence-Plattform, der Assistent übersetzt nur Frage und Antwort – genau das trennt belastbare von bloß plausibel klingenden Ergebnissen. Und nicht mit Headless Process Mining gleichzusetzen: das liefert vor allem Rekonstruktion und Messung, Headless Process Intelligence auch Kontext, Ursachen und Empfehlungen.',
+      en: 'Not to be confused with a language model analyzing processes itself: the computation stays in the process intelligence platform, the assistant only translates question and answer – exactly what separates reliable results from merely plausible-sounding ones. Nor the same as headless process mining, which mainly delivers reconstruction and measurement, whereas headless process intelligence also adds context, causes, and recommendations.',
+    },
+    related: ['process-intelligence', 'headless-process-mining', 'process-grounding', 'model-context-protocol', 'agentic-process-intelligence'],
   },
 ];
 

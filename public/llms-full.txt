@@ -637,7 +637,37 @@ An open standard through which AI models and agents access external data sources
 
 An open standard through which AI agents from different vendors communicate and delegate tasks; introduced by Google in April 2025 and transferred to the Linux Foundation. A2A connects agents with each other, MCP connects an agent with tools and data. Page: https://noreja.com/en/definitions/a2a-protocol
 
-### 18.3 Noreja Product Terms
+### 18.3 Headless Process Concepts
+
+#### Headless Architecture
+
+Separating a software product’s logic and data from its user interface so that every function can be used through APIs, events, or protocols such as MCP by any front end, other systems, or AI agents. Distinct from API-first: a product is headless only if it can be fully operated, rules included, without its own interface. Page: https://noreja.com/en/definitions/headless-architecture
+
+#### Headless BPM
+
+Business process management in which the process engine runs independently of any user interface: process models, rules, deadlines, and approvals are executed centrally and driven through APIs by portals, business applications, and AI agents. Describes an architecture; Agentic BPM describes how much decision latitude agents get, and headless BPM is often its technical prerequisite. Page: https://noreja.com/en/definitions/headless-bpm
+
+#### Headless Process Management
+
+The headless principle applied to the whole process lifecycle: process definitions, rules, responsibilities, metrics, and the state of every case are available as services that applications, people in their own tools, and AI agents call directly. Broader than headless BPM, which mainly covers execution; it also covers design, monitoring, and improvement. Page: https://noreja.com/en/definitions/headless-process-management
+
+#### Process Engine (Workflow Engine)
+
+The software component that executes process models, often in BPMN 2.0: it starts process instances, tracks the state of every case, assigns tasks to people, systems, or AI agents, monitors deadlines, and evaluates branching rules. The core of a headless BPM architecture; its case history can later serve as an event log for process mining. Page: https://noreja.com/en/definitions/process-engine
+
+#### Process Orchestration
+
+Steering an end-to-end process across systems, people, bots, and AI agents from a central orchestration layer, usually a process engine, which calls participants in order, hands over data, handles errors and timeouts, and tracks every case. Broader than agent orchestration; distinct from choreography, where systems react to events without central control. Page: https://noreja.com/en/definitions/process-orchestration
+
+#### Headless Process Mining
+
+Process mining whose analyses, such as discovery, conformance checking, and variant or cycle-time analysis, are used through APIs, code libraries, or query languages instead of a tool’s analysis interface, so results flow into applications, data pipelines, notebooks, or AI agents. A prerequisite for, but not the same as, Agentic Process Mining. Page: https://noreja.com/en/definitions/headless-process-mining
+
+#### Headless Process Intelligence
+
+Delivering the insights of a process intelligence platform, such as metrics, deviations, causes, and recommendations, via APIs or the Model Context Protocol into AI assistants, chat tools, business applications, and agent workflows. The platform computes on real process data and the assistant only presents the result, so answers rest on process facts rather than linguistic probability. Page: https://noreja.com/en/definitions/headless-process-intelligence
+
+### 18.4 Noreja Product Terms
 
 #### Perspective
 
@@ -659,7 +689,7 @@ A skill is written know-how for one kind of task that an agent loads only when a
 
 The AI Hub is where Minerva is configured (agents, skills, prompts, knowledge, workspaces). The Context Hub holds company knowledge Minerva may use, restrictable per user and per model. A workspace is a personal or shared file area where Minerva reads and creates files.
 
-### 18.4 Noreja Tools and Models
+### 18.5 Noreja Tools and Models
 
 #### Devil's Quadrangle
 

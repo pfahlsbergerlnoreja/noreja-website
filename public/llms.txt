@@ -119,6 +119,13 @@ Interpretation guidance:
 - [Agent Observability (AgentOps)](https://noreja.com/en/definitions/agent-observability): Explanation of tracing and operating AI agents to see what they do, cost, and get wrong.
 - [Agentic BPM](https://noreja.com/en/definitions/agentic-bpm): Explanation of business process management for processes in which AI agents make decisions within a process frame.
 - [Agent Washing](https://noreja.com/en/definitions/agent-washing): Explanation of marketing chatbots, assistants, or RPA as agentic without real agentic capabilities.
+- [Headless Architecture](https://noreja.com/en/definitions/headless-architecture): Explanation of separating software logic and data from its user interface so every function can be used through APIs.
+- [Headless BPM](https://noreja.com/en/definitions/headless-bpm): Explanation of business process management in which the process engine runs independently of any user interface and is driven through APIs.
+- [Headless Process Management](https://noreja.com/en/definitions/headless-process-management): Explanation of applying the headless principle to the whole process lifecycle so rules, responsibilities, metrics, and case status can be called by applications and agents.
+- [Process Engine (Workflow Engine)](https://noreja.com/en/definitions/process-engine): Explanation of the software component that executes process models, assigns tasks, monitors deadlines, and tracks every case.
+- [Process Orchestration](https://noreja.com/en/definitions/process-orchestration): Explanation of steering an end-to-end process across systems, people, bots, and AI agents from a central orchestration layer.
+- [Headless Process Mining](https://noreja.com/en/definitions/headless-process-mining): Explanation of using process mining analyses through APIs, code libraries, or query languages instead of a tool’s analysis interface.
+- [Headless Process Intelligence](https://noreja.com/en/definitions/headless-process-intelligence): Explanation of delivering process metrics, causes, and recommendations via API or MCP into AI assistants, agents, and business applications.
 
 ## Competitive Comparisons
 

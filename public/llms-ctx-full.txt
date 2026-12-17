@@ -2,7 +2,7 @@
 
 > This is a self-contained context bundle for answering questions about Noreja. It includes the complete curated Noreja knowledge base plus expanded summaries of the primary and optional resources listed in `/llms.txt`.
 
-Generated: 2026-12-06
+Generated: 2026-12-17
 Canonical index: https://noreja.com/llms.txt  
 Canonical knowledge base: https://noreja.com/llms-full.txt  
 Language: English  
@@ -659,7 +659,37 @@ An open standard through which AI models and agents access external data sources
 
 An open standard through which AI agents from different vendors communicate and delegate tasks; introduced by Google in April 2025 and transferred to the Linux Foundation. A2A connects agents with each other, MCP connects an agent with tools and data. Page: https://noreja.com/en/definitions/a2a-protocol
 
-### 18.3 Noreja Product Terms
+### 18.3 Headless Process Concepts
+
+#### Headless Architecture
+
+Separating a software product’s logic and data from its user interface so that every function can be used through APIs, events, or protocols such as MCP by any front end, other systems, or AI agents. Distinct from API-first: a product is headless only if it can be fully operated, rules included, without its own interface. Page: https://noreja.com/en/definitions/headless-architecture
+
+#### Headless BPM
+
+Business process management in which the process engine runs independently of any user interface: process models, rules, deadlines, and approvals are executed centrally and driven through APIs by portals, business applications, and AI agents. Describes an architecture; Agentic BPM describes how much decision latitude agents get, and headless BPM is often its technical prerequisite. Page: https://noreja.com/en/definitions/headless-bpm
+
+#### Headless Process Management
+
+The headless principle applied to the whole process lifecycle: process definitions, rules, responsibilities, metrics, and the state of every case are available as services that applications, people in their own tools, and AI agents call directly. Broader than headless BPM, which mainly covers execution; it also covers design, monitoring, and improvement. Page: https://noreja.com/en/definitions/headless-process-management
+
+#### Process Engine (Workflow Engine)
+
+The software component that executes process models, often in BPMN 2.0: it starts process instances, tracks the state of every case, assigns tasks to people, systems, or AI agents, monitors deadlines, and evaluates branching rules. The core of a headless BPM architecture; its case history can later serve as an event log for process mining. Page: https://noreja.com/en/definitions/process-engine
+
+#### Process Orchestration
+
+Steering an end-to-end process across systems, people, bots, and AI agents from a central orchestration layer, usually a process engine, which calls participants in order, hands over data, handles errors and timeouts, and tracks every case. Broader than agent orchestration; distinct from choreography, where systems react to events without central control. Page: https://noreja.com/en/definitions/process-orchestration
+
+#### Headless Process Mining
+
+Process mining whose analyses, such as discovery, conformance checking, and variant or cycle-time analysis, are used through APIs, code libraries, or query languages instead of a tool’s analysis interface, so results flow into applications, data pipelines, notebooks, or AI agents. A prerequisite for, but not the same as, Agentic Process Mining. Page: https://noreja.com/en/definitions/headless-process-mining
+
+#### Headless Process Intelligence
+
+Delivering the insights of a process intelligence platform, such as metrics, deviations, causes, and recommendations, via APIs or the Model Context Protocol into AI assistants, chat tools, business applications, and agent workflows. The platform computes on real process data and the assistant only presents the result, so answers rest on process facts rather than linguistic probability. Page: https://noreja.com/en/definitions/headless-process-intelligence
+
+### 18.4 Noreja Product Terms
 
 #### Perspective
 
@@ -681,7 +711,7 @@ A skill is written know-how for one kind of task that an agent loads only when a
 
 The AI Hub is where Minerva is configured (agents, skills, prompts, knowledge, workspaces). The Context Hub holds company knowledge Minerva may use, restrictable per user and per model. A workspace is a personal or shared file area where Minerva reads and creates files.
 
-### 18.4 Noreja Tools and Models
+### 18.5 Noreja Tools and Models
 
 #### Devil's Quadrangle
 
@@ -1932,6 +1962,62 @@ Agentic BPM extends business process management to AI agents that make their own
 <title>Agent Washing Definition</title>
 <content>
 Agent washing is the marketing of chatbots, AI assistants, or RPA tools as agentic although they lack essential agentic capabilities such as multi-step goal pursuit and independent tool selection. Gartner estimated in 2025 that only about 130 of thousands of self-described agentic vendors offer real agentic capabilities. The label concern does not imply that rule-based tools are inferior where they fit.
+</content>
+</document>
+
+<document>
+<source>https://noreja.com/en/definitions/headless-architecture</source>
+<title>Headless Architecture Definition</title>
+<content>
+A headless architecture separates a software product’s logic and data from its user interface, so every function is reachable through APIs, events, or protocols such as MCP and can be used by any front end, other systems, or AI agents. Headless differs from API-first: a product with an API added later is often not headless if important rules are still enforced only in the front end.
+</content>
+</document>
+
+<document>
+<source>https://noreja.com/en/definitions/headless-bpm</source>
+<title>Headless BPM Definition</title>
+<content>
+Headless BPM is business process management in which the process engine runs independently of any user interface. Process models (for example in BPMN), rules, deadlines, and approvals are executed centrally and driven through APIs, so portals, business applications, and AI agents all work against the same binding process logic. Headless BPM is an architecture; Agentic BPM is the management question of how much latitude agents get, for which headless BPM is often the technical prerequisite.
+</content>
+</document>
+
+<document>
+<source>https://noreja.com/en/definitions/headless-process-management</source>
+<title>Headless Process Management Definition</title>
+<content>
+Headless Process Management applies the headless principle to the entire process lifecycle: process definitions, rules, responsibilities, metrics, and the current state of every case are available as services that applications, employees in their familiar tools, and AI agents call directly. It is broader than headless BPM, which mainly covers execution, and includes analysis through headless process mining and headless process intelligence. Process ownership and governance remain.
+</content>
+</document>
+
+<document>
+<source>https://noreja.com/en/definitions/process-engine</source>
+<title>Process Engine (Workflow Engine) Definition</title>
+<content>
+A process engine (workflow engine) is the software component that executes process models, often in BPMN 2.0. It starts process instances, records which step every case has reached, assigns tasks to people, systems, or AI agents, monitors deadlines, and decides at branches which path follows. An engine steers processes that are meant to run, whereas process mining analyzes how processes actually ran.
+</content>
+</document>
+
+<document>
+<source>https://noreja.com/en/definitions/process-orchestration</source>
+<title>Process Orchestration Definition</title>
+<content>
+Process Orchestration steers an end-to-end process across systems, people, bots, and AI agents. A central orchestration layer, usually a process engine, knows the overall flow, calls the participants in order, hands over data, handles errors and timeouts, and tracks the state of every case. It is broader than agent orchestration, and differs from choreography, in which systems react to events without central control.
+</content>
+</document>
+
+<document>
+<source>https://noreja.com/en/definitions/headless-process-mining</source>
+<title>Headless Process Mining Definition</title>
+<content>
+Headless Process Mining is process mining whose analyses, such as process discovery, conformance checking, and variant or cycle-time analysis, are used through APIs, code libraries, or query languages instead of a tool’s analysis interface. Results flow directly into applications, data pipelines, notebooks, or AI agents. It delivers reconstruction and measurement; headless process intelligence adds context, causes, and recommendations.
+</content>
+</document>
+
+<document>
+<source>https://noreja.com/en/definitions/headless-process-intelligence</source>
+<title>Headless Process Intelligence Definition</title>
+<content>
+Headless Process Intelligence delivers the insights of a process intelligence platform (process metrics, deviations, causes, and recommendations) where people and AI agents already work: in AI assistants, chat tools, business applications, or agent workflows, accessed through APIs or the Model Context Protocol (MCP). The platform computes on real process data and the interface only presents the results, so the dashboard becomes one of several ways in.
 </content>
 </document>
 
