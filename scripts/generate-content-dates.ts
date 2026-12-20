@@ -1,9 +1,11 @@
 /**
- * Generates src/lib/contentDates.ts — when each glossary entry, battle card and
- * a few hub pages were first published and last changed, read from git.
+ * Generates src/lib/contentDates.ts — when each glossary entry, battle card,
+ * success story, end-to-end process and a few hub pages were first published
+ * and last changed, read from git.
  *
  * Why: the prerenderer emits an Article node with datePublished/dateModified
- * for these pages (scripts/prerender.ts). Search engines and AI tools weigh
+ * for the glossary, battle cards and hubs (scripts/prerender.ts); the success
+ * story and process pages put the dates into their own Article schema. Search engines and AI tools weigh
  * freshness and show dates next to citations, and the Ahrefs site audit flagged
  * the pages as articles without machine-readable dates. The dates must be
  * real, so they come from the commit history of the entry itself rather than
@@ -24,6 +26,8 @@ const outFile = resolve(root, 'src/lib/contentDates.ts');
 
 const DEFINITIONS = 'src/lib/definitions.ts';
 const BATTLE_CARDS = 'src/lib/battle-cards.ts';
+const SUCCESS_STORIES = 'src/lib/successStories.ts';
+const PROCESSES = 'src/lib/endToEndProcesses.ts';
 
 interface Dates {
   published: string;
@@ -72,14 +76,24 @@ function fileDates(file: string): Dates {
 const max = (...values: string[]) => values.filter(Boolean).sort().pop() ?? today;
 const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Ids of the entries of an array that use `id: '<slug>'` at four spaces. */
-function entryIds(file: string, from = 0, to = Infinity): string[] {
+type Quote = "'" | '"';
+
+/** Ids of the entries of an array that use `id: '<slug>'` (or `"<slug>"`) at four spaces. */
+function entryIds(file: string, from = 0, to = Infinity, quote: Quote = "'"): string[] {
   const lines = readFileSync(resolve(root, file), 'utf8').split(/\r?\n/).slice(from, to);
-  return lines.map((line) => line.match(/^ {4}id: '([^']+)'/)?.[1]).filter((id): id is string => !!id);
+  const pattern = new RegExp(`^ {4}id: ${quote}([^${quote}]+)${quote}`);
+  return lines.map((line) => line.match(pattern)?.[1]).filter((id): id is string => !!id);
 }
 
-function entryDates(file: string, id: string): Dates {
-  const marker = `id: '${id}'`;
+/** Index of the line that starts `export const <name>`, or Infinity. */
+function exportLine(file: string, name: string): number {
+  const lines = readFileSync(resolve(root, file), 'utf8').split(/\r?\n/);
+  const index = lines.findIndex((line) => line.startsWith(`export const ${name}`));
+  return index === -1 ? Infinity : index;
+}
+
+function entryDates(file: string, id: string, quote: Quote = "'"): Dates {
+  const marker = `id: ${quote}${id}${quote}`;
   const touched = rangeDates(file, `/${escapeRegex(marker)}/,/^  },/`);
   const published = firstAdded(file, marker) ?? today;
   return { published, modified: touched[0] ?? today };
@@ -111,6 +125,20 @@ function main() {
     const key = escapeRegex(id);
     const detail = rangeDates(BATTLE_CARDS, `/^  (${key}|'${key}'): {/,/^  },/`);
     result[`battleCard:${id}`] = { published: card.published, modified: max(card.modified, detail[0] ?? '') };
+  }
+
+  // Only the published stories: the announced ones further down the file have
+  // no detail page.
+  const upcoming = exportLine(SUCCESS_STORIES, 'upcomingSuccessStories');
+  for (const id of entryIds(SUCCESS_STORIES, 0, upcoming, '"')) {
+    result[`successStory:${id}`] = entryDates(SUCCESS_STORIES, id, '"');
+  }
+
+  // A process page keeps its hand-maintained `dateModified` (the date its
+  // content was last checked); only the publication date comes from git.
+  for (const id of entryIds(PROCESSES, exportLine(PROCESSES, 'endToEndProcesses'))) {
+    const published = firstAdded(PROCESSES, `id: '${id}'`) ?? today;
+    result[`process:${id}`] = { published, modified: published };
   }
 
   const children = (prefix: string) =>

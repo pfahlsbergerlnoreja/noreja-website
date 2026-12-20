@@ -13,6 +13,7 @@ import { getRoutePath } from "@/lib/routes";
 import { BreadcrumbSchema, CaseStudySchema } from "@/components/StructuredData";
 import { SITE_URL } from "@/lib/config";
 import { getImageSizeOr } from "@/lib/imageSize";
+import { contentDates } from "@/lib/contentDates";
 
 // Helper function to format text with markdown and HTML support
 const formatContent = (text: string): string => {
@@ -190,6 +191,8 @@ const SuccessStoryDetail = () => {
         url={`${SITE_URL}${getRoutePath('successStoryDetail', language, { companyName: successStory.id })}`}
         industry={successStory.industry[language]}
         imageUrl={successStory.coverImageUrl ? `${SITE_URL}${successStory.coverImageUrl}` : undefined}
+        datePublished={contentDates[`successStory:${successStory.id}`]?.published}
+        dateModified={contentDates[`successStory:${successStory.id}`]?.modified}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-noreja-main/5 to-transparent pointer-events-none" />
 
@@ -476,6 +479,43 @@ const SuccessStoryDetail = () => {
                   </div>
                 </div>
               </motion.div>
+            </div>
+          </section>
+        )}
+
+        {/* Other success stories: the detail pages were linked only from the
+            overview, so they link to one another as well. */}
+        {successStories.length > 1 && (
+          <section className="px-4 lg:px-8 pb-20">
+            <div className="w-full max-w-5xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
+                {language === 'de' ? 'Weitere Success Stories' : 'More success stories'}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {successStories
+                  .filter((other) => other.id !== successStory.id)
+                  .map((other) => (
+                    <Link
+                      key={other.id}
+                      to={getRoutePath('successStoryDetail', language, { companyName: other.id })}
+                      className="group block h-full rounded-2xl border border-border/60 bg-background/95 p-6 transition-all duration-300 hover:border-noreja-main/40 hover:shadow-lg"
+                    >
+                      <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+                        {other.industry[language]}
+                      </p>
+                      <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-noreja-main transition-colors">
+                        {other.companyName}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {other.subtitle[language]}
+                      </p>
+                      <span className="mt-4 inline-flex items-center text-sm font-medium text-noreja-main">
+                        {t.pages.successStories.readCaseStudy}
+                        <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </Link>
+                  ))}
+              </div>
             </div>
           </section>
         )}

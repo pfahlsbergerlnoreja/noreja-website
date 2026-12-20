@@ -5,7 +5,7 @@ import { ArrowLeft, MapPin, Mail, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { getJobById, getJobPostingSchemaInput, type JobListing } from '@/lib/careers';
+import { getActiveListings, getJobById, getJobPostingSchemaInput, type JobListing } from '@/lib/careers';
 import { getRoutePath } from '@/lib/routes';
 import { JobPostingSchema } from '@/components/StructuredData';
 import { SITE_URL } from '@/lib/config';
@@ -29,6 +29,7 @@ const CareerDetail = () => {
     ? `Bewerbung: ${job.title}`
     : `Application: ${job.title}`;
   const mailtoHref = `mailto:${MAILTO_ADDRESS}?subject=${encodeURIComponent(subject)}`;
+  const otherJobs = getActiveListings().filter((other) => other.id !== job.id);
 
   const getTypeLabel = (type: JobListing['type']) => {
     const labels: Record<JobListing['type'], string> = {
@@ -185,6 +186,35 @@ const CareerDetail = () => {
             ))}
           </div>
         </section>
+
+        {/* Other open positions: the job pages were linked only from the
+            careers overview, so they link to one another as well. */}
+        {otherJobs.length > 0 && (
+          <section className="pb-20 px-4">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl font-semibold mb-6">
+                {language === 'de' ? 'Weitere offene Stellen' : 'Other open positions'}
+              </h2>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {otherJobs.map((other) => (
+                  <li key={other.id}>
+                    <Link
+                      to={getRoutePath('careerDetail', language, { jobId: other.id })}
+                      className="group block h-full rounded-xl border border-border/60 bg-background/95 p-5 transition-all hover:border-noreja-main/40 hover:shadow-lg"
+                    >
+                      <span className="block font-semibold group-hover:text-noreja-main transition-colors">
+                        {other.title}
+                      </span>
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {getTypeLabel(other.type)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

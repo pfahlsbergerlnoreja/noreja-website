@@ -191,6 +191,28 @@
   status = 301
   force = true
 
+# The bare root of every other host goes straight to /de. Through the wildcard
+# rules below it took two hops (www → noreja.com/ → /de), which the Ahrefs site
+# audit reported as redirect chains. These must come before the wildcards:
+# Netlify applies the first rule that matches.
+[[redirects]]
+  from = "https://www.noreja.com/"
+  to = "https://noreja.com/de"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.noreja.com/"
+  to = "https://noreja.com/de"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://noreja.com/"
+  to = "https://noreja.com/de"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://www.noreja.com/*"
   to = "https://noreja.com/:splat"

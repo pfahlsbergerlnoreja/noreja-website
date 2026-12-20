@@ -26,6 +26,7 @@ import {
 } from "@/lib/endToEndProcesses";
 import { getProcessProfileById } from "@/lib/processProfiles";
 import { getRoutePath } from "@/lib/routes";
+import { contentDates } from "@/lib/contentDates";
 import NotFound from "./NotFound";
 import ProcessProfile from "./ProcessProfile";
 
@@ -251,6 +252,10 @@ const EndToEndProcess = () => {
   const absolute = (src: string) => (src.startsWith("http") ? src : `${SITE_URL}${src}`);
   const otherProcesses = endToEndProcesses.filter((other) => other.id !== process.id);
   const measureImages = withExtras(text.measures?.image, text.measures?.extraImages);
+  // First commit of the process entry (src/lib/contentDates.ts); never later
+  // than the hand-maintained dateModified.
+  const published = contentDates[`process:${process.id}`]?.published;
+  const datePublished = published && published < process.dateModified ? published : process.dateModified;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -262,6 +267,7 @@ const EndToEndProcess = () => {
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     inLanguage: language,
+    datePublished,
     dateModified: process.dateModified,
     keywords: text.keywords?.join(", "),
     image: [

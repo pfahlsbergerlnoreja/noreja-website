@@ -331,7 +331,7 @@ export const definitions: Definition[] = [
       de: 'Nicht mit einem Application- oder Systemlog zu verwechseln: das protokolliert technische Ereignisse ohne Fallbezug. Und nicht mit einer Datenbanktabelle: die zeigt den aktuellen Zustand eines Objekts, der Event-Log die Historie, wie es dazu kam.',
       en: 'Not to be confused with an application or system log, which records technical events with no case reference. Nor with a database table: that shows an object\'s current state, whereas the event log holds the history of how it got there.',
     },
-    related: ['process-mining', 'event-knowledge-graph', 'object-centric-process-mining'],
+    related: ['process-mining', 'event-knowledge-graph', 'object-centric-process-mining', 'ocel-2'],
   },
   {
     id: 'business-process-management',
@@ -427,7 +427,7 @@ export const definitions: Definition[] = [
       de: 'Nicht mit Multi-Perspektiven-Auswertungen zu verwechseln, bei denen man mehrere Sichten nacheinander auf denselben eindimensionalen Log legt. OCPM ändert das Datenmodell selbst, nicht nur die Auswertung darüber.',
       en: 'Not to be confused with multi-perspective reporting, where several views are applied one after another to the same one-dimensional log. OCPM changes the data model itself, not just the analysis on top of it.',
     },
-    related: ['event-knowledge-graph', 'event-log', 'causal-process-mining'],
+    related: ['ocel-2', 'event-knowledge-graph', 'event-log', 'causal-process-mining'],
   },
   {
     id: 'process-discovery',

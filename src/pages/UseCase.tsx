@@ -247,6 +247,38 @@ const UseCase = () => {
           </section>
         )}
 
+        {/* Other industries: each use case was linked only from the success
+            stories page, so they link to one another as well. */}
+        <section className="px-4 lg:px-8 pb-20">
+          <div className="w-full max-w-7xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">
+              {language === 'de' ? 'Weitere Branchen' : 'Other industries'}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {useCases
+                .filter((other) => other.id !== useCaseData.id)
+                .map((other) => (
+                  <Link
+                    key={other.id}
+                    to={getRoutePath('useCases', language, { useCaseName: other.id })}
+                    className="group block h-full"
+                  >
+                    <Card className="h-full transition-all duration-300 border-border/30 group-hover:border-noreja-main/40 group-hover:shadow-lg">
+                      <CardContent className="p-6">
+                        <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-noreja-main transition-colors">
+                          {other.title[language]}
+                        </h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          {other.shortDescription[language]}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+            </div>
+          </div>
+        </section>
+
         {/* CTA Section */}
         <section className="px-4 lg:px-8 pb-20">
           <div className="w-full max-w-5xl mx-auto">

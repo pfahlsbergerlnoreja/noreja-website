@@ -123,6 +123,8 @@ export function CaseStudySchema({
   url,
   industry,
   imageUrl,
+  datePublished,
+  dateModified,
 }: {
   companyName: string;
   headline: string;
@@ -130,6 +132,9 @@ export function CaseStudySchema({
   url: string;
   industry: string;
   imageUrl?: string;
+  /** ISO dates from src/lib/contentDates.ts (git history of the story). */
+  datePublished?: string;
+  dateModified?: string;
 }) {
   const schema = {
     '@context': 'https://schema.org',
@@ -137,6 +142,9 @@ export function CaseStudySchema({
     headline,
     description,
     url,
+    mainEntityOfPage: url,
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
     author: {
       '@type': 'Organization',
       name: 'Noreja Intelligence GmbH',
