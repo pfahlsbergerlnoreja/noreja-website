@@ -259,7 +259,7 @@ const EndToEndProcess = () => {
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": "Article",
     "@id": `${pageUrl}#article`,
     headline: `${process.name}: ${text.tagline}`,
     name: process.name,

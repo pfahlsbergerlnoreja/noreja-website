@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { CostOfInactionCalculator } from "@/components/CostOfInactionCalculator";
+import { G2RatingBadge } from "@/components/G2RatingBadge";
 import { HubSpotBlogTeaser } from "@/components/HubSpotBlogTeaser";
 import { SoftwareApplicationSchema } from "@/components/StructuredData";
 import { AgentEquipper } from "@/components/platform/AgentEquipper";
@@ -339,6 +340,8 @@ const Functionalities = () => {
                 <span key={item}>{item}</span>
               ))}
             </p>
+
+            <G2RatingBadge />
 
             <Link
               to={getRoutePath("minerva", language)}

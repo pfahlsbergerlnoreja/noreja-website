@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Linkedin, Twitter, Youtube } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { G2RatingBadge } from "@/components/G2RatingBadge";
 import { getRoutePath } from "@/lib/routes";
 import {
   competenceCityPath,
@@ -244,6 +245,7 @@ export function Footer() {
                   {t.footer.certifications.gdpr}
                 </p>
               </div>
+              <G2RatingBadge compact />
             </div>
           </div>
 

@@ -130,7 +130,7 @@ const ProcessProfile = ({ profile }: { profile: Profile }) => {
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": "Article",
     "@id": `${pageUrl}#article`,
     headline: `${profile.name}: ${text.tagline}`,
     name: profile.name,

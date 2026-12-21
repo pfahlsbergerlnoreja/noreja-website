@@ -6,6 +6,16 @@ export const HUBSPOT_PORTAL_ID = "144242473";
 export const HUBSPOT_FORM_GUID_DEFAULT = "cba179f6-530c-43a4-9d41-4bc0a459953b";
 export const BLOG_SUBDOMAIN_URL = "https://blog.noreja.com";
 
+// --- G2 rating ------------------------------------------------------------
+// Shown as a visible badge (G2RatingBadge) on the platform page and in the
+// footer. Update the figures by hand when the G2 page changes (last checked
+// 2026-12-21). Deliberately NOT marked up as aggregateRating: Google's review
+// snippet guidelines forbid structured data for ratings collected on other
+// websites, and a violation can lead to a manual action.
+export const G2_REVIEWS_URL = "https://www.g2.com/products/noreja-process-intelligence/reviews";
+export const G2_RATING: number = 5.0;
+export const G2_REVIEW_COUNT: number = 5;
+
 // --- Smart Data Forge lead magnet -----------------------------------------
 // The generator itself is one self-contained HTML file, served straight from
 // public/tools/. The landing page (src/pages/SmartDataForge.tsx) embeds it in

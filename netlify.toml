@@ -3,6 +3,11 @@
   publish = "dist"
   command = "npm run build"
 
+# Submits the pages whose content changed to IndexNow (Bing & co.) once a
+# production deploy is live. Key file: public/30d592e66e1b68fc6f7a694b960d8d9b.txt.
+[[plugins]]
+  package = "./netlify/plugins/indexnow"
+
 # Disable pretty URLs / automatic directory redirects
 # (important to avoid conflicts with explicit trailing-slash redirects)
 [build.processing]
