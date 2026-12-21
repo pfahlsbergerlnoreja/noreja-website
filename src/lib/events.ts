@@ -1,4 +1,5 @@
 import monikaLeitnerImage from '@/assets/team/Monika-Leitner.webp';
+import janMendlingImage from '@/assets/team/Mendling.webp';
 
 export interface EventData {
   id: string;
@@ -612,6 +613,39 @@ export const eventData: EventData[] = [
     },
     type: 'conference',
     featured: true,
+  },
+  {
+    id: '27',
+    title: 'Agentic AI trifft Prozessmanagement',
+    description: {
+      de: 'Meetup an der [FHNW](https://www.fhnw.ch/) in Basel, gemeinsam mit unserem Partner [Miragon](https://www.miragon.io/) und in Kooperation mit der FHNW Hochschule für Wirtschaft: Wie verändern KI-Agenten unsere Arbeit und unser Lernen? Drei Perspektiven aus Weiterbildung, Praxis und Forschung. Achim Dannecker (FHNW) gibt Impulse für Schweizer KMU und die Weiterbildung, Dominik Horn (Miragon) zeigt „Die Agentic Factory: Wie sich administrative Prozesse selbst verbessern können“, und Prof. Dr. Jan Mendling (Humboldt-Universität zu Berlin, Co-Founder von Noreja) spricht über „Agentic Solutions for Process Intelligence“. Moderation: Thomas Heinrichs (Miragon). 18:00–20:00 Uhr, danach Q&A beim Apéro mit Open End. Die Vorträge sind auf Deutsch, die Teilnahme ist kostenlos, eine Anmeldung ist erforderlich: [Programm und Anmeldung bei der FHNW](https://gpmpm.iwi.hsw.fhnw.ch/blog-post.html?id=26).',
+      en: 'Meetup at [FHNW](https://www.fhnw.ch/en/) in Basel, together with our partner [Miragon](https://www.miragon.io/) and in cooperation with the FHNW School of Business: how are AI agents changing the way we work and learn? Three perspectives from continuing education, practice and research. Achim Dannecker (FHNW) shares impulses for Swiss SMEs and continuing education, Dominik Horn (Miragon) presents "The Agentic Factory: how administrative processes can improve themselves", and Prof. Dr. Jan Mendling (Humboldt-Universität zu Berlin, co-founder of Noreja) speaks on "Agentic Solutions for Process Intelligence". Moderated by Thomas Heinrichs (Miragon). 6:00–8:00 pm, followed by Q&A over an apéro, open end. The talks are in German; attendance is free, registration is required: [program and registration at FHNW](https://gpmpm.iwi.hsw.fhnw.ch/blog-post.html?id=26).'
+    },
+    date: new Date('2027-02-25T18:00:00+01:00'),
+    endDate: new Date('2027-02-25T20:00:00+01:00'),
+    location: {
+      type: 'onsite',
+      address: 'FHNW Campus Dreispitz, Dornacherstrasse 394, 4053 Basel, Switzerland',
+    },
+    registration: {
+      required: true,
+      url: 'https://gpmpm.iwi.hsw.fhnw.ch/blog-post.html?id=26#anmeldung'
+    },
+    type: 'conference',
+    featured: true,
+    speaker: {
+      name: 'Prof. Dr. Jan Mendling',
+      image: janMendlingImage,
+      role: {
+        de: 'Speaker · Co-Founder Noreja',
+        en: 'Speaker · Co-founder of Noreja'
+      }
+    },
+    cta: {
+      text: 'Register',
+      url: 'https://gpmpm.iwi.hsw.fhnw.ch/blog-post.html?id=26#anmeldung',
+      type: 'register'
+    }
   }
 ];
 
