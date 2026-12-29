@@ -77,6 +77,7 @@ const PROCESS_NAMES: Record<string, string> = {
   "premium-to-tax": "Premium-to-Tax",
   "admission-to-discharge": "Admission-to-Discharge",
   "claims-to-payment": "Claims-to-Payment",
+  "invoice-to-payment": "Invoice-to-Payment",
 };
 
 const AgentDetail = () => {

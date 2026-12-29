@@ -204,6 +204,9 @@ const pointCols: Record<number, string> = { 2: "sm:grid-cols-2", 4: "sm:grid-col
 /** A deep dive may put one question or a short sequence of questions to Minerva. */
 const asList = (prompt?: string | string[]) => (prompt === undefined ? [] : ([] as string[]).concat(prompt));
 
+/** A finding may carry one table or several. */
+const asTables = (table?: ProcessTable | ProcessTable[]) => (table === undefined ? [] : ([] as ProcessTable[]).concat(table));
+
 /** A main figure followed by its extra figures, for FigureGrid. */
 const withExtras = (image?: ProcessImage, extraImages: ProcessImage[] = []) => [
   ...(image ? [image] : []),
@@ -274,6 +277,7 @@ const EndToEndProcess = () => {
       text.definitionImage,
       text.keyFactsImage,
       text.phasesImage,
+      ...(text.statusOverview?.images ?? []),
       ...text.findings.map((finding) => finding.image),
       text.aiContext?.image,
       ...measureImages,
@@ -336,6 +340,11 @@ const EndToEndProcess = () => {
                 <span className="text-sm font-medium">{text.scenario}</span>
               </div>
               <h1 className="mb-6 text-4xl font-bold md:text-5xl lg:text-6xl">{process.name}</h1>
+              {text.claim && (
+                <p className="mx-auto mb-5 max-w-3xl text-xl font-bold leading-snug text-foreground md:text-2xl">
+                  {text.claim}
+                </p>
+              )}
               <p className="mx-auto max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
                 {text.tagline}
               </p>
@@ -397,6 +406,11 @@ const EndToEndProcess = () => {
             <div className="mx-auto max-w-3xl rounded-2xl border border-border/50 bg-card/60 p-6 backdrop-blur-sm md:p-8">
               <h2 className="mb-3 text-xl font-bold text-foreground md:text-2xl">{l.definitionHeading} {process.name}?</h2>
               <p className="text-base leading-relaxed text-muted-foreground">{text.definition}</p>
+              {text.definitionMore?.map((paragraph) => (
+                <p key={paragraph} className="mt-3 text-base leading-relaxed text-muted-foreground">
+                  {paragraph}
+                </p>
+              ))}
               <p className="mt-4 flex gap-2 text-xs leading-relaxed text-muted-foreground/80">
                 <Info className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
                 {text.demoNote}
@@ -428,6 +442,16 @@ const EndToEndProcess = () => {
             {text.keyFactsImage && (
               <div className="mx-auto mt-8 max-w-5xl">
                 <ProcessFigure image={text.keyFactsImage} enlargeLabel={l.enlarge} />
+              </div>
+            )}
+
+            {text.keyFactsText && (
+              <div className="mx-auto mt-8 max-w-3xl space-y-3 text-center">
+                {text.keyFactsText.map((paragraph) => (
+                  <p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             )}
           </div>
@@ -557,6 +581,51 @@ const EndToEndProcess = () => {
           </div>
         </section>
 
+        {/* ------------------------------------------------- status overview */}
+        {text.statusOverview && (
+          <section className="px-4 py-12 lg:px-8">
+            <div className="mx-auto w-full max-w-6xl">
+              <div className="mx-auto mb-8 max-w-3xl text-center">
+                <h2 className="mb-3 text-2xl font-bold text-foreground md:text-3xl">{text.statusOverview.heading}</h2>
+                <div className="space-y-3">
+                  {text.statusOverview.lead.map((paragraph) => (
+                    <p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mb-6 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+                <div className="min-w-0">
+                  <DataTable table={text.statusOverview.table} />
+                </div>
+                <div className="space-y-3 rounded-2xl border border-border/50 bg-card/60 p-6 backdrop-blur-sm">
+                  {text.statusOverview.notes.map((paragraph) => (
+                    <p key={paragraph} className="text-sm leading-relaxed text-muted-foreground">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              {text.statusOverview.text && (
+                <div className="mx-auto mb-6 max-w-3xl space-y-3 text-center">
+                  {text.statusOverview.text.map((paragraph) => (
+                    <p key={paragraph} className="text-base leading-relaxed text-muted-foreground">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              )}
+
+              {text.statusOverview.images && (
+                <FigureGrid images={text.statusOverview.images} enlargeLabel={l.enlarge} />
+              )}
+            </div>
+          </section>
+        )}
+
         {/* -------------------------------------------------- context objects */}
         {text.contextObjects && (
           <section className="px-4 py-12 lg:px-8">
@@ -614,9 +683,11 @@ const EndToEndProcess = () => {
                           <MinervaPrompt prompt={finding.prompt} label={l.minervaPrompt} quote={l.quote} />
                         </div>
                       )}
-                      {finding.table && (
-                        <div className="mt-4">
-                          <DataTable table={finding.table} />
+                      {asTables(finding.table).length > 0 && (
+                        <div className="mt-4 space-y-4">
+                          {asTables(finding.table).map((table) => (
+                            <DataTable key={table.caption} table={table} />
+                          ))}
                         </div>
                       )}
                     </div>
@@ -714,15 +785,21 @@ const EndToEndProcess = () => {
                 <p className="text-base leading-relaxed text-muted-foreground">{text.levers.lead}</p>
               </div>
 
-              <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+              <div
+                className={
+                  text.levers.image ? "grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start" : "mx-auto max-w-4xl"
+                }
+              >
                 <div className="overflow-x-auto rounded-2xl border border-border/50 bg-card/60 backdrop-blur-sm">
                   <table className="w-full min-w-[520px] text-left text-sm">
                     <thead className="border-b border-border/50 text-xs uppercase tracking-[0.08em] text-muted-foreground">
                       <tr>
-                        <th scope="col" className="px-4 py-3 font-semibold">{l.leversArea}</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">{l.leversStatement}</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">{l.leversLever}</th>
-                        <th scope="col" className="px-4 py-3 text-right font-semibold">{l.leversValue}</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">{text.levers.columns?.[0] ?? l.leversArea}</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">{text.levers.columns?.[1] ?? l.leversStatement}</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">{text.levers.columns?.[2] ?? l.leversLever}</th>
+                        <th scope="col" className="px-4 py-3 text-right font-semibold">
+                          {text.levers.columns?.[3] ?? l.leversValue}
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -737,8 +814,14 @@ const EndToEndProcess = () => {
                     </tbody>
                   </table>
                 </div>
-                <ProcessFigure image={text.levers.image} enlargeLabel={l.enlarge} />
+                {text.levers.image && <ProcessFigure image={text.levers.image} enlargeLabel={l.enlarge} />}
               </div>
+
+              {text.levers.note && (
+                <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
+                  {text.levers.note}
+                </p>
+              )}
             </div>
           </section>
         )}

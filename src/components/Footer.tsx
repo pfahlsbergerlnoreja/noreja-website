@@ -116,6 +116,7 @@ export function Footer() {
         { name: t.footer.sections.allProcesses, to: route('processes') },
         { name: 'Order-to-Cash', to: processRoute('order-to-cash') },
         { name: 'Purchase-to-Pay', to: processRoute('purchase-to-pay') },
+        { name: 'Invoice-to-Payment', to: processRoute('invoice-to-payment') },
         { name: 'Admission-to-Discharge', to: processRoute('admission-to-discharge') },
         { name: 'Claims-to-Payment', to: processRoute('claims-to-payment') },
         { name: 'Plan-to-Produce', to: processRoute('plan-to-produce') },

@@ -83,7 +83,8 @@ type ProcessSlug =
   | 'lead-to-activation'
   | 'premium-to-tax'
   | 'admission-to-discharge'
-  | 'claims-to-payment';
+  | 'claims-to-payment'
+  | 'invoice-to-payment';
 
 export interface AgentContent {
   /** H1. Always contains "Agent". */
@@ -121,7 +122,7 @@ export const agents: Agent[] = [
     id: 'structural-deviation',
     category: 'flow',
     icon: GitCompare,
-    processes: ['purchase-to-pay', 'order-to-cash'],
+    processes: ['purchase-to-pay', 'order-to-cash', 'invoice-to-payment'],
     related: ['rework', 'compliance', 'root-cause'],
     content: {
       de: {
@@ -394,7 +395,7 @@ export const agents: Agent[] = [
     id: 'compliance',
     category: 'flow',
     icon: ShieldCheck,
-    processes: ['purchase-to-pay', 'premium-to-tax'],
+    processes: ['purchase-to-pay', 'premium-to-tax', 'invoice-to-payment'],
     related: ['structural-deviation', 'root-cause', 'working-capital'],
     content: {
       de: {
@@ -679,7 +680,7 @@ export const agents: Agent[] = [
     id: 'waiting-time',
     category: 'time',
     icon: Hourglass,
-    processes: ['claims-to-payment', 'plan-to-produce', 'admission-to-discharge', 'purchase-to-pay', 'lead-to-activation'],
+    processes: ['claims-to-payment', 'plan-to-produce', 'admission-to-discharge', 'purchase-to-pay', 'lead-to-activation', 'invoice-to-payment'],
     related: ['cycle-time', 'work-in-progress', 'root-cause'],
     content: {
       de: {
@@ -954,7 +955,7 @@ export const agents: Agent[] = [
     id: 'working-capital',
     category: 'capital',
     icon: Wallet,
-    processes: ['purchase-to-pay', 'order-to-cash'],
+    processes: ['purchase-to-pay', 'order-to-cash', 'invoice-to-payment'],
     related: ['compliance', 'rework', 'on-time'],
     content: {
       de: {
@@ -1366,7 +1367,7 @@ export const agents: Agent[] = [
     id: 'automation',
     category: 'potential',
     icon: Workflow,
-    processes: ['purchase-to-pay', 'premium-to-tax'],
+    processes: ['purchase-to-pay', 'premium-to-tax', 'invoice-to-payment'],
     related: ['rework', 'waiting-time', 'root-cause'],
     content: {
       de: {

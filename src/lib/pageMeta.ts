@@ -175,8 +175,8 @@ const extraDescriptions: Record<string, Record<Language, string>> = {
     de: 'Minerva beantwortet deine Prozessfragen in Klartext – auf Basis des kausalen Prozessgraphen und eures Unternehmenswissens, mit Ursachen und Dateien.',
   },
   processes: {
-    en: 'End-to-end processes analyzed with causal process mining: seven demo cases from order-to-cash to premium-to-tax, plus profiles of ten more processes.',
-    de: 'End-to-End-Prozesse mit Causal Process Mining analysiert: sieben Demo-Cases von Order-to-Cash bis Premium-to-Tax, dazu Profile für zehn weitere Prozesse.',
+    en: 'End-to-end processes analyzed with causal process mining: eight demo cases from order-to-cash to premium-to-tax, plus profiles of ten more processes.',
+    de: 'End-to-End-Prozesse mit Causal Process Mining analysiert: acht Demo-Cases von Order-to-Cash bis Premium-to-Tax, dazu Profile für zehn weitere Prozesse.',
   },
   agentLibrary: {
     en: 'Minerva Agent Library: specialized AI agents for process analysis – deviations, cycle times, waiting times, working capital, compliance and more.',

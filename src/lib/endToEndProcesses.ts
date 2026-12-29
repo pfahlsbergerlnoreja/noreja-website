@@ -90,6 +90,23 @@ import c2pRecalculationTime from '@/assets/processes/claims-to-payment/recalcula
 import c2pSingleCase from '@/assets/processes/claims-to-payment/single-case-recalculation.webp';
 import c2pReworkOverview from '@/assets/processes/claims-to-payment/rework-overview.webp';
 import c2pImpactBoard from '@/assets/processes/claims-to-payment/claims-impact-board.webp';
+import i2pEntityGraph from '@/assets/processes/invoice-to-payment/entity-graph.webp';
+import i2pDashboard from '@/assets/processes/invoice-to-payment/dashboard-report.webp';
+import i2pEndToEnd from '@/assets/processes/invoice-to-payment/end-to-end-perspective.webp';
+import i2pTouchlessStatus from '@/assets/processes/invoice-to-payment/touchless-status-minerva.webp';
+import i2pStructureErrors from '@/assets/processes/invoice-to-payment/structure-and-errors.webp';
+import i2pCashDiscount from '@/assets/processes/invoice-to-payment/cash-discount-comparison.webp';
+import i2pDuplicateInvoice from '@/assets/processes/invoice-to-payment/duplicate-check-invoice.webp';
+import i2pDuplicateRejections from '@/assets/processes/invoice-to-payment/duplicate-rejections-by-supplier.webp';
+import i2pDuplicateSingleCase from '@/assets/processes/invoice-to-payment/duplicate-single-case.webp';
+import i2pRechargeTriggered from '@/assets/processes/invoice-to-payment/recharge-triggered.webp';
+import i2pRechargeOpen from '@/assets/processes/invoice-to-payment/recharge-not-triggered.webp';
+import i2pSecondApprovalMissing from '@/assets/processes/invoice-to-payment/second-approval-missing.webp';
+import i2pSecondApprovalLate from '@/assets/processes/invoice-to-payment/second-approval-late.webp';
+import i2pSecondApprovalLateDetail from '@/assets/processes/invoice-to-payment/second-approval-late-detail.webp';
+import i2pSplittingCandidates from '@/assets/processes/invoice-to-payment/invoice-splitting-candidates.webp';
+import i2pCrossCase from '@/assets/processes/invoice-to-payment/cross-case-perspective.webp';
+import i2pImpactBoard from '@/assets/processes/invoice-to-payment/impact-board.webp';
 
 /**
  * End-to-end process pages (/de/prozesse/:processSlug, /en/processes/:processSlug).
@@ -128,6 +145,8 @@ export interface ProcessContent {
   metaDescription: string;
   /** Search keywords for the Article schema. */
   keywords?: string[];
+  /** Optional one-line claim between the H1 and the tagline. */
+  claim?: string;
   /** Sub-headline under the H1. */
   tagline: string;
   /** Set while a page is still being completed (e.g. screenshots pending); shown in the hero and on the overview. */
@@ -136,6 +155,8 @@ export interface ProcessContent {
   intro?: { heading: string; text: string[]; quote: string };
   /** Answer-first definition of the process — the paragraph answer engines quote. */
   definition: string;
+  /** Further paragraphs after the definition (examples, how the analysis connects the objects). */
+  definitionMore?: string[];
   demoNote: string;
   /** Optional overview figure next to the definition (e.g. the event knowledge graph). */
   definitionImage?: ProcessImage;
@@ -143,6 +164,8 @@ export interface ProcessContent {
   keyFacts: Array<{ value: string; label: string; detail: string }>;
   /** Optional management dashboard shown under the key facts. */
   keyFactsImage?: ProcessImage;
+  /** Optional reading of the key facts / dashboard, shown below them. */
+  keyFactsText?: string[];
 
   phasesHeading: string;
   phasesLead: string;
@@ -161,6 +184,21 @@ export interface ProcessContent {
   }>;
   objectsNote: string;
 
+  /**
+   * Optional status check after the phases: which cases run smoothly, which are settled
+   * without the regular end and which hang – a table with notes next to it, then figures.
+   */
+  statusOverview?: {
+    heading: string;
+    lead: string[];
+    table: ProcessTable;
+    /** Definitions and caveats shown next to the table. */
+    notes: string[];
+    /** Paragraphs between the table and the figures. */
+    text?: string[];
+    images?: ProcessImage[];
+  };
+
   findingsHeading: string;
   findingsLead: string;
   findings: Array<{
@@ -171,7 +209,8 @@ export interface ProcessContent {
     text: string[];
     /** A business question put to Minerva, shown after the text. */
     prompt?: string;
-    table?: ProcessTable;
+    /** One table, or several shown one below the other. */
+    table?: ProcessTable | ProcessTable[];
     shift: { from: string; to: string };
     image?: ProcessImage;
     /** Further figures shown directly after the main one. */
@@ -209,12 +248,16 @@ export interface ProcessContent {
   /** Context objects that enrich the analysis without being happy-path steps. */
   contextObjects?: { heading: string; lead: string; items: Array<{ name: string; text: string }> };
 
-  /** Minerva time levers — only for cases that include a Minerva summary. */
+  /** The biggest levers (time or money) — only for cases that quantify them. */
   levers?: {
     heading: string;
     lead: string;
+    /** Column headers; default: process area, key statement, biggest time lever, duration. */
+    columns?: [string, string, string, string];
     rows: Array<{ area: string; statement: string; lever: string; value: string }>;
-    image: ProcessImage;
+    image?: ProcessImage;
+    /** Caveat below the table, e.g. how a total is to be read. */
+    note?: string;
   };
 
   /** Minerva cause model: findings condensed into separate cause–effect mechanisms. */
@@ -369,6 +412,23 @@ const IMG = {
   c2pSingleCase: { src: c2pSingleCase, width: 1906, height: 1063 },
   c2pReworkOverview: { src: c2pReworkOverview, width: 2000, height: 460 },
   c2pImpactBoard: { src: c2pImpactBoard, width: 1960, height: 1520 },
+  i2pEntityGraph: { src: i2pEntityGraph, width: 2000, height: 1008 },
+  i2pDashboard: { src: i2pDashboard, width: 1441, height: 847 },
+  i2pEndToEnd: { src: i2pEndToEnd, width: 2000, height: 645 },
+  i2pTouchlessStatus: { src: i2pTouchlessStatus, width: 1179, height: 919 },
+  i2pStructureErrors: { src: i2pStructureErrors, width: 1600, height: 900 },
+  i2pCashDiscount: { src: i2pCashDiscount, width: 961, height: 350 },
+  i2pDuplicateInvoice: { src: i2pDuplicateInvoice, width: 2000, height: 1005 },
+  i2pDuplicateRejections: { src: i2pDuplicateRejections, width: 2000, height: 973 },
+  i2pDuplicateSingleCase: { src: i2pDuplicateSingleCase, width: 644, height: 512 },
+  i2pRechargeTriggered: { src: i2pRechargeTriggered, width: 583, height: 235 },
+  i2pRechargeOpen: { src: i2pRechargeOpen, width: 833, height: 239 },
+  i2pSecondApprovalMissing: { src: i2pSecondApprovalMissing, width: 1917, height: 847 },
+  i2pSecondApprovalLate: { src: i2pSecondApprovalLate, width: 1655, height: 1131 },
+  i2pSecondApprovalLateDetail: { src: i2pSecondApprovalLateDetail, width: 620, height: 379 },
+  i2pSplittingCandidates: { src: i2pSplittingCandidates, width: 2000, height: 815 },
+  i2pCrossCase: { src: i2pCrossCase, width: 2000, height: 876 },
+  i2pImpactBoard: { src: i2pImpactBoard, width: 1960, height: 1520 },
 };
 
 export const endToEndProcesses: EndToEndProcess[] = [
@@ -6931,6 +6991,1277 @@ export const endToEndProcesses: EndToEndProcess[] = [
         caseHeading: 'The full case description',
         caseText:
           'Event knowledge graph, process perspectives, Minerva questions, comparison groups, cross-case dependencies and the way from finding to improvement initiative – step by step in the Noreja Help Center (in German).',
+        caseCta: 'Read the case in the Help Center',
+      },
+    },
+  },
+  {
+    id: 'invoice-to-payment',
+    name: 'Invoice-to-Payment',
+    caseUrl: 'https://docs.noreja.com/de/article/invoice-to-payment-kreditorenbuchhaltung-im-fahrzeugleasing',
+    dateModified: '2026-12-29',
+    content: {
+      de: {
+        scenario: 'End-to-End-Prozess · Kreditorenbuchhaltung im Fahrzeugleasing',
+        metaTitle: 'Invoice-to-Payment: Kreditorenbuchhaltung im Leasing | Noreja',
+        metaDescription:
+          'Invoice-to-Payment im Fahrzeugleasing: Process Mining zeigt, wo trotz 70 % Touchless Geld verloren geht – bei Skonto, Dubletten und Weiterbelastung.',
+        keywords: [
+          'Invoice-to-Payment',
+          'Kreditorenbuchhaltung',
+          'Kreditorenprozess',
+          'Eingangsrechnungen',
+          'Rechnungseingangsprozess',
+          'Rechnungsprüfung',
+          'Rechnungsfreigabe',
+          'Touchless-Quote',
+          'Skonto',
+          'Skontoverlust',
+          'Zahlsperre',
+          'Doppelzahlung',
+          'Dublettenprüfung',
+          'Weiterbelastung',
+          'Vier-Augen-Prinzip',
+          'Fahrzeugleasing',
+          'Process Mining Kreditorenbuchhaltung',
+          'SAP FI',
+          'Event Knowledge Graph',
+          'Causal Process Mining',
+        ],
+        claim: '70 % Touchless. Trotzdem rund 137.000 € ungenutztes finanzielles Potenzial.',
+        tagline:
+          'Vom Rechnungseingang bis zur Zahlung und Weiterbelastung: Wie Process Intelligence zeigt, warum trotz schneller Rechnungsbearbeitung Geld an den Übergaben zwischen Workflow, Finanzbuchhaltung und Leasing verloren geht – und welche Maßnahmen genau dort ansetzen.',
+        definition:
+          'Invoice-to-Payment ist der End-to-End-Prozess von der eingehenden Lieferantenrechnung über Zuordnung, Prüfung und Freigabe bis zur Buchung und Zahlung. Im Fahrzeugleasing geht der Prozess darüber hinaus: Je nach Vertrag und Sachverhalt müssen Kostenanteile an Kunden, Versicherungen oder Garantiegeber weiterbelastet werden.',
+        definitionMore: [
+          'Eine Werkstattrechnung kann pünktlich bezahlt sein, während der zugehörige Kostenanteil nie weiterbelastet wird. Eine Dublette kann trotz formell erfolgreicher Prüfung bezahlt werden. Und eine Rechnung kann bereits freigegeben sein, aber durch eine nicht aufgehobene Zahlsperre ihr Skonto verlieren.',
+          'Die Ursachen liegen häufig an den Übergaben zwischen Rechnungseingang und Workflow, SAP-Finanzbuchhaltung und Leasingsystem. Noreja verbindet Rechnung, Fahrzeug, Vertrag, Buchung, Zahlung und Kostenanteil im Event Knowledge Graph. Damit lassen sich dieselben Daten aus unterschiedlichen fachlichen Perspektiven untersuchen, ohne die Beziehungen zwischen den Objekten aufzulösen.',
+          'Minerva nutzt dieses Prozesswissen, um aus Auffälligkeiten konkrete Ursachenhypothesen abzuleiten, sie anhand der Prozessdaten zu prüfen und die betroffenen Rechnungen nachvollziehbar zu identifizieren.',
+        ],
+        demoNote:
+          'Hinweis: Das Szenario basiert auf einem synthetischen Datensatz einer anonymisierten, fiktiven Leasinggesellschaft. Die Kreditorentabellen orientieren sich an SAP FI, der Workflow ist systemneutral. Die Kennzahlen illustrieren Analysewege und stellen keine Produktivkennzahlen eines Kunden dar; das ausgewiesene Potenzial ist keine garantierte Einsparung.',
+        definitionImage: {
+          ...IMG.i2pEntityGraph,
+          alt: 'Event Knowledge Graph der Kreditorenbuchhaltung: Aktivitäten aus den Workflow-Tabellen wf_document (Rechnung manuell oder digital eingegangen, E-Rechnung importiert, per OCR digitalisiert, OCR korrigiert, Lieferant zugeordnet, Rechnung abgelehnt), wf_assignment (Fahrzeug und Vertrag manuell oder automatisch zugeordnet), wf_check (formale, sachliche und wirtschaftliche Prüfung), wf_query (Rückfrage gestellt und beantwortet), wf_complaint (Beanstandung, Korrektur, Vollgutschrift) und wf_approval (Freigabe Stufe 1, Zweitfreigabe, automatische Freigabe), aus SAP FI BKPF, BSEG und REGUH (vorerfasst, gebucht, Kontierung geändert, Zahlsperre gesetzt und aufgehoben, Sperrgrund beseitigt, Zahlung und Zahllauf) sowie cost_allocation und recharge_trigger (Kostenträger Kunde, Versicherung, Garantie oder andere bestimmt, Weiterbelastung angestoßen)',
+          caption:
+            'Event Knowledge Graph des Invoice-to-Payment-Prozesses: Rechnung, Fahrzeug, Vertrag, Buchung, Zahlung und Kostenanteile bleiben miteinander verbunden. Die Kreditorentabellen orientieren sich an SAP FI, der Workflow ist systemneutral.',
+        },
+
+        keyFacts: [
+          {
+            value: '1.800',
+            label: 'Eingangsrechnungen',
+            detail: '300 Fahrzeuge, 35 Kunden und 56 Lieferanten im Jahr 2025',
+          },
+          {
+            value: '70 %',
+            label: 'Touchless-Quote',
+            detail: '1.183 von 1.691 gebuchten Rechnungen nach der Demo-Definition',
+          },
+          {
+            value: '8,7 Tage',
+            label: 'Liegezeit nach beseitigtem Sperrgrund',
+            detail: 'Team Schaden, andere Teams 0,7 bis 1,1 Tage',
+          },
+          {
+            value: '15',
+            label: 'Doppelt bezahlte Rechnungen',
+            detail: '16.773 € brutto',
+          },
+          {
+            value: '115.502 €',
+            label: 'Nicht weiterbelastete Beträge',
+            detail: 'Überfällige Anstöße und falsche Kostenträgerzuordnung',
+          },
+          {
+            value: '137.129 €',
+            label: 'Identifiziertes finanzielles Potenzial',
+            detail:
+              'Nicht weiterbelastete Beträge, Doppelzahlungen brutto und als vermeidbar eingestufter Skontoverlust; keine nachgewiesene Einsparung',
+          },
+        ],
+        keyFactsImage: {
+          ...IMG.i2pDashboard,
+          alt: 'Management-Dashboard „Eingangsrechnungen im Quartalsvergleich“ für Q1–Q4 2025: 1.800 Rechnungseingänge, 21,0 Tage Ø beobachtete Gesamtlaufzeit, 1.691 gebuchte Rechnungen (93,9 %) und 65,7 % touchless bezogen auf alle Eingänge (1.183 von 1.800); Tabellen zu Gesamtentwicklung mit einer Buchungsquote von 95,8 % in Q1 bis 90,2 % in Q4, Laufzeiten im Quartalsvergleich mit 16,5 Tagen in Q4, Abwicklungsarten und Touchless-Anteil je Quartal, Detailvergleich der Prozessschritte (Zahlsperre bis Sperrgrund beseitigt Ø 5 Tage) und Zahlung (Buchung bis Zahlungsausführung Ø 12 Tage 9 Std. 33 Min.)',
+          caption:
+            'Das Quartalsdashboard zeigt die Entwicklung von Touchless-Quote, Laufzeiten, Buchungsquote und Zahlung – nicht jedoch die Ursachen der finanziellen Auffälligkeiten. Es bezieht die Touchless-Quote auf alle 1.800 Eingänge (65,7 %), die Kennzahl oben auf die 1.691 gebuchten Rechnungen (70 %).',
+        },
+        keyFactsText: [
+          'Die Management-Kennzahlen zeigen zunächst einen gut funktionierenden Prozess: Die Touchless-Quote bleibt über die Quartale stabil. Im Durchschnitt vergehen rund zwölf Tage von Buchung bis Zahlung. Im vierten Quartal sinkt die beobachtete Gesamtlaufzeit, gleichzeitig geht die Buchungsquote zurück. Noch offene Rechnungen am Stichtag können diesen Vergleich beeinflussen.',
+          'Eine gute Durchlaufzeit oder Freigabequote allein beantwortet noch nicht, ob die Rechnung wirtschaftlich richtig verarbeitet wurde. Entscheidend ist, an welcher Übergabe ein Anspruch, eine Kontrolle oder eine rechtzeitige Zahlung verloren geht.',
+        ],
+
+        phasesHeading: 'Der Prozess in drei Phasen',
+        phasesLead:
+          'Die Rechnung durchläuft Rechnungseingang und Workflow, die SAP-Finanzbuchhaltung und das Leasingsystem. Sie wird zugeordnet, geprüft, freigegeben, gebucht und bezahlt – und parallel müssen weiterbelastungspflichtige Kostenanteile bestimmt und an den richtigen Empfänger übergeben werden.',
+        phasesImage: {
+          ...IMG.i2pEndToEnd,
+          alt: 'Prozessperspektive Invoice-to-Payment: Rechnung eingegangen, Rechnungspositionen angelegt, manuell eingegangen und per OCR digitalisiert (gegebenenfalls OCR korrigiert) oder digital eingegangen und als E-Rechnung importiert, Lieferant manuell oder automatisch zugeordnet, gegebenenfalls Rückfrage gestellt und beantwortet, Fahrzeug und Vertrag zugeordnet; formale, sachliche und wirtschaftliche Prüfung; Rechnung vorerfasst oder abgelehnt mit Information an den Lieferanten, Korrektur oder Vollgutschrift eingegangen; Freigabe Stufe 1 mit Zweitfreigabe oder automatische Freigabe; Rechnung gebucht, gegebenenfalls Zahlsperre gesetzt, Sperrgrund beseitigt und Zahlsperre aufgehoben, Zahlung und Zahllauf ausgeführt; parallel Kostenträger Kunde, Versicherung, Garantie oder andere bestimmt und Weiterbelastung angestoßen',
+          caption:
+            'Die End-to-End-Perspektive verbindet Rechnungseingang, Prüfung und Zahlung mit dem parallel verlaufenden Weiterbelastungsprozess.',
+        },
+        phases: [
+          {
+            title: 'Eingang & Zuordnung',
+            summary:
+              'Rechnungen von Werkstätten, Reifenpartnern, Pannendiensten und anderen Lieferanten kommen über Papier/PDF oder strukturierte E-Rechnungen an. Anschließend werden Lieferant, Fahrzeug und Leasingvertrag zugeordnet. Fehlen Fahrzeug-Identnummer (FIN), Kennzeichen oder andere Angaben, kann eine manuelle Zuordnung notwendig sein.',
+            steps: [
+              'Rechnung eingegangen',
+              'Rechnungsdaten übernommen, gegebenenfalls OCR korrigiert',
+              'Fahrzeug und Vertrag zugeordnet',
+              'Rechnung zur Prüfung weitergeleitet',
+            ],
+            objects: ['Eingangsrechnung', 'Lieferant', 'Rechnungsposition', 'Fahrzeug', 'Leasingvertrag'],
+            question:
+              'Wo entstehen unvollständige oder falsche Zuordnungen, die später Zahlung oder Weiterbelastung beeinflussen?',
+          },
+          {
+            title: 'Prüfung & Freigabe',
+            summary:
+              'Die Rechnung wird fachlich geprüft, vorerfasst und freigegeben. Bei Beanstandungen oder Rückfragen entstehen zusätzliche Schritte. Nach der internen Freigaberegel des Demo-Szenarios benötigen Rechnungen ab der Schwelle von 5.000 € netto eine zweite Freigabe.',
+            steps: [
+              'Formale/rechnerische, sachliche und wirtschaftliche Prüfung vorgenommen',
+              'Gegebenenfalls Rückfrage oder Korrektur bearbeitet',
+              'Rechnung vorerfasst',
+              'Erstfreigabe erteilt',
+              'Falls erforderlich Zweitfreigabe erteilt',
+            ],
+            objects: ['Rechnung', 'Prüfung', 'Beanstandung', 'Freigabe', 'Buchhaltungsbeleg'],
+            question:
+              'Welche Eingriffe sind fachlich notwendig – und welche erzeugen vermeidbare Wartezeit, Nacharbeit oder Kontrolllücken?',
+          },
+          {
+            title: 'Buchung, Zahlung & Weiterbelastung',
+            summary:
+              'Die Rechnung wird in SAP FI gebucht und gegebenenfalls mit einer Zahlsperre versehen. Sobald die Voraussetzungen erfüllt sind, kann die Zahlung erfolgen: über einen gemeinsamen Zahllauf, einzeln oder per Lastschrift. Parallel müssen weiterbelastungspflichtige Kostenanteile bestimmt und an den richtigen Empfänger übergeben werden.',
+            steps: [
+              'Rechnung gebucht',
+              'Gegebenenfalls Sperrgrund beseitigt und Zahlsperre aufgehoben',
+              'Zahlung ausgeführt',
+              'Kostenanteile bestimmt und Weiterbelastung an Kunde, Versicherung oder Garantie angestoßen',
+            ],
+            objects: ['Buchung', 'Zahlsperre', 'Zahlung', 'Zahllauf', 'Kostenanteil', 'Kostenträger', 'Weiterbelastung'],
+            question:
+              'Ist die Rechnung nur bezahlt – oder sind auch alle wirtschaftlich relevanten Folgeprozesse vollständig und richtig angestoßen?',
+          },
+        ],
+        objectsNote:
+          'Ein Geschäftsfall ist hier mehr als die einzelne Rechnung: Ein Kostenanteil hat seine eigene Frist, ein Zahllauf verbindet mehrere Rechnungen, ein Fahrzeug mehrere Leistungen. Erst wenn diese Objekte mit ihren Beziehungen erhalten bleiben, lässt sich jedes Finding bis zur betroffenen Rechnung, Zahlung oder zum einzelnen Kostenanteil zurückverfolgen.',
+
+        statusOverview: {
+          heading: 'Was läuft glatt, was ist erledigt und was hängt?',
+          lead: [
+            'Eine fehlende Buchung ist nicht automatisch ein Fehler. Eine abgelehnte Dublette oder eine vollständig gutgeschriebene Rechnung kann fachlich abgeschlossen sein. Ein offener Vorgang kann regulär in Bearbeitung sein oder tatsächlich feststecken.',
+          ],
+          table: {
+            caption: 'Rechnungsstatus zum Stichtag 31.12.2025',
+            head: ['Beobachtung', 'Anzahl', 'Bezugsgröße'],
+            rows: [
+              ['Gebuchte Rechnungen', '1.691', '93,9 % aller Eingänge'],
+              ['Touchless gebucht', '1.183', '70,0 % der gebuchten Rechnungen'],
+              ['Fachlich ohne Buchung erledigt', '51', '2,8 % aller Eingänge'],
+              ['Hängende Fälle im Minerva-Bericht', '50', '2,8 % aller Eingänge'],
+              ['Davon Rückfrage ohne Antwort', '23', 'Teilmenge der 50'],
+              ['Davon Zahlsperre noch aktiv', '27', 'Teilmenge der 50'],
+            ],
+          },
+          notes: [
+            'Touchless bedeutet hier: gebucht ohne OCR-Korrektur, Rückfrage, Zahlsperre oder Kontierungsänderung nach der Freigabe. Manuelle Zuordnung und Freigabe sind nach dieser Definition weiterhin möglich. Die Kennzahl bezeichnet daher nicht zwingend eine vollständig automatisierte Verarbeitung.',
+            'Die 50 hängenden Fälle beziehen sich auf offene Rückfragen und Zahlsperren in der Minerva-Auswertung; offene Beanstandungen sind nicht enthalten. Die Statuszeilen bilden keine vollständige disjunkte Aufteilung aller Eingänge.',
+          ],
+          text: [
+            'Im Prozessgraphen werden Abweichungen als unterschiedliche Muster erkennbar: 86 Rechnungen mit Rückfrage, 77 mit wiederholter sachlicher Prüfung, 34 mit Zahlung vor Freigabe sowie 23 weiterhin aktive Zahlsperren trotz beseitigtem Grund. Diese Muster liefern Ansatzpunkte für die tiefergehende Analyse.',
+          ],
+          images: [
+            {
+              ...IMG.i2pTouchlessStatus,
+              alt: 'Minerva-Auswertung des Rechnungsstatus: 1.183 Touchless-Rechnungen (69,96 % von 1.691 gebuchten Rechnungen); 51 fachlich ohne Buchung und Zahlung erledigte Rechnungen (2,83 % von 1.800), davon 39 abgelehnt mit Information an den Lieferanten, 6 Vollgutschriften und 6 in der Freigabe Stufe 1 abgelehnt; 50 blockierte Rechnungen (2,78 %), davon 23 Rückfragen ohne Antwort, 23 aktive Zahlsperren trotz beseitigtem Sperrgrund und 4 Zahlsperren mit noch nicht beseitigtem Grund; Empfehlung, zuerst die 23 Fälle mit beseitigtem Sperrgrund zu prüfen',
+              caption:
+                'Minerva unterscheidet touchless gebuchte, fachlich erledigte und hängende Rechnungen mit ihren jeweiligen Bezugsgrößen.',
+            },
+            {
+              ...IMG.i2pStructureErrors,
+              alt: 'Prozessgraph in den drei Phasen Eingang und Zuordnung, Prüfung und Freigabe sowie Buchung, Zahlung und Weiterbelastung mit markierten Mustern: PDF und E-Rechnung als Eingangswege, 86 Rechnungen mit Rückfrage (gehäuft ohne FIN), 77 Rechnungen sachlich zweimal geprüft, 34 Rechnungen vor der Freigabe bezahlt, Kontierung nach der Freigabe geändert, Kostenanteile ohne Weiterbelastung (193 Anteile) und 23 Zahlsperren, deren Grund beseitigt ist',
+              caption:
+                'Zusätzliche Schritte, Wiederholungen, falsche Reihenfolgen und blockierte Übergaben werden als eigene Prozessmuster sichtbar.',
+            },
+          ],
+        },
+
+        findingsHeading: 'Vier Findings entlang des Prozesses',
+        findingsLead:
+          'Vier typische Managementfragen führen von auffälligen Kennzahlen zu konkreten Prozesszusammenhängen. Jede Analyse zeigt, was ein isoliertes Reporting übersieht, wie Noreja die relevanten Objekte und Ereignisse verbindet und an welcher Stelle eine Maßnahme ansetzen kann.',
+        findings: [
+          {
+            area: 'Skonto',
+            title: 'Der größte Zeitunterschied entsteht nach der Freigabe',
+            metric: '4.854 €',
+            metricLabel: 'als vermeidbar eingestufter Skontoverlust im Demo-Datensatz – 167 von 893 skontofähigen Rechnungen ohne Skonto bezahlt',
+            text: [
+              'Von 893 skontofähigen Rechnungen werden 167 ohne Skonto bezahlt. Die naheliegende Vermutung: Die Prüfung dauert zu lange.',
+              'Die getrennte Betrachtung von Freigabe und Zahlung zeichnet ein anderes Bild: Bis zur letzten Freigabe unterscheiden sich die Laufzeiten nur um 18 Stunden; danach warten Rechnungen mit verpasstem Skonto fast 15 Tage länger.',
+            ],
+            table: [
+              {
+                caption: 'Skontonutzung im Demo-Jahr 2025',
+                head: ['Kennzahl', 'Ergebnis'],
+                rows: [
+                  ['Skontofähige Rechnungen', '893'],
+                  ['Ohne Skonto', '167 (18,7 %)'],
+                  ['Nicht gezogenes Skonto', '5.466 €'],
+                  ['Bewusst akzeptierter Verzicht durch Monatslauf', '612 €'],
+                  ['Als vermeidbar eingestuft', '4.854 €'],
+                ],
+              },
+              {
+                caption: 'Ø Laufzeit je Rechnung: Skonto verpasst (167) gegenüber Skonto genutzt (726)',
+                head: ['Messstrecke', 'Skonto verpasst', 'Skonto genutzt', 'Unterschied'],
+                rows: [
+                  ['Eingang → erste Freigabe', '4 Tage 13 Std.', '3 Tage 21 Std.', '16 Std.'],
+                  ['Eingang → letzte Freigabe', '4 Tage 17 Std.', '3 Tage 23 Std.', '18 Std.'],
+                  ['Letzte Freigabe → Zahlung', '21 Tage 7 Std.', '6 Tage 11 Std.', '14 Tage 20 Std.'],
+                  ['Eingang → Zahlung', '25 Tage 23 Std.', '10 Tage 10 Std.', '15 Tage 14 Std.'],
+                ],
+              },
+            ],
+            shift: {
+              from: 'Wie beschleunigen wir die Rechnungsprüfung?',
+              to: 'Worauf warten bereits freigegebene Rechnungen, die ihr Skonto verpassen?',
+            },
+            image: {
+              ...IMG.i2pCashDiscount,
+              alt: 'Minerva-Tabelle zum Skontoverlust: Rechnungseingang bis erste Freigabe 4 Tage 13 Std. bei verlorenem Skonto (167 Rechnungen) gegenüber 3 Tagen 21 Std. bei gezogenem Skonto (726 Rechnungen), bis zur letzten Freigabe 4 Tage 17 Std. gegenüber 3 Tagen 23 Std., letzte Freigabe bis Zahlung 21 Tage 7 Std. gegenüber 6 Tagen 11 Std. (14 Tage 20 Std. länger), Rechnungseingang bis Zahlung 25 Tage 23 Std. gegenüber 10 Tagen 10 Std. (15 Tage 14 Std. länger)',
+              caption:
+                'Skonto verpasst oder genutzt: Der größte Laufzeitunterschied liegt zwischen der letzten Freigabe und der Zahlung.',
+            },
+            deepDive: {
+              title: 'Ursachenbild: Der Sperrgrund ist beseitigt, die Sperre bleibt',
+              text: [
+                'Im Team Schaden vergehen nach Beseitigung des Sperrgrundes durchschnittlich 8,7 Tage bis zur Aufhebung der Zahlsperre; in den anderen Teams sind es 0,7 bis 1,1 Tage. Alle 48 skontofähigen Fälle der betrachteten Bearbeitergruppe Schaden verpassen das Skonto.',
+                'Ein Einzelfall macht den Zusammenhang nachvollziehbar: Eine Rechnung über 10.000 € mit 200 € Skonto geht am 26. Januar ein. Der Sperrgrund ist am 2. Februar beseitigt. Zwei Zahlläufe wären vor der Skontofrist am 9. Februar möglich gewesen. Die Sperre wird jedoch erst am 10. Februar aufgehoben.',
+                'Ein reiner Durchlaufzeitvergleich würde zu einer weiteren Beschleunigung der Prüfung verleiten. Noreja verknüpft Freigabe, Buchung, Sperrgrund, Sperraufhebung, Skontofrist und Zahllauf. Dadurch lässt sich eine fachlich noch notwendige Sperre von einer liegen gebliebenen Sperre unterscheiden und der verpasste Zahlungstermin im Einzelfall nachvollziehen.',
+              ],
+            },
+            note: {
+              title: 'Vom Ursachenbild zur Maßnahme',
+              text: 'Der gezielte Hebel ist, die Zahlsperre nach dokumentierter Beseitigung ihres Grundes zeitnah aufzuheben. Die Wirkung lässt sich über die Liegezeit nach Sperrgrundbeseitigung je Team sowie den Anteil rechtzeitig genutzter Skontomöglichkeiten messen.',
+            },
+          },
+          {
+            area: 'Dubletten',
+            title: 'Die Prüfung funktioniert – aber die Rechnungsperspektive hat Grenzen',
+            metric: '15',
+            metricLabel: 'Doppelzahlungen über 16.773 € brutto – erst durch die Verknüpfung von Rechnungen am selben Fahrzeug erkennbar',
+            text: [
+              'Die vorhandene Dublettenprüfung stoppt 22 verdächtige Rechnungen im Bruttowert von 24.081 €. Darunter sind 18 exakte Dubletten, eine Leistungsdublette und drei Verdachtsfälle ohne passende erste Rechnung. Nicht jede abgelehnte Rechnung ist somit eine bestätigte Doppelabrechnung.',
+              'Ein Vergleich über Fahrzeug und Leistung deckt weitere Fälle auf: Eine Werkstatt kann dieselbe Leistung mit abweichender Rechnungsnummer oder über einen anderen Rechnungskanal erneut abrechnen.',
+              'Für den Vergleich untersucht Minerva alle 300 Fahrzeuge. Die Prüfkriterien sind gleiche Leistung, gleicher Nettobetrag und Leistungsdaten innerhalb von drei Tagen; die frühere Rechnung darf nicht abgelehnt worden sein und für die spätere muss eine Zahlung dokumentiert sein. Gezählt wird nur die später eingegangene Rechnung; Tankkarten-Sammelrechnungen und Fahrzeugkäufe sind ausgeschlossen.',
+            ],
+            table: {
+              caption: 'Bestehende Dublettenprüfung und Fahrzeugvergleich',
+              head: ['Ergebnis', 'Anzahl', 'Betrag brutto'],
+              rows: [
+                ['Gestoppte Dublettenverdachtsfälle', '22', '24.081 €'],
+                ['Identifizierte doppelt bezahlte Rechnungen', '15', '16.773 €'],
+              ],
+            },
+            shift: {
+              from: 'Haben zwei Rechnungen dieselbe Nummer?',
+              to: 'Wurde dieselbe Leistung am selben Fahrzeug mehrfach abgerechnet und bezahlt, auch wenn die Rechnungsnummer abweicht?',
+            },
+            image: {
+              ...IMG.i2pDuplicateInvoice,
+              alt: 'Prozessgraph der Rechnungsperspektive, gefiltert auf die Ablehnungsgründe „Rechnung bereits erfasst“ und „Leistung bereits abgerechnet“: 22 Rechnungen laufen über Fahrzeug- und Vertragszuordnung und die formale, sachliche und wirtschaftliche Prüfung zu „Rechnung abgelehnt“ und „Lieferant informiert“; Detailpanel mit Bruttobeträgen (Summe 24.080,92 €, Ø 1.094,59 €) und Rechnungsarten; daneben die Minerva-Auswertung aller Ablehnungen nach Prüfschritt und dokumentiertem Grund',
+              caption:
+                'Rechnungsperspektive: Die bestehende Prüfung stoppt 22 Dublettenverdachtsfälle über 24.081 € brutto.',
+            },
+            extraImages: [
+              {
+                ...IMG.i2pDuplicateRejections,
+                alt: 'Minerva-Tabelle „Rechnungsablehnungen: Gründe, Lieferanten und Bruttobeträge“: 21 Rechnungen mit dem Grund „Rechnung bereits erfasst“ über 21.594,41 € brutto bei elf Lieferanten, darunter zwei Werkstätten mit je fünf Belegen, und eine Rechnung mit dem Grund „Leistung bereits abgerechnet“ über 2.486,51 €; Gesamtsumme 22 Rechnungen über 24.080,92 €',
+                caption:
+                  'Die gestoppten Verdachtsfälle nach Lieferant: 21 Rechnungen als „bereits erfasst“, eine als „Leistung bereits abgerechnet“ abgelehnt – nicht jede davon ist eine bestätigte Doppelabrechnung.',
+              },
+            ],
+            deepDive: {
+              title: 'Einzelfall: dieselben Bremsen, zweimal bezahlt',
+              text: [
+                'Für Fahrzeug 135 wird eine Bremsenreparatur zunächst als XRechnung (RE-4711) und später unter neuer Nummer (RE-4890) als PDF abgerechnet. Beide Rechnungen über jeweils 380 € netto werden bezahlt. Auf dem zweiten Beleg fehlen Kennzeichen und FIN; die manuelle Zuordnung führt zudem zum falschen Leasingvertrag.',
+                '79 % der im Demo-Datensatz identifizierten Dubletten stammen von Lieferanten, die beide Rechnungskanäle verwenden. Das ist ein Hinweis auf ein kanalübergreifendes Risiko, kein Nachweis, dass der Eingangskanal allein die Doppelzahlung verursacht.',
+                'Die bestehende Prüfung erkennt Übereinstimmungen einzelner Rechnungsmerkmale. Noreja erweitert diese Sicht durch die fachlichen Beziehungen zwischen Rechnung, Fahrzeug, Leistung und Vertrag. Minerva kann damit mögliche Leistungsdubletten auch bei einer neuen Rechnungsnummer identifizieren und die Originalrechnung mit der späteren Rechnung vergleichen.',
+              ],
+              images: [
+                {
+                  ...IMG.i2pDuplicateSingleCase,
+                  alt: 'Minerva-Vergleich zweier Rechnungen desselben Lieferanten zum Fahrzeug mit dem Kennzeichen K-UR 2977: Original RE-4711 und doppelt bezahlte Rechnung RE-4890 für „Bremsen erneuert“, Leistungsdatum 03.05. und 04.05.2025, Eingang am 22.05.2025 als XRechnung und am 15.06.2025 als PDF, jeweils 380,00 € netto bzw. 452,20 € brutto, beide gebucht und am 20.06. bzw. 11.07.2025 bezahlt',
+                  caption:
+                    'Zwei Rechnungsnummern und zwei Eingangskanäle betreffen dieselbe Bremsenreparatur am Fahrzeug 135.',
+                },
+              ],
+            },
+            note: {
+              title: 'Vom Ursachenbild zur Maßnahme',
+              text: 'Der Hebel ist eine kanalübergreifende Dublettenprüfung mit Fahrzeug- und Leistungsbezug. Nach der Umsetzung wird gemessen, wie viele tatsächliche Dubletten vor der Zahlung erkannt werden und ob berechtigte Rechnungen weiterhin ohne unnötige Verzögerung verarbeitet werden.',
+            },
+          },
+          {
+            area: 'Weiterbelastung',
+            title: 'Die Rechnung ist bezahlt. Der Kostenanteil fehlt trotzdem.',
+            metric: '8,8 %',
+            metricLabel: 'der fälligen Weiterbelastungsanteile ohne Anstoß – 137 von 1.564 Anteilen über 103.999 €',
+            text: [
+              'Ein Leasingunternehmen bezahlt bestimmte Leistungen zunächst selbst und belastet den entsprechenden Vertragsanteil anschließend an Kunde, Versicherung oder Garantie weiter. Ob dieser Anstoß erfolgt, ist in einer reinen Kreditorenperspektive nicht ersichtlich. Von 110 Rechnungen mit fehlendem Anstoß waren zum Stichtag bereits 107 bezahlt. Aus Sicht der Kreditorenbuchhaltung konnte der Vorgang somit erfolgreich erscheinen, obwohl im Folgeprozess ein finanzieller Anspruch offenblieb.',
+              'Im Demo-Datensatz wurden insgesamt 1.480 Weiterbelastungen über 967.008 € angestoßen. Angestoßen bedeutet nicht automatisch, dass der Betrag bereits eingegangen ist. Zum Stichtag waren 1.564 Kostenanteile gemäß den hinterlegten Demo-Fristen fällig. Bei 137 fehlt der Anstoß.',
+              'Zusätzlich identifiziert die Analyse 11.503 € durch eine falsche Kostenträgerzuordnung. Damit ergibt sich ein nicht korrekt weiterbelastetes Gesamtvolumen von rund 115.502 €. Ob diese Beträge noch eingezogen werden können, ist gesondert zu prüfen.',
+            ],
+            table: {
+              caption: 'Fällige Kostenanteile zum Stichtag 31.12.2025 nach Kostenträger',
+              head: ['Kostenträger', 'Fällige Anteile', 'Ohne Anstoß', 'Offener Betrag'],
+              rows: [
+                ['Kunde', '1.261', '102', '39.290,62 €'],
+                ['Versicherung', '273', '32', '61.699,09 €'],
+                ['Garantie', '30', '3', '3.009,19 €'],
+                ['Gesamt', '1.564', '137', '103.998,90 €'],
+              ],
+            },
+            shift: {
+              from: 'Sind alle Lieferantenrechnungen bezahlt?',
+              to: 'Welche fälligen Kostenanteile wurden noch nicht angestoßen oder einem falschen Kostenträger zugeordnet?',
+            },
+            image: {
+              ...IMG.i2pRechargeTriggered,
+              alt: 'Minerva-Tabelle: In der ungefilterten Perspektive wurden 1.480 Weiterbelastungen über 967.008,11 € angestoßen – 1.193 an Kunden (463.557,83 €), 258 an Versicherungen (471.975,48 €) und 29 an Garantiegeber (31.474,80 €)',
+              caption:
+                'Angestoßene Weiterbelastungen nach Kostenträger: 1.480 Anstöße über 967.008 € – angestoßen heißt noch nicht eingegangen.',
+            },
+            extraImages: [
+              {
+                ...IMG.i2pRechargeOpen,
+                alt: 'Minerva-Tabelle zu Kostenanteilen mit Frist bis einschließlich 31.12.2025: Bei 1.427 von 1.564 Anteilen (91,24 %) wurde die Weiterbelastung angestoßen; offen sind 102 Kundenanteile (39.290,62 €), 32 Versicherungsanteile (61.699,09 €) und 3 Garantieanteile (3.009,19 €), zusammen 137 Anteile über 103.998,90 €',
+                caption:
+                  'Fällige, aber nicht angestoßene Anteile: 137 offene Kostenanteile über 103.999 € – der größte Betrag entfällt auf Versicherungsanteile.',
+              },
+            ],
+            deepDive: {
+              title: 'Ursachenbild: Manuelle Zuordnung als Risikosignal',
+              text: [
+                'Bei manueller Zuordnung fehlt in 35,4 % der betrachteten Fälle der Weiterbelastungsanstoß, bei automatischer Zuordnung in 6,7 % – gut fünfmal so häufig. Der Vergleich lenkt den Blick auf die Schnittstelle zwischen Fahrzeug-/Vertragszuordnung und Weiterbelastung. Welche konkreten Arbeitsschritte den fehlenden Anstoß verursachen, muss anhand der Einzelfälle und gegebenenfalls unterschiedlicher Vertrags- und Rechnungsarten weiter geklärt werden.',
+                'Noreja verbindet die Rechnung mit Position, Vertrag, Kostenanteil, Kostenträger und dem Weiterbelastungsereignis. Jeder Anteil behält seine eigene Frist und wird nur einmal gezählt. Minerva kann deshalb die fehlenden Anstöße nach Kostenträger aufschlüsseln, noch nicht fällige Anteile abgrenzen und die Zuordnungsart als möglichen Einflussfaktor untersuchen.',
+              ],
+            },
+            note: {
+              title: 'Vom Ursachenbild zur Maßnahme',
+              text: 'Der gezielte Hebel ist ein kontrollierter Pflichtanstoß für weiterbelastungspflichtige Kostenanteile bei manueller Zuordnung. So wird die Übergabe abgesichert, anstatt alle Rechnungen langsamer zu bearbeiten. Als Wirkungskriterien dienen die fristgerechte Anstoßquote je Zuordnungsart, die korrekte Kostenträgerzuordnung und das überfällige offene Volumen.',
+            },
+          },
+          {
+            area: 'Vier-Augen-Prinzip',
+            title: '100 % freigegeben heißt nicht 100 % regelkonform',
+            metric: '5',
+            metricLabel: 'Rechnungen ab 5.000 € netto ohne erforderliche Zweitfreigabe – vier davon bereits bezahlt',
+            text: [
+              'Die formale Freigabequote der gebuchten Rechnungen liegt bei 100 %. Dennoch fehlen bei fünf Rechnungen ab 5.000 € netto die erforderlichen Zweitfreigaben. Vier dieser Rechnungen sind bereits bezahlt.',
+              'Bei weiteren vier Rechnungen über insgesamt 119.579 € netto ist die Zweitfreigabe dokumentiert – aber erst zwei bis drei Tage nach der Zahlung.',
+            ],
+            table: {
+              caption: 'Kontrollmuster rund um die Freigabegrenze von 5.000 € netto',
+              head: ['Kontrollmuster', 'Auffällige Fälle', 'Fachliche Einordnung'],
+              text: true,
+              rows: [
+                ['Zweitfreigabe fehlt', '5 Rechnungen', 'Vorgesehene Kontrolle nicht dokumentiert'],
+                ['Zahlung vor Zweitfreigabe', '4 Rechnungen', 'Kontrolle in falscher Reihenfolge'],
+                ['Mögliche Aufteilung von Rechnungen', '6 Rechnungspaare', 'Prüfkandidaten, kein Nachweis absichtlicher Umgehung'],
+              ],
+            },
+            shift: {
+              from: 'Wurde eine Rechnung freigegeben?',
+              to: 'Bei welchen Rechnungen ab 5.000 € netto fehlt die Zweitfreigabe – und welche wurden bezahlt, bevor sie erfolgte?',
+            },
+            image: {
+              ...IMG.i2pSecondApprovalMissing,
+              alt: 'Noreja Analyzer mit den Filtern Nettobetrag ab 5.000 €, „Rechnung gebucht“ und nicht „Zweitfreigabe“: Prozessgraph von fünf gebuchten Rechnungen über formale, sachliche und wirtschaftliche Prüfung, Vorerfassung und Freigabe (Stufe 1) zur Buchung, die Zweitfreigabe ist ausgegraut; Minerva-Antwort: Bei allen fünf Rechnungen zwischen 5.210 € und 47.848 € netto ist die Erstfreigabe dokumentiert, die vorgeschriebene Zweitfreigabe fehlt, in vier Fällen ist auch eine Zahlung dokumentiert',
+              caption: 'Bei fünf gebuchten Rechnungen ab 5.000 € netto fehlt die erforderliche Zweitfreigabe.',
+            },
+            extraImages: [
+              {
+                ...IMG.i2pSecondApprovalLate,
+                alt: 'Prozessgraph der 153 Rechnungen mit Zweitfreigabe, mit aktivierten Fehlermustern für Reihenfolgefehler und Auslassungen: rot eingezeichnete Kanten zwischen Freigabe (Stufe 1), Zweitfreigabe, Buchung, Zahlung und Weiterbelastung markieren Übergänge entgegen der vorgesehenen Freigabesequenz',
+                caption: 'Reihenfolgefehler im Prozessgraphen: Rote Kanten zeigen Übergänge entgegen der vorgesehenen Freigabesequenz.',
+              },
+              {
+                ...IMG.i2pSecondApprovalLateDetail,
+                alt: 'Minerva-Tabelle: Bei vier Rechnungen wurde die Zweitfreigabe erst nach der Zahlung erfasst – Zahlungen am 03.02., 17.03., 15.04. und 04.12.2025, die Zweitfreigabe jeweils zwei bis drei Tage später; zusammen 119.579,00 € netto bzw. 142.299,01 € brutto',
+                caption:
+                  'Vier Rechnungen über zusammen 119.579 € netto wurden bezahlt, bevor die erforderliche Zweitfreigabe dokumentiert war.',
+              },
+            ],
+            deepDive: {
+              title: 'Die Freigabegrenze endet nicht an der einzelnen Rechnung',
+              text: [
+                'Sechs Rechnungspaare betreffen jeweils dasselbe Fahrzeug, denselben Lieferanten und denselben Kalendermonat. Jeder Beleg liegt einzeln unter 5.000 € netto, zusammen erreichen oder überschreiten sie die Grenze. Keiner der zwölf Belege enthält eine Zweitfreigabe. Ein Paar ähnelt einer möglichen Doppelabrechnung; fünf Paare werden als mögliche Splitting-Konstellationen eingeordnet.',
+                'Beispiel: Für Fahrzeug 216 werden am 26. und 27. Juni zwei Rechnungen über 4.338,24 € und 2.841,71 € gestellt. Zusammen ergeben sie 7.179,95 € netto. Ob beide Belege eine einheitliche Leistung betreffen, muss fachlich geprüft werden. Ein Muster dieser Art ist ein Prüfauftrag, kein Beweis für Betrug oder absichtliche Regelumgehung.',
+                'Noreja unterscheidet im Prozessgraphen zwischen einer fehlenden Freigabe und einer Freigabe in falscher Reihenfolge. Die Fahrzeugperspektive macht zusätzlich mehrere zusammenhängende Rechnungen gemeinsam überprüfbar. Damit kann Minerva sowohl die Einhaltung der Freigaberegel pro Rechnung als auch fallübergreifende Prüfmuster untersuchen. Warum eine Kontrolle organisatorisch umgangen oder verspätet erfasst wurde, ist gesondert zu klären.',
+              ],
+              images: [
+                {
+                  ...IMG.i2pSplittingCandidates,
+                  alt: 'Prozessgraph der sechs ausgewählten Fahrzeugfälle und Minerva-Tabelle mit sechs prüfenswerten Rechnungsgruppen: je zwei Rechnungen desselben Lieferanten zum selben Fahrzeug im selben Kalendermonat, einzeln unter 5.000 € netto, zusammen zwischen 5.459,50 € und 8.843,72 € netto, meist mit fortlaufenden Rechnungsnummern und dem Vermerk „Reparatur Teil 2“; eine Gruppe mit gleicher Leistung und gleichem Betrag als mögliche Doppelabrechnung; für keinen der zwölf Belege ist eine Zweitfreigabe dokumentiert',
+                  caption:
+                    'Sechs auffällige Rechnungspaare am selben Fahrzeug liefern Prüfkandidaten, keinen Nachweis von Rechnungssplitting.',
+                },
+              ],
+            },
+            note: {
+              title: 'Vom Ursachenbild zur Maßnahme',
+              text: 'Der gezielte Hebel ist die Überwachung der erforderlichen Freigabesequenz und eine fachliche Prüfung auffälliger Rechnungspaare. Gemessen wird, ob erforderliche Zweitfreigaben vor der Zahlung vorliegen und wie die Prüfkandidaten abschließend eingeordnet werden.',
+            },
+          },
+        ],
+
+        levers: {
+          heading: 'Wo die größten finanziellen Hebel liegen',
+          lead:
+            'Die Demo zeigt, dass selbst bei 70 % Touchless-Abwicklung finanzielle Auffälligkeiten bestehen bleiben. Die identifizierten Beträge ergeben folgende Größenordnung.',
+          columns: ['Bereich', 'Einordnung', 'Möglicher Hebel', 'Betrag'],
+          rows: [
+            {
+              area: 'Weiterbelastung',
+              statement: 'Fehlender fristgerechter Anstoß und falscher Kostenträger',
+              lever: 'Pflichtanstoß bei manueller Zuordnung',
+              value: '115.502 €',
+            },
+            {
+              area: 'Doppelzahlungen',
+              statement: 'Bruttobetrag der späteren Rechnungen',
+              lever: 'Dublettenprüfung über Fahrzeug und Leistung',
+              value: '16.773 €',
+            },
+            {
+              area: 'Skonto',
+              statement: 'Als vermeidbar eingestufter Verzicht',
+              lever: 'Zahlsperre nach beseitigtem Grund zeitnah aufheben',
+              value: '4.854 €',
+            },
+            {
+              area: 'Summe',
+              statement: 'Aggregiertes finanzielles Potenzial im synthetischen Datensatz',
+              lever: '–',
+              value: '137.129 €',
+            },
+          ],
+          note: 'Die Summe kombiniert unterschiedliche Betragsarten und ist weder eine bereits realisierte Einsparung noch eine geprüfte Nettoverlustrechnung. Freigabe- und Splitting-Risikovolumina werden nicht hinzuaddiert. Eine konsistente wirtschaftliche Bewertung, Rückholbarkeit und etwaige Überschneidungen sind vor einer Übertragung auf reale Daten zu prüfen.',
+        },
+
+        aiContext: {
+          heading: 'Ursachen außerhalb der einzelnen Rechnung',
+          lead: 'Nicht jede Ursache ist in der isolierten Prozesshistorie einer Rechnung auffindbar.',
+          blocks: [
+            {
+              title: 'Gemeinsame Ressourcen und Zahlungsrhythmen',
+              text: [
+                '114 Zahlläufe verbinden im Demo-Jahr mehrere Rechnungen. Werkstätten werden dienstags und freitags bezahlt, weitere Lieferanten überwiegend im Monatslauf; hinzu kommen Einzelzahlungen und Lastschriften.',
+              ],
+              quote: 'Die Organisation des Zahllaufs beeinflusst, ob eine bereits freigegebene Rechnung ihre Skontofrist einhalten kann.',
+            },
+            {
+              title: 'Systemübergreifende und fallübergreifende Zusammenhänge',
+              text: [
+                'Die Fahrzeugperspektive verbindet verschiedene Rechnungen derselben Leistung. Die Vertragsperspektive verbindet Rechnung, Kostenanteil und Weiterbelastung.',
+                'Der Wissensgraph erhält diese Beziehungen, sodass Minerva die Fachfrage anhand der jeweils relevanten Objekte und Ereignisse untersuchen kann.',
+              ],
+              quote: 'Dieselben Daten liefern je nach Fachfrage eine andere Sicht auf die Ursache – und auf den passenden Hebel.',
+            },
+          ],
+          image: {
+            ...IMG.i2pCrossCase,
+            alt: 'Prozessperspektive mit geöffnetem Dialog „Select case ID columns“ an der Aktivität „Fahrzeug und Vertrag zugeordnet“: Von den Schlüsselspalten assignment_id, contract_id, vehicle_id und version ist vehicle_id ausgewählt, sodass Ereignisse mit derselben Fahrzeug-ID zu einem Fall zusammengefasst werden',
+            caption:
+              'Perspektivwechsel über den Fallschlüssel: Mit der Fahrzeug-ID als Fall werden alle Rechnungen zu einem Fahrzeug verbunden – ebenso lassen sich Rechnungen über Vertrag oder gemeinsamen Zahllauf verbinden.',
+          },
+        },
+
+        measures: {
+          heading: 'Vom Finding zur priorisierten Maßnahme',
+          lead:
+            'Das Impact Board verbindet die Befunde mit möglichen Maßnahmen. Wirkung, Aufwand und Unsicherheit werden bewertet, bevor der Fachbereich entscheidet. Die exemplarische Einordnung zeigt drei Quick Wins und zwei strategische Initiativen.',
+          tableHeading: 'Exemplarische Einordnung der Findings',
+          quadrants: [
+            { name: 'Quick Wins', text: 'Hohe Wirkung, vergleichsweise geringer Aufwand' },
+            { name: 'Strategisch', text: 'Hohe Wirkung, höherer Aufwand' },
+            { name: 'Low Priority', text: 'Geringere Wirkung bei geringem Aufwand' },
+            { name: 'Verschieben', text: 'Geringere Wirkung bei höherem Aufwand' },
+          ],
+          costCategories: [
+            'Skontonutzung',
+            'Doppelzahlungsrisiko',
+            'Vollständigkeit der Weiterbelastung',
+            'Kontrollwirksamkeit',
+            'Wartezeit und Bearbeitungsaufwand',
+          ],
+          items: [
+            {
+              finding: 'F-1 · Skonto (Quick Win)',
+              measure: 'Sperre nach beseitigtem Grund zeitnah aufheben',
+              benefit: 'Weniger vermeidbare Skontoverluste',
+            },
+            {
+              finding: 'F-2 · Dubletten (Quick Win)',
+              measure: 'Rechnungen über Fahrzeug und Leistung vergleichen',
+              benefit: 'Mehr erkannte Dubletten, weniger Doppelzahlungen',
+            },
+            {
+              finding: 'F-4 · Vier-Augen-Prinzip (Quick Win)',
+              measure: 'Freigabesequenz überwachen und auffällige Rechnungspaare fachlich prüfen',
+              benefit: 'Höhere Kontrollwirksamkeit',
+            },
+            {
+              finding: 'F-3 · Weiterbelastung (strategisch)',
+              measure: 'Pflichtanstoß bei manueller Zuordnung sicherstellen',
+              benefit: 'Weniger fehlende oder falsche Weiterbelastungen',
+            },
+            {
+              finding: 'F-5 · Prozess (strategisch)',
+              measure: 'Hängende Fälle gezielt nachhalten',
+              benefit: 'Weniger unbemerkte Blockaden',
+            },
+          ],
+          image: {
+            ...IMG.i2pImpactBoard,
+            alt: 'Noreja Impact Board mit Impact-/Aufwand-Matrix der fünf Invoice-to-Payment-Findings: F-1 Skonto (4.854 EUR vermeidbar), F-2 Dubletten (15 doppelt bezahlt) und F-4 Vier-Augen (5 ohne Zweitfreigabe) im Quadranten Quick Wins, F-3 Weiterbelastung (115.502 EUR offen) und F-5 Prozess (50 Rechnungen hängen) im Quadranten Strategisch',
+            caption:
+              'Exemplarische Impact-Matrix: Skonto, Dubletten und Vier-Augen-Prinzip als Quick Wins; Weiterbelastung und hängende Rechnungen als strategische Initiativen.',
+          },
+          note: 'Die Einordnung entspricht der exemplarischen Impact-Matrix und ist keine bereits gemessene Maßnahmenwirkung.',
+        },
+
+        loop: {
+          heading: 'Der Kreislauf: Insight → Action → Impact → Feedback',
+          lead:
+            'Die Wirksamkeit einer Maßnahme zeigt sich nicht durch ihre Einführung, sondern durch die erneute Analyse der tatsächlichen Prozessausführung – anhand derselben Prozessdaten.',
+          steps: [
+            {
+              step: 'Insight',
+              text: 'Im Team Schaden bleibt die Zahlsperre nach beseitigtem Grund liegen (F-1). Bei manueller Zuordnung fehlt der Weiterbelastungsanstoß gut fünfmal so häufig (F-3).',
+            },
+            {
+              step: 'Action',
+              text: 'Sperre nach Beseitigung des Grundes zeitnah aufheben, Pflichtanstoß bei manueller Zuordnung sicherstellen und Dubletten über Fahrzeug und Leistung prüfen.',
+            },
+            {
+              step: 'Impact',
+              text: 'Ziel ist, Skonto zu nutzen, Doppelzahlungen zu vermeiden und die fälligen Kundenanteile weiterzubelasten.',
+            },
+            {
+              step: 'Feedback',
+              text: 'Sperrdauer nach beseitigtem Grund je Team, Anstoßquote je Zuordnungsart und Dubletten je Rechnungskanal anhand derselben Prozessdaten messen. Soll- und Ist-Wirkung vergleichen.',
+            },
+          ],
+          questions: [
+            'Sinkt die Zeit von der Beseitigung des Sperrgrundes bis zur Sperraufhebung?',
+            'Werden mehr tatsächlich skontofähige Rechnungen innerhalb ihrer Frist bezahlt?',
+            'Werden Leistungsdubletten erkannt, ohne legitime Rechnungen unnötig zu blockieren?',
+            'Werden fällige Kostenanteile vollständig und fristgerecht angestoßen?',
+            'Erfolgen erforderliche Zweitfreigaben vor der Zahlung?',
+            'Bleibt die Bearbeitung effizient, ohne fachlich notwendige Kontrollen abzubauen?',
+          ],
+        },
+
+        principlesHeading: 'Vier Prinzipien für die Analyse',
+        principles: [
+          {
+            title: 'Geschäftsobjekte in ihrer Granularität erhalten',
+            text: 'Rechnung, Fahrzeug, Vertrag, Buchung, Zahlung, Zahllauf und Kostenanteil bleiben mit ihren Beziehungen verbunden.',
+          },
+          {
+            title: 'Perspektiven nach Fachfrage wählen',
+            text: 'Dubletten lassen sich am Fahrzeug untersuchen, Skontoverluste an Zahlsperren und fehlende Weiterbelastungen am einzelnen Kostenanteil.',
+          },
+          {
+            title: 'Erklärungen anhand von Prozessdaten prüfen',
+            text: 'Eine lange Gesamtlaufzeit oder gute Freigabequote genügt nicht. Teilstrecken, fachliche Voraussetzungen und Vergleichsgruppen machen den Unterschied zwischen Symptom und plausibler Ursache sichtbar.',
+          },
+          {
+            title: 'Erkenntnisse in messbare Maßnahmen übersetzen',
+            text: 'Die Wirksamkeit einer Initiative zeigt sich nicht durch ihre Einführung, sondern durch die erneute Analyse der tatsächlichen Prozessausführung.',
+          },
+        ],
+
+        faq: [
+          {
+            question: 'Was ist Invoice-to-Payment?',
+            answer:
+              'Der Prozess reicht vom Rechnungseingang über Zuordnung, Prüfung, Freigabe und Buchung bis zur Zahlung. Im Leasing gehören auch die Verteilung und Weiterbelastung vertragsabhängiger Kostenanteile zur End-to-End-Betrachtung.',
+          },
+          {
+            question: 'Wie unterscheidet sich Invoice-to-Payment von Purchase-to-Pay?',
+            answer:
+              'Purchase-to-Pay umfasst typischerweise auch den vorgelagerten Einkauf, von Bedarf und Bestellung bis zum Wareneingang und zur Zahlung. Invoice-to-Payment beginnt bei der Eingangsrechnung und fokussiert auf ihre korrekte und wirtschaftliche Abwicklung.',
+          },
+          {
+            question: 'Warum reicht eine hohe Touchless-Quote nicht aus?',
+            answer:
+              'Die Quote misst einen definierten Bearbeitungsweg. Sie zeigt nicht automatisch, ob alle Freigaberegeln eingehalten, Dubletten verhindert, Skontofristen genutzt und Kostenanteile weiterbelastet wurden.',
+          },
+          {
+            question: 'Wie hilft Process Intelligence bei Doppelzahlungen?',
+            answer:
+              'Sie ermöglicht den Perspektivwechsel von der einzelnen Rechnung zum Fahrzeug und seiner Leistungshistorie. So können mögliche Doppelabrechnungen auch bei unterschiedlichen Rechnungsnummern erkannt werden.',
+          },
+          {
+            question: 'Warum geht trotz schneller Freigabe Skonto verloren?',
+            answer:
+              'Zwischen Freigabe und Zahlung können Zahlsperren oder Zahlungsrhythmen zusätzliche Wartezeit verursachen. Die einzelnen Prozessübergänge müssen getrennt betrachtet werden.',
+          },
+          {
+            question: 'Was ist eine fehlende Weiterbelastung?',
+            answer:
+              'Ein fremder Kostenanteil wurde als weiterbelastungspflichtig bestimmt, der erforderliche Folgeprozess aber nicht fristgerecht angestoßen oder dem falschen Kostenträger zugeordnet.',
+          },
+          {
+            question: 'Bedeutet Rechnungssplitting automatisch eine Regelverletzung?',
+            answer:
+              'Nein. Mehrere Rechnungen am selben Fahrzeug können fachlich berechtigt sein. Ein auffälliges Paar bildet einen Prüfkandidaten, dessen Leistungsbezug und Freigaberegeln geklärt werden müssen.',
+          },
+          {
+            question: 'Stammen die Zahlen aus einem echten Kundenprojekt?',
+            answer:
+              'Nein. Die Daten und Namen sind synthetisch und veranschaulichen die Vorgehensweise. Die tatsächliche Wirkung von Maßnahmen lässt sich erst mit den jeweiligen Unternehmensdaten ermitteln.',
+          },
+        ],
+
+        caseHeading: 'Die vollständige Case-Beschreibung',
+        caseText:
+          'Die ausführliche Analyse mit Event Knowledge Graph, Prozessperspektiven, Minerva-Auswertungen und Verbesserungsinitiativen im Noreja Help Center.',
+        caseCta: 'Case im Help Center lesen',
+      },
+
+      en: {
+        scenario: 'End-to-end process · Accounts payable in vehicle leasing',
+        metaTitle: 'Invoice-to-Payment: Accounts Payable in Leasing | Noreja',
+        metaDescription:
+          'Invoice-to-payment in vehicle leasing: process mining shows where money leaks despite 70% touchless processing – cash discounts, duplicates and recharging.',
+        keywords: [
+          'invoice-to-payment',
+          'accounts payable',
+          'accounts payable process',
+          'incoming invoices',
+          'invoice verification',
+          'invoice approval',
+          'touchless rate',
+          'cash discount',
+          'early payment discount',
+          'payment block',
+          'duplicate payments',
+          'duplicate invoice check',
+          'cost recharging',
+          'four-eyes principle',
+          'vehicle leasing',
+          'process mining accounts payable',
+          'SAP FI',
+          'event knowledge graph',
+          'causal process mining',
+        ],
+        claim: '70% touchless. Still around €137,000 in untapped financial potential.',
+        tagline:
+          'From invoice receipt to payment and recharging: how process intelligence shows why money is lost at the handovers between workflow, financial accounting and leasing despite fast invoice processing – and which measures address exactly those points.',
+        definition:
+          'Invoice-to-payment is the end-to-end process from the incoming supplier invoice through assignment, verification and approval to posting and payment. In vehicle leasing the process goes further: depending on the contract and the facts of the case, cost shares have to be recharged to customers, insurers or warranty providers.',
+        definitionMore: [
+          'A repair shop invoice can be paid on time while the related cost share is never recharged. A duplicate can be paid despite a formally successful check. And an invoice can already be approved but lose its cash discount because a payment block was never lifted.',
+          'The causes often lie at the handovers between invoice receipt and workflow, SAP financial accounting and the leasing system. Noreja connects invoice, vehicle, contract, posting, payment and cost share in the event knowledge graph. This lets the same data be examined from different business perspectives without breaking up the relationships between the objects.',
+          'Minerva uses this process knowledge to derive concrete cause hypotheses from anomalies, test them against the process data and identify the affected invoices traceably.',
+        ],
+        demoNote:
+          'Note: the scenario is based on a synthetic dataset of an anonymised, fictitious leasing company. The accounts payable tables are modelled on SAP FI, the workflow is system-neutral. The figures illustrate analysis paths and are not production figures of any customer; the potential shown is not a guaranteed saving.',
+        definitionImage: {
+          ...IMG.i2pEntityGraph,
+          alt: 'Event knowledge graph of accounts payable: activities from the workflow tables wf_document (invoice received manually or digitally, e-invoice imported, digitised by OCR, OCR corrected, supplier assigned, invoice rejected), wf_assignment (vehicle and contract assigned manually or automatically), wf_check (formal, factual and commercial check), wf_query (query raised and answered), wf_complaint (dispute, correction, full credit note) and wf_approval (level 1 approval, second approval, automatic approval), from SAP FI BKPF, BSEG and REGUH (parked, posted, account assignment changed, payment block set and lifted, block reason resolved, payment and payment run) and from cost_allocation and recharge_trigger (cost bearer customer, insurer, warranty or other determined, recharge triggered)',
+          caption:
+            'Event knowledge graph of the invoice-to-payment process: invoice, vehicle, contract, posting, payment and cost shares stay connected. The accounts payable tables are modelled on SAP FI, the workflow is system-neutral.',
+        },
+
+        keyFacts: [
+          {
+            value: '1,800',
+            label: 'Incoming invoices',
+            detail: '300 vehicles, 35 customers and 56 suppliers in 2025',
+          },
+          {
+            value: '70%',
+            label: 'Touchless rate',
+            detail: '1,183 of 1,691 posted invoices under the demo definition',
+          },
+          {
+            value: '8.7 days',
+            label: 'Idle time after the block reason is resolved',
+            detail: 'Damage team; other teams 0.7 to 1.1 days',
+          },
+          {
+            value: '15',
+            label: 'Invoices paid twice',
+            detail: '€16,773 gross',
+          },
+          {
+            value: '€115,502',
+            label: 'Amounts not recharged',
+            detail: 'Overdue triggers and wrong cost bearer assignment',
+          },
+          {
+            value: '€137,129',
+            label: 'Identified financial potential',
+            detail:
+              'Amounts not recharged, duplicate payments (gross) and cash discount loss classified as avoidable; not a proven saving',
+          },
+        ],
+        keyFactsImage: {
+          ...IMG.i2pDashboard,
+          alt: 'Management dashboard “Incoming invoices by quarter” for Q1–Q4 2025: 1,800 incoming invoices, 21.0 days average observed cycle time, 1,691 posted invoices (93.9%) and 65.7% touchless relative to all incoming invoices (1,183 of 1,800); tables on overall development with a posting rate from 95.8% in Q1 to 90.2% in Q4, cycle times by quarter with 16.5 days in Q4, processing types and touchless share per quarter, a detailed comparison of process steps (payment block to block reason resolved, about 5 days on average) and payment (posting to payment execution, 12 days 9 h 33 min on average)',
+          caption:
+            'The quarterly dashboard shows the development of the touchless rate, cycle times, posting rate and payment – but not the causes of the financial anomalies. It relates the touchless rate to all 1,800 incoming invoices (65.7%), the key figure above to the 1,691 posted invoices (70%).',
+        },
+        keyFactsText: [
+          'At first, the management KPIs show a process that works well: the touchless rate stays stable across the quarters. On average, about twelve days pass from posting to payment. In the fourth quarter the observed cycle time falls while the posting rate drops at the same time. Invoices still open at the cut-off date can influence this comparison.',
+          'A good cycle time or approval rate alone does not answer whether the invoice was processed correctly in economic terms. What matters is at which handover a claim, a control or a timely payment is lost.',
+        ],
+
+        phasesHeading: 'The process in three phases',
+        phasesLead:
+          'The invoice passes through invoice receipt and workflow, SAP financial accounting and the leasing system. It is assigned, verified, approved, posted and paid – and in parallel, cost shares subject to recharging have to be determined and handed over to the right recipient.',
+        phasesImage: {
+          ...IMG.i2pEndToEnd,
+          alt: 'Invoice-to-payment process perspective: invoice received, invoice items created, received manually and digitised by OCR (OCR corrected where needed) or received digitally and imported as an e-invoice, supplier assigned manually or automatically, query raised and answered where needed, vehicle and contract assigned; formal, factual and commercial check; invoice parked or rejected with the supplier informed, correction or full credit note received; level 1 approval with second approval or automatic approval; invoice posted, payment block set where needed, block reason resolved and payment block lifted, payment and payment run executed; in parallel, cost bearer customer, insurer, warranty or other determined and recharge triggered',
+          caption:
+            'The end-to-end perspective connects invoice receipt, verification and payment with the recharging process that runs in parallel.',
+        },
+        phases: [
+          {
+            title: 'Receipt & assignment',
+            summary:
+              'Invoices from repair shops, tyre partners, breakdown services and other suppliers arrive on paper/PDF or as structured e-invoices. Supplier, vehicle and leasing contract are then assigned. If the vehicle identification number (VIN), licence plate or other details are missing, a manual assignment may be needed.',
+            steps: [
+              'Invoice received',
+              'Invoice data captured, OCR corrected where needed',
+              'Vehicle and contract assigned',
+              'Invoice forwarded for verification',
+            ],
+            objects: ['Incoming invoice', 'Supplier', 'Invoice item', 'Vehicle', 'Leasing contract'],
+            question:
+              'Where do incomplete or wrong assignments arise that later affect payment or recharging?',
+          },
+          {
+            title: 'Verification & approval',
+            summary:
+              'The invoice is checked, parked and approved. Disputes or queries create additional steps. Under the internal approval rule of the demo scenario, invoices from a threshold of €5,000 net need a second approval.',
+            steps: [
+              'Formal/arithmetical, factual and commercial check carried out',
+              'Query or correction handled where needed',
+              'Invoice parked',
+              'First approval granted',
+              'Second approval granted where required',
+            ],
+            objects: ['Invoice', 'Check', 'Dispute', 'Approval', 'Accounting document'],
+            question:
+              'Which interventions are necessary from a business point of view – and which create avoidable waiting time, rework or control gaps?',
+          },
+          {
+            title: 'Posting, payment & recharging',
+            summary:
+              'The invoice is posted in SAP FI and given a payment block where needed. Once the prerequisites are met, it can be paid: in a shared payment run, individually or by direct debit. In parallel, cost shares subject to recharging have to be determined and handed over to the right recipient.',
+            steps: [
+              'Invoice posted',
+              'Block reason resolved and payment block lifted where needed',
+              'Payment executed',
+              'Cost shares determined and recharge to customer, insurer or warranty triggered',
+            ],
+            objects: ['Posting', 'Payment block', 'Payment', 'Payment run', 'Cost share', 'Cost bearer', 'Recharge'],
+            question:
+              'Is the invoice merely paid – or have all economically relevant follow-up processes been triggered completely and correctly?',
+          },
+        ],
+        objectsNote:
+          'A business case here is more than the single invoice: a cost share has its own due date, a payment run connects several invoices, a vehicle several services. Only when these objects are kept with their relationships can every finding be traced back to the affected invoice, payment or individual cost share.',
+
+        statusOverview: {
+          heading: 'What runs smoothly, what is settled and what is stuck?',
+          lead: [
+            'A missing posting is not automatically an error. A rejected duplicate or a fully credited invoice can be closed from a business point of view. An open case may be in regular processing or genuinely stuck.',
+          ],
+          table: {
+            caption: 'Invoice status at the cut-off date of 31 December 2025',
+            head: ['Observation', 'Count', 'Base'],
+            rows: [
+              ['Posted invoices', '1,691', '93.9% of all incoming invoices'],
+              ['Posted touchless', '1,183', '70.0% of posted invoices'],
+              ['Settled without posting', '51', '2.8% of all incoming invoices'],
+              ['Stuck cases in the Minerva report', '50', '2.8% of all incoming invoices'],
+              ['Of which: query without answer', '23', 'Subset of the 50'],
+              ['Of which: payment block still active', '27', 'Subset of the 50'],
+            ],
+          },
+          notes: [
+            'Touchless here means: posted without OCR correction, query, payment block or change of account assignment after approval. Manual assignment and approval are still possible under this definition, so the figure does not necessarily mean fully automated processing.',
+            'The 50 stuck cases refer to open queries and payment blocks in the Minerva evaluation; open disputes are not included. The status rows do not form a complete, disjoint breakdown of all incoming invoices.',
+          ],
+          text: [
+            'In the process graph, deviations show up as distinct patterns: 86 invoices with a query, 77 with a repeated factual check, 34 paid before approval and 23 payment blocks still active although their reason has been resolved. These patterns are starting points for the deeper analysis.',
+          ],
+          images: [
+            {
+              ...IMG.i2pTouchlessStatus,
+              alt: 'Minerva evaluation of invoice status: 1,183 touchless invoices (69.96% of 1,691 posted invoices); 51 invoices settled without posting and payment (2.83% of 1,800), of which 39 rejected with the supplier informed, 6 full credit notes and 6 rejected in level 1 approval; 50 blocked invoices (2.78%), of which 23 queries without answer, 23 active payment blocks although the block reason has been resolved and 4 payment blocks whose reason has not been resolved yet; recommendation to check the 23 cases with a resolved block reason first',
+              caption:
+                'Minerva distinguishes invoices posted touchless, settled cases and stuck invoices, each with its own base.',
+            },
+            {
+              ...IMG.i2pStructureErrors,
+              alt: 'Process graph in the three phases receipt and assignment, verification and approval, and posting, payment and recharging, with marked patterns: PDF and e-invoice as receipt channels, 86 invoices with a query (frequently without VIN), 77 invoices checked factually twice, 34 invoices paid before approval, account assignment changed after approval, cost shares without recharge (193 shares) and 23 payment blocks whose reason has been resolved',
+              caption:
+                'Additional steps, repetitions, wrong sequences and blocked handovers become visible as process patterns of their own.',
+            },
+          ],
+        },
+
+        findingsHeading: 'Four findings along the process',
+        findingsLead:
+          'Four typical management questions lead from conspicuous KPIs to concrete process relationships. Each analysis shows what isolated reporting misses, how Noreja connects the relevant objects and events, and where a measure can take effect.',
+        findings: [
+          {
+            area: 'Cash discount',
+            title: 'The biggest time gap arises after approval',
+            metric: '€4,854',
+            metricLabel: 'cash discount loss classified as avoidable in the demo dataset – 167 of 893 discount-eligible invoices paid without discount',
+            text: [
+              'Of 893 invoices eligible for a cash discount, 167 are paid without the discount. The obvious assumption: verification takes too long.',
+              'Looking at approval and payment separately paints a different picture: up to the last approval, cycle times differ by only 18 hours; after that, invoices that miss the discount wait almost 15 days longer.',
+            ],
+            table: [
+              {
+                caption: 'Cash discount use in the 2025 demo year',
+                head: ['Metric', 'Result'],
+                rows: [
+                  ['Invoices eligible for a cash discount', '893'],
+                  ['Without cash discount', '167 (18.7%)'],
+                  ['Cash discount not taken', '€5,466'],
+                  ['Deliberately accepted loss due to the monthly run', '€612'],
+                  ['Classified as avoidable', '€4,854'],
+                ],
+              },
+              {
+                caption: 'Average duration per invoice: discount missed (167) versus discount taken (726)',
+                head: ['Segment', 'Discount missed', 'Discount taken', 'Difference'],
+                rows: [
+                  ['Receipt → first approval', '4 d 13 h', '3 d 21 h', '16 h'],
+                  ['Receipt → last approval', '4 d 17 h', '3 d 23 h', '18 h'],
+                  ['Last approval → payment', '21 d 7 h', '6 d 11 h', '14 d 20 h'],
+                  ['Receipt → payment', '25 d 23 h', '10 d 10 h', '15 d 14 h'],
+                ],
+              },
+            ],
+            shift: {
+              from: 'How do we speed up invoice verification?',
+              to: 'What are already approved invoices that miss their cash discount waiting for?',
+            },
+            image: {
+              ...IMG.i2pCashDiscount,
+              alt: 'Minerva table on lost cash discounts: invoice receipt to first approval 4 days 13 hours with the discount lost (167 invoices) versus 3 days 21 hours with the discount taken (726 invoices), to the last approval 4 days 17 hours versus 3 days 23 hours, last approval to payment 21 days 7 hours versus 6 days 11 hours (14 days 20 hours longer), invoice receipt to payment 25 days 23 hours versus 10 days 10 hours (15 days 14 hours longer)',
+              caption:
+                'Discount missed or taken: the biggest difference in duration lies between the last approval and payment.',
+            },
+            deepDive: {
+              title: 'Cause picture: the block reason is resolved, the block stays',
+              text: [
+                'In the damage team, an average of 8.7 days pass between resolving the block reason and lifting the payment block; in the other teams it is 0.7 to 1.1 days. All 48 discount-eligible cases of the damage team processor group miss the cash discount.',
+                'A single case makes the connection traceable: an invoice for €10,000 with a €200 discount arrives on 26 January. The block reason is resolved on 2 February. Two payment runs would have been possible before the discount deadline on 9 February. The block, however, is only lifted on 10 February.',
+                'A pure cycle time comparison would tempt you to speed up verification even further. Noreja links approval, posting, block reason, block release, discount deadline and payment run. This makes it possible to tell a block that is still needed from one that has been left lying, and to trace the missed payment date in the individual case.',
+              ],
+            },
+            note: {
+              title: 'From cause picture to measure',
+              text: 'The targeted lever is to lift the payment block promptly once its reason has been documented as resolved. The effect can be measured by the idle time after the block reason is resolved, per team, and by the share of cash discounts taken in time.',
+            },
+          },
+          {
+            area: 'Duplicates',
+            title: 'The check works – but the invoice perspective has limits',
+            metric: '15',
+            metricLabel: 'duplicate payments totalling €16,773 gross – only visible by linking invoices for the same vehicle',
+            text: [
+              'The existing duplicate check stops 22 suspicious invoices with a gross value of €24,081. They include 18 exact duplicates, one service duplicate and three suspected cases without a matching first invoice. So not every rejected invoice is a confirmed double billing.',
+              'A comparison by vehicle and service uncovers further cases: a repair shop can bill the same service again under a different invoice number or through another invoice channel.',
+              'For the comparison, Minerva examines all 300 vehicles. The criteria are the same service, the same net amount and service dates within three days; the earlier invoice must not have been rejected and a payment must be documented for the later one. Only the invoice received later is counted; fuel card collective invoices and vehicle purchases are excluded.',
+            ],
+            table: {
+              caption: 'Existing duplicate check and vehicle comparison',
+              head: ['Result', 'Count', 'Gross amount'],
+              rows: [
+                ['Suspected duplicates stopped', '22', '€24,081'],
+                ['Invoices identified as paid twice', '15', '€16,773'],
+              ],
+            },
+            shift: {
+              from: 'Do two invoices have the same number?',
+              to: 'Was the same service for the same vehicle billed and paid more than once, even if the invoice number differs?',
+            },
+            image: {
+              ...IMG.i2pDuplicateInvoice,
+              alt: 'Process graph of the invoice perspective, filtered on the rejection reasons “invoice already recorded” and “service already billed”: 22 invoices run through vehicle and contract assignment and the formal, factual and commercial check to “invoice rejected” and “supplier informed”; detail panel with gross amounts (sum €24,080.92, average €1,094.59) and invoice types; next to it the Minerva evaluation of all rejections by check step and documented reason',
+              caption: 'Invoice perspective: the existing check stops 22 suspected duplicates totalling €24,081 gross.',
+            },
+            extraImages: [
+              {
+                ...IMG.i2pDuplicateRejections,
+                alt: 'Minerva table “Invoice rejections: reasons, suppliers and gross amounts”: 21 invoices with the reason “invoice already recorded” totalling €21,594.41 gross from eleven suppliers, including two repair shops with five documents each, and one invoice with the reason “service already billed” for €2,486.51; total 22 invoices for €24,080.92',
+                caption:
+                  'The stopped suspected cases by supplier: 21 invoices rejected as “already recorded”, one as “service already billed” – not every one of them is a confirmed double billing.',
+              },
+            ],
+            deepDive: {
+              title: 'Single case: the same brakes, paid twice',
+              text: [
+                'For vehicle 135, a brake repair is first billed as an XRechnung e-invoice (RE-4711) and later under a new number (RE-4890) as a PDF. Both invoices of €380 net each are paid. The second document lacks licence plate and VIN; the manual assignment also leads to the wrong leasing contract.',
+                '79% of the duplicates identified in the demo dataset come from suppliers that use both invoice channels. That points to a cross-channel risk; it does not prove that the receipt channel alone causes the duplicate payment.',
+                'The existing check recognises matches of individual invoice attributes. Noreja extends this view with the business relationships between invoice, vehicle, service and contract. This lets Minerva identify possible service duplicates even under a new invoice number and compare the original invoice with the later one.',
+              ],
+              images: [
+                {
+                  ...IMG.i2pDuplicateSingleCase,
+                  alt: 'Minerva comparison of two invoices from the same supplier for the vehicle with licence plate K-UR 2977: original RE-4711 and the invoice paid twice, RE-4890, for “brakes replaced”, service dates 3 and 4 May 2025, received on 22 May 2025 as XRechnung and on 15 June 2025 as PDF, each €380.00 net or €452.20 gross, both posted and paid on 20 June and 11 July 2025',
+                  caption: 'Two invoice numbers and two receipt channels concern the same brake repair on vehicle 135.',
+                },
+              ],
+            },
+            note: {
+              title: 'From cause picture to measure',
+              text: 'The lever is a cross-channel duplicate check that takes vehicle and service into account. After implementation, the measure is how many actual duplicates are caught before payment and whether legitimate invoices are still processed without unnecessary delay.',
+            },
+          },
+          {
+            area: 'Recharging',
+            title: 'The invoice is paid. The cost share is still missing.',
+            metric: '8.8%',
+            metricLabel: 'of the cost shares due for recharging without a trigger – 137 of 1,564 shares worth €103,999',
+            text: [
+              'A leasing company first pays certain services itself and then recharges the corresponding contract share to the customer, insurer or warranty provider. Whether this trigger happens is not visible from a pure accounts payable perspective. Of 110 invoices with a missing trigger, 107 had already been paid at the cut-off date. From the accounts payable point of view the case could look successful even though a financial claim remained open in the follow-up process.',
+              'In the demo dataset, a total of 1,480 recharges worth €967,008 were triggered. Triggered does not automatically mean that the amount has been received. At the cut-off date, 1,564 cost shares were due according to the stored demo deadlines. For 137 of them, the trigger is missing.',
+              'In addition, the analysis identifies €11,503 due to a wrong cost bearer assignment. This results in a total of around €115,502 that was not recharged correctly. Whether these amounts can still be collected has to be checked separately.',
+            ],
+            table: {
+              caption: 'Cost shares due at the cut-off date of 31 December 2025 by cost bearer',
+              head: ['Cost bearer', 'Shares due', 'Without trigger', 'Open amount'],
+              rows: [
+                ['Customer', '1,261', '102', '€39,290.62'],
+                ['Insurer', '273', '32', '€61,699.09'],
+                ['Warranty', '30', '3', '€3,009.19'],
+                ['Total', '1,564', '137', '€103,998.90'],
+              ],
+            },
+            shift: {
+              from: 'Are all supplier invoices paid?',
+              to: 'Which cost shares that are due have not been triggered yet or were assigned to the wrong cost bearer?',
+            },
+            image: {
+              ...IMG.i2pRechargeTriggered,
+              alt: 'Minerva table: in the unfiltered perspective, 1,480 recharges worth €967,008.11 were triggered – 1,193 to customers (€463,557.83), 258 to insurers (€471,975.48) and 29 to warranty providers (€31,474.80)',
+              caption:
+                'Triggered recharges by cost bearer: 1,480 triggers worth €967,008 – triggered does not yet mean received.',
+            },
+            extraImages: [
+              {
+                ...IMG.i2pRechargeOpen,
+                alt: 'Minerva table on cost shares due up to and including 31 December 2025: the recharge was triggered for 1,427 of 1,564 shares (91.24%); open are 102 customer shares (€39,290.62), 32 insurer shares (€61,699.09) and 3 warranty shares (€3,009.19), together 137 shares worth €103,998.90',
+                caption:
+                  'Shares due but not triggered: 137 open cost shares worth €103,999 – the largest amount falls on insurer shares.',
+              },
+            ],
+            deepDive: {
+              title: 'Cause picture: manual assignment as a risk signal',
+              text: [
+                'With manual assignment, the recharge trigger is missing in 35.4% of the cases examined, with automatic assignment in 6.7% – more than five times as often. The comparison draws attention to the interface between vehicle/contract assignment and recharging. Which specific work steps cause the missing trigger has to be clarified further using the individual cases and, where relevant, different contract and invoice types.',
+                'Noreja connects the invoice with item, contract, cost share, cost bearer and the recharge event. Every share keeps its own due date and is counted only once. Minerva can therefore break down the missing triggers by cost bearer, separate shares that are not yet due and examine the assignment type as a possible influencing factor.',
+              ],
+            },
+            note: {
+              title: 'From cause picture to measure',
+              text: 'The targeted lever is a controlled mandatory trigger for cost shares subject to recharging when the assignment was manual. This secures the handover instead of slowing down all invoices. Effect criteria are the on-time trigger rate per assignment type, the correct cost bearer assignment and the overdue open volume.',
+            },
+          },
+          {
+            area: 'Four-eyes principle',
+            title: '100% approved does not mean 100% compliant',
+            metric: '5',
+            metricLabel: 'invoices of €5,000 net or more without the required second approval – four of them already paid',
+            text: [
+              'The formal approval rate of posted invoices is 100%. Nevertheless, five invoices of €5,000 net or more lack the required second approval. Four of these invoices have already been paid.',
+              'For another four invoices totalling €119,579 net, the second approval is documented – but only two to three days after payment.',
+            ],
+            table: {
+              caption: 'Control patterns around the €5,000 net approval threshold',
+              head: ['Control pattern', 'Conspicuous cases', 'Business assessment'],
+              text: true,
+              rows: [
+                ['Second approval missing', '5 invoices', 'Intended control not documented'],
+                ['Payment before second approval', '4 invoices', 'Control in the wrong order'],
+                ['Possible splitting of invoices', '6 invoice pairs', 'Review candidates, no proof of deliberate circumvention'],
+              ],
+            },
+            shift: {
+              from: 'Was an invoice approved?',
+              to: 'Which invoices of €5,000 net or more lack the second approval – and which were paid before it was given?',
+            },
+            image: {
+              ...IMG.i2pSecondApprovalMissing,
+              alt: 'Noreja Analyzer with the filters net amount of at least €5,000, “invoice posted” and not “second approval”: process graph of five posted invoices through formal, factual and commercial check, parking and level 1 approval to posting, with the second approval greyed out; Minerva answer: for all five invoices between €5,210 and €47,848 net the first approval is documented, the required second approval is missing, and in four cases a payment is documented as well',
+              caption: 'Five posted invoices of €5,000 net or more lack the required second approval.',
+            },
+            extraImages: [
+              {
+                ...IMG.i2pSecondApprovalLate,
+                alt: 'Process graph of the 153 invoices with a second approval, with violation patterns for wrong order and omissions switched on: edges drawn in red between level 1 approval, second approval, posting, payment and recharge mark transitions against the intended approval sequence',
+                caption: 'Sequence errors in the process graph: red edges show transitions against the intended approval sequence.',
+              },
+              {
+                ...IMG.i2pSecondApprovalLateDetail,
+                alt: 'Minerva table: for four invoices the second approval was only recorded after payment – payments on 3 February, 17 March, 15 April and 4 December 2025, the second approval two to three days later in each case; together €119,579.00 net or €142,299.01 gross',
+                caption:
+                  'Four invoices totalling €119,579 net were paid before the required second approval was documented.',
+              },
+            ],
+            deepDive: {
+              title: 'The approval threshold does not end at the single invoice',
+              text: [
+                'Six pairs of invoices each concern the same vehicle, the same supplier and the same calendar month. Each document is below €5,000 net on its own; together they reach or exceed the threshold. None of the twelve documents has a second approval. One pair resembles a possible double billing; five pairs are classified as possible splitting constellations.',
+                'Example: for vehicle 216, two invoices for €4,338.24 and €2,841.71 are issued on 26 and 27 June. Together they come to €7,179.95 net. Whether both documents concern a single service has to be checked by the business. A pattern of this kind is a review task, not proof of fraud or deliberate circumvention of rules.',
+                'In the process graph, Noreja distinguishes between a missing approval and an approval in the wrong order. The vehicle perspective also makes several related invoices reviewable together. This lets Minerva examine both compliance with the approval rule per invoice and review patterns across cases. Why a control was bypassed organisationally or recorded late has to be clarified separately.',
+              ],
+              images: [
+                {
+                  ...IMG.i2pSplittingCandidates,
+                  alt: 'Process graph of the six selected vehicle cases and Minerva table with six invoice groups worth reviewing: two invoices each from the same supplier for the same vehicle in the same calendar month, each below €5,000 net, together between €5,459.50 and €8,843.72 net, mostly with consecutive invoice numbers and the note “repair part 2”; one group with the same service and the same amount as a possible double billing; no second approval is documented for any of the twelve documents',
+                  caption: 'Six conspicuous invoice pairs for the same vehicle are review candidates, not proof of invoice splitting.',
+                },
+              ],
+            },
+            note: {
+              title: 'From cause picture to measure',
+              text: 'The targeted lever is monitoring the required approval sequence and a business review of conspicuous invoice pairs. The measure is whether required second approvals are in place before payment and how the review candidates are finally classified.',
+            },
+          },
+        ],
+
+        levers: {
+          heading: 'Where the biggest financial levers lie',
+          lead:
+            'The demo shows that financial anomalies remain even with 70% touchless processing. The amounts identified add up to the following order of magnitude.',
+          columns: ['Area', 'Classification', 'Possible lever', 'Amount'],
+          rows: [
+            {
+              area: 'Recharging',
+              statement: 'Missing on-time trigger and wrong cost bearer',
+              lever: 'Mandatory trigger for manual assignment',
+              value: '€115,502',
+            },
+            {
+              area: 'Duplicate payments',
+              statement: 'Gross amount of the later invoices',
+              lever: 'Duplicate check by vehicle and service',
+              value: '€16,773',
+            },
+            {
+              area: 'Cash discount',
+              statement: 'Loss classified as avoidable',
+              lever: 'Lift the payment block promptly once its reason is resolved',
+              value: '€4,854',
+            },
+            {
+              area: 'Total',
+              statement: 'Aggregated financial potential in the synthetic dataset',
+              lever: '–',
+              value: '€137,129',
+            },
+          ],
+          note: 'The total combines different kinds of amounts and is neither a saving already realised nor an audited net loss calculation. Approval and splitting risk volumes are not added. A consistent economic valuation, recoverability and possible overlaps have to be checked before transferring the figures to real data.',
+        },
+
+        aiContext: {
+          heading: 'Causes outside the single invoice',
+          lead: 'Not every cause can be found in the isolated process history of an invoice.',
+          blocks: [
+            {
+              title: 'Shared resources and payment rhythms',
+              text: [
+                'In the demo year, 114 payment runs connect several invoices. Repair shops are paid on Tuesdays and Fridays, other suppliers mostly in the monthly run; on top come individual payments and direct debits.',
+              ],
+              quote: 'How the payment run is organised affects whether an invoice that is already approved can meet its cash discount deadline.',
+            },
+            {
+              title: 'Relationships across systems and cases',
+              text: [
+                'The vehicle perspective connects different invoices for the same service. The contract perspective connects invoice, cost share and recharge.',
+                'The knowledge graph keeps these relationships, so Minerva can examine the business question using the objects and events that are relevant to it.',
+              ],
+              quote: 'Depending on the business question, the same data gives a different view of the cause – and of the right lever.',
+            },
+          ],
+          image: {
+            ...IMG.i2pCrossCase,
+            alt: 'Process perspective with the dialog “Select case ID columns” open on the activity “vehicle and contract assigned”: of the key columns assignment_id, contract_id, vehicle_id and version, vehicle_id is selected, so events with the same vehicle ID are grouped into one case',
+            caption:
+              'Switching perspective via the case key: with the vehicle ID as the case, all invoices for a vehicle are connected – invoices can likewise be connected via contract or a shared payment run.',
+          },
+        },
+
+        measures: {
+          heading: 'From finding to prioritised measure',
+          lead:
+            'The Impact Board links the findings with possible measures. Impact, effort and uncertainty are assessed before the business department decides. The example classification shows three quick wins and two strategic initiatives.',
+          tableHeading: 'Example classification of the findings',
+          quadrants: [
+            { name: 'Quick wins', text: 'High impact, comparatively low effort' },
+            { name: 'Strategic', text: 'High impact, higher effort' },
+            { name: 'Low priority', text: 'Lower impact at low effort' },
+            { name: 'Postpone', text: 'Lower impact at higher effort' },
+          ],
+          costCategories: [
+            'Cash discount use',
+            'Duplicate payment risk',
+            'Completeness of recharging',
+            'Control effectiveness',
+            'Waiting time and processing effort',
+          ],
+          items: [
+            {
+              finding: 'F-1 · Cash discount (quick win)',
+              measure: 'Lift the block promptly once its reason is resolved',
+              benefit: 'Fewer avoidable cash discount losses',
+            },
+            {
+              finding: 'F-2 · Duplicates (quick win)',
+              measure: 'Compare invoices by vehicle and service',
+              benefit: 'More duplicates caught, fewer duplicate payments',
+            },
+            {
+              finding: 'F-4 · Four-eyes principle (quick win)',
+              measure: 'Monitor the approval sequence and review conspicuous invoice pairs',
+              benefit: 'More effective controls',
+            },
+            {
+              finding: 'F-3 · Recharging (strategic)',
+              measure: 'Ensure a mandatory trigger for manual assignment',
+              benefit: 'Fewer missing or wrong recharges',
+            },
+            {
+              finding: 'F-5 · Process (strategic)',
+              measure: 'Follow up stuck cases in a targeted way',
+              benefit: 'Fewer blockages going unnoticed',
+            },
+          ],
+          image: {
+            ...IMG.i2pImpactBoard,
+            alt: 'Noreja Impact Board with the impact/effort matrix of the five invoice-to-payment findings: F-1 cash discount (EUR 4,854 avoidable), F-2 duplicates (15 paid twice) and F-4 four-eyes principle (5 without second approval) in the quick wins quadrant, F-3 recharging (EUR 115,502 open) and F-5 process (50 invoices stuck) in the strategic quadrant',
+            caption:
+              'Example impact matrix: cash discount, duplicates and the four-eyes principle as quick wins; recharging and stuck invoices as strategic initiatives.',
+          },
+          note: 'The classification follows the example impact matrix and is not an impact of measures that has already been measured.',
+        },
+
+        loop: {
+          heading: 'The loop: Insight → Action → Impact → Feedback',
+          lead:
+            'Whether a measure works is not shown by introducing it, but by analysing the actual process execution again – using the same process data.',
+          steps: [
+            {
+              step: 'Insight',
+              text: 'In the damage team, the payment block is left lying after its reason is resolved (F-1). With manual assignment, the recharge trigger is missing more than five times as often (F-3).',
+            },
+            {
+              step: 'Action',
+              text: 'Lift the block promptly once its reason is resolved, ensure a mandatory trigger for manual assignment and check for duplicates by vehicle and service.',
+            },
+            {
+              step: 'Impact',
+              text: 'The goal is to take cash discounts, avoid duplicate payments and recharge the customer shares that are due.',
+            },
+            {
+              step: 'Feedback',
+              text: 'Measure block duration after the reason is resolved per team, trigger rate per assignment type and duplicates per invoice channel using the same process data. Compare target and actual impact.',
+            },
+          ],
+          questions: [
+            'Does the time from resolving the block reason to lifting the block go down?',
+            'Are more invoices that are actually discount-eligible paid within their deadline?',
+            'Are service duplicates caught without blocking legitimate invoices unnecessarily?',
+            'Are cost shares that are due triggered completely and on time?',
+            'Are required second approvals in place before payment?',
+            'Does processing stay efficient without removing controls that are needed?',
+          ],
+        },
+
+        principlesHeading: 'Four principles for the analysis',
+        principles: [
+          {
+            title: 'Keep business objects at their granularity',
+            text: 'Invoice, vehicle, contract, posting, payment, payment run and cost share stay connected with their relationships.',
+          },
+          {
+            title: 'Choose the perspective by business question',
+            text: 'Duplicates can be examined at the vehicle, cash discount losses at payment blocks and missing recharges at the individual cost share.',
+          },
+          {
+            title: 'Test explanations against process data',
+            text: 'A long overall cycle time or a good approval rate is not enough. Segments, business prerequisites and comparison groups make the difference between symptom and plausible cause visible.',
+          },
+          {
+            title: 'Translate insights into measurable measures',
+            text: 'Whether an initiative works is not shown by introducing it, but by analysing the actual process execution again.',
+          },
+        ],
+
+        faq: [
+          {
+            question: 'What is invoice-to-payment?',
+            answer:
+              'The process runs from invoice receipt through assignment, verification, approval and posting to payment. In leasing, the allocation and recharging of contract-dependent cost shares are also part of the end-to-end view.',
+          },
+          {
+            question: 'How does invoice-to-payment differ from purchase-to-pay?',
+            answer:
+              'Purchase-to-pay typically also covers upstream procurement, from requirement and purchase order to goods receipt and payment. Invoice-to-payment starts with the incoming invoice and focuses on processing it correctly and economically.',
+          },
+          {
+            question: 'Why is a high touchless rate not enough?',
+            answer:
+              'The rate measures a defined processing path. It does not automatically show whether all approval rules were followed, duplicates prevented, cash discount deadlines met and cost shares recharged.',
+          },
+          {
+            question: 'How does process intelligence help against duplicate payments?',
+            answer:
+              'It enables the switch in perspective from the single invoice to the vehicle and its service history. This makes it possible to detect possible double billing even when the invoice numbers differ.',
+          },
+          {
+            question: 'Why is the cash discount lost despite fast approval?',
+            answer:
+              'Between approval and payment, payment blocks or payment rhythms can add waiting time. The individual process transitions have to be looked at separately.',
+          },
+          {
+            question: 'What is a missing recharge?',
+            answer:
+              'A third-party cost share was determined to be subject to recharging, but the required follow-up process was not triggered on time or was assigned to the wrong cost bearer.',
+          },
+          {
+            question: 'Does invoice splitting automatically mean a rule violation?',
+            answer:
+              'No. Several invoices for the same vehicle can be justified. A conspicuous pair is a review candidate whose service reference and approval rules have to be clarified.',
+          },
+          {
+            question: 'Do the figures come from a real customer project?',
+            answer:
+              'No. The data and names are synthetic and illustrate the approach. The actual effect of measures can only be determined with the respective company data.',
+          },
+        ],
+
+        caseHeading: 'The full case description',
+        caseText:
+          'The detailed analysis with event knowledge graph, process perspectives, Minerva evaluations and improvement initiatives in the Noreja Help Center (in German).',
         caseCta: 'Read the case in the Help Center',
       },
     },
