@@ -38,7 +38,7 @@ function htmlFileFor(publishDir, url) {
   return path ? join(publishDir, path, 'index.html') : join(publishDir, 'index.html');
 }
 
-export function fingerprint(html) {
+function fingerprint(html) {
   const pick = (pattern) => [...html.matchAll(pattern)].map((match) => match[0]).join('\n');
   const relevant = [
     pick(/<title>[\s\S]*?<\/title>/g),
