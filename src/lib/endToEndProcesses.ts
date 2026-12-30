@@ -7181,7 +7181,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
             },
             {
               ...IMG.i2pStructureErrors,
-              alt: 'Prozessgraph in den drei Phasen Eingang und Zuordnung, Prüfung und Freigabe sowie Buchung, Zahlung und Weiterbelastung mit markierten Mustern: PDF und E-Rechnung als Eingangswege, 86 Rechnungen mit Rückfrage (gehäuft ohne FIN), 77 Rechnungen sachlich zweimal geprüft, 34 Rechnungen vor der Freigabe bezahlt, Kontierung nach der Freigabe geändert, Kostenanteile ohne Weiterbelastung (193 Anteile) und 23 Zahlsperren, deren Grund beseitigt ist',
+              alt: 'Prozessgraph in den drei Phasen Eingang und Zuordnung, Prüfung und Freigabe sowie Buchung, Zahlung und Weiterbelastung mit markierten Mustern: PDF und E-Rechnung als Eingangswege, 86 Rechnungen mit Rückfrage (gehäuft ohne FIN), 77 Rechnungen sachlich zweimal geprüft, 34 Rechnungen vor der Freigabe bezahlt, Kontierung nach der Freigabe geändert, fehlende Weiterbelastung von Kostenanteilen und 23 Zahlsperren, deren Grund beseitigt ist',
               caption:
                 'Zusätzliche Schritte, Wiederholungen, falsche Reihenfolgen und blockierte Übergaben werden als eigene Prozessmuster sichtbar.',
             },
@@ -7255,7 +7255,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
             text: [
               'Die vorhandene Dublettenprüfung stoppt 22 verdächtige Rechnungen im Bruttowert von 24.081 €. Darunter sind 18 exakte Dubletten, eine Leistungsdublette und drei Verdachtsfälle ohne passende erste Rechnung. Nicht jede abgelehnte Rechnung ist somit eine bestätigte Doppelabrechnung.',
               'Ein Vergleich über Fahrzeug und Leistung deckt weitere Fälle auf: Eine Werkstatt kann dieselbe Leistung mit abweichender Rechnungsnummer oder über einen anderen Rechnungskanal erneut abrechnen.',
-              'Für den Vergleich untersucht Minerva alle 300 Fahrzeuge. Die Prüfkriterien sind gleiche Leistung, gleicher Nettobetrag und Leistungsdaten innerhalb von drei Tagen; die frühere Rechnung darf nicht abgelehnt worden sein und für die spätere muss eine Zahlung dokumentiert sein. Gezählt wird nur die später eingegangene Rechnung; Tankkarten-Sammelrechnungen und Fahrzeugkäufe sind ausgeschlossen.',
+              'Dafür wechselt die Analyse die Perspektive: Nicht mehr die einzelne Rechnung ist der Fall, sondern das Fahrzeug. Erst so werden Rechnungen, die zu derselben Leistung am selben Fahrzeug gehören, gemeinsam sichtbar – und Doppelzahlungen erkennbar. Minerva untersucht dafür alle 300 Fahrzeuge. Die Prüfkriterien sind gleiche Leistung, gleicher Nettobetrag und Leistungsdaten innerhalb von drei Tagen; die frühere Rechnung darf nicht abgelehnt worden sein und für die spätere muss eine Zahlung dokumentiert sein. Gezählt wird nur die später eingegangene Rechnung; Tankkarten-Sammelrechnungen und Fahrzeugkäufe sind ausgeschlossen.',
             ],
             table: {
               caption: 'Bestehende Dublettenprüfung und Fahrzeugvergleich',
@@ -7814,7 +7814,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
             },
             {
               ...IMG.i2pStructureErrors,
-              alt: 'Process graph in the three phases receipt and assignment, verification and approval, and posting, payment and recharging, with marked patterns: PDF and e-invoice as receipt channels, 86 invoices with a query (frequently without VIN), 77 invoices checked factually twice, 34 invoices paid before approval, account assignment changed after approval, cost shares without recharge (193 shares) and 23 payment blocks whose reason has been resolved',
+              alt: 'Process graph in the three phases receipt and assignment, verification and approval, and posting, payment and recharging, with marked patterns: PDF and e-invoice as receipt channels, 86 invoices with a query (frequently without VIN), 77 invoices checked factually twice, 34 invoices paid before approval, account assignment changed after approval, missing recharges of cost shares and 23 payment blocks whose reason has been resolved',
               caption:
                 'Additional steps, repetitions, wrong sequences and blocked handovers become visible as process patterns of their own.',
             },
@@ -7888,7 +7888,7 @@ export const endToEndProcesses: EndToEndProcess[] = [
             text: [
               'The existing duplicate check stops 22 suspicious invoices with a gross value of €24,081. They include 18 exact duplicates, one service duplicate and three suspected cases without a matching first invoice. So not every rejected invoice is a confirmed double billing.',
               'A comparison by vehicle and service uncovers further cases: a repair shop can bill the same service again under a different invoice number or through another invoice channel.',
-              'For the comparison, Minerva examines all 300 vehicles. The criteria are the same service, the same net amount and service dates within three days; the earlier invoice must not have been rejected and a payment must be documented for the later one. Only the invoice received later is counted; fuel card collective invoices and vehicle purchases are excluded.',
+              'To do this, the analysis switches perspective: the case is no longer the individual invoice but the vehicle. Only then do invoices for the same service on the same vehicle become visible together – and duplicate payments become detectable. Minerva examines all 300 vehicles. The criteria are the same service, the same net amount and service dates within three days; the earlier invoice must not have been rejected and a payment must be documented for the later one. Only the invoice received later is counted; fuel card collective invoices and vehicle purchases are excluded.',
             ],
             table: {
               caption: 'Existing duplicate check and vehicle comparison',
